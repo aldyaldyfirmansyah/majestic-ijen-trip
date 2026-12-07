@@ -139,35 +139,28 @@ export default function PaketWisata({
   const shownTours = teaser ? filteredTours.slice(0, 6) : filteredTours;
 
   return (
-    <section id="paket-wisata" className="py-24 bg-[#07090d] relative overflow-hidden">
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue/[0.04] rounded-full blur-3xl pointer-events-none" />
-
-      <div className="section-container relative z-10">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="section-tag inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue/10 border border-blue/30 text-blue mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-blue" />
-            <span>{d.paket.tag}</span>
-          </div>
-          <h2 className="font-outfit text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight mb-4">
-            {d.paket.title1} <span className="text-blue-gradient">{d.paket.title2}</span>
+    <section id="paket-wisata" className="py-24 bg-[#f5f6f8] text-[#17202c] relative">
+      <div className="section-container">
+        <div className="max-w-3xl mb-14">
+          <p className="section-tag">{d.paket.tag}</p>
+          <h2 className="font-display text-4xl sm:text-5xl text-[#0d1b2a] tracking-tight mb-4">
+            {d.paket.title1} <span className="text-[#3b82f6]">{d.paket.title2}</span>
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+          <p className="text-[#5d6875] text-sm sm:text-base leading-relaxed">
             {d.paket.subtitle}
           </p>
         </div>
 
-        {/* Filter */}
         {!only && (
-          <div className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12">
+          <div className="flex flex-wrap gap-2 sm:gap-3 mb-12 border-b border-[#dbe1e8] pb-6">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveFilter(tab.id)}
-                className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-300 ${
+                className={`px-5 py-2.5 text-xs sm:text-sm font-bold transition-all duration-200 border ${
                   activeFilter === tab.id
-                    ? "bg-blue text-[#07090d] shadow-blue font-bold scale-[1.02]"
-                    : "bg-[#0f1218] text-gray-400 hover:text-white hover:bg-[#131720] border border-[#1a1f2e]"
+                    ? "bg-[#0d1b2a] text-white border-[#0d1b2a]"
+                    : "bg-white text-[#5d6875] border-[#dbe1e8] hover:border-[#3b82f6]"
                 }`}
               >
                 {tab.label}
@@ -176,142 +169,78 @@ export default function PaketWisata({
           </div>
         )}
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 xl:gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
           {shownTours.map((tour) => {
             const waUrl = buildWaUrl(tour.waMessage);
-            const isBestValue = tour.id === "3d2n";
             const isOpenTrip = tour.categories.includes("opentrip");
             const minPax = "minPax" in tour ? tour.minPax : null;
-            const jadwal = "jadwal" in tour ? tour.jadwal : null;
-            const hargaWna = "hargaWnaDisplay" in tour ? tour.hargaWnaDisplay : null;
 
             return (
               <div
                 key={tour.id}
-                className={`relative rounded-2xl bg-[#0f1218] border transition-all duration-300 flex flex-col justify-between overflow-hidden group shadow-lg ${
-                  isBestValue
-                    ? "border-blue/60 shadow-blue/20 hover:border-blue lg:-translate-y-2"
-                    : "border-[#1a1f2e] hover:border-blue/40 hover:-translate-y-1"
-                }`}
+                className="bg-white border border-[#dbe1e8] p-6 sm:p-8 flex flex-col justify-between group transition-all duration-200 hover:border-[#3b82f6]"
               >
-                {isBestValue && (
-                  <div className="absolute top-0 right-0 z-20">
-                    <div className="bg-gradient-to-l from-blue to-blue-dark text-[#07090d] text-[10px] font-black tracking-wider uppercase px-4 py-1.5 rounded-bl-xl shadow-md flex items-center gap-1.5">
-                      <Sparkles className="w-3 h-3 fill-[#07090d]" />
-                      <span>Best Value</span>
-                    </div>
-                  </div>
-                )}
-
                 <div>
-                  {/* Image */}
-                  <div className="relative h-56 w-full overflow-hidden bg-[#131720]">
+                  <div className="relative h-64 w-full overflow-hidden mb-6 bg-[#0d1b2a]">
                     <CardSlideshow images={tour.images} alt={tour.imageAlt} />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f1218] via-[#0f1218]/30 to-transparent" />
-
-                    <div className="absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-1.5">
-                      {isOpenTrip && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue text-[#07090d] shadow-sm">
-                          {d.paket.openTrip}
-                        </span>
-                      )}
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#07090d]/80 backdrop-blur-md text-gray-200 border border-white/10 shadow-sm">
-                        <Clock className="w-3.5 h-3.5 text-blue" />
+                    <div className="absolute top-3 left-3 z-10 flex gap-2">
+                      <span className="bg-[#0d1b2a] text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
                         {tour.duration}
                       </span>
-                    </div>
-
-                    <div className="absolute bottom-3 left-4 right-24 z-10">
-                      <h3 className="font-outfit text-xl font-bold text-white leading-snug group-hover:text-blue transition-colors">
-                        {tour.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Body */}
-                  <div className="p-6">
-                    <p className="text-gray-300 text-xs sm:text-[13px] leading-relaxed mb-5 line-clamp-2">
-                      {tour.desc}
-                    </p>
-
-                    {/* Rute */}
-                    {"routes" in tour && tour.routes && tour.routes.length > 0 && (
-                      <div className="rounded-xl bg-[#131720] border border-[#1a1f2e] p-3.5 mb-4 space-y-1.5">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-blue uppercase tracking-wider">
-                          <Compass className="w-3.5 h-3.5" />
-                          <span>{d.paket.destinations}</span>
-                        </div>
-                        {tour.routes.map((rt, idx) => (
-                          <div key={idx} className="text-xs text-gray-400 leading-snug">
-                            {rt.destinasi}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Open trip info */}
-                    {isOpenTrip && (
-                      <div className="rounded-xl bg-[#131720] border border-[#1a1f2e] p-3.5 mb-4 space-y-1">
-                        {jadwal && (
-                          <div className="text-[11px] text-gray-300">
-                            <span className="font-semibold text-white">{d.paket.schedule}: </span>
-                            {jadwal}
-                          </div>
-                        )}
-                        {minPax && (
-                          <div className="text-[11px] text-gray-300">
-                            <span className="font-semibold text-white">{d.paket.minPax}: </span>
-                            {minPax} {d.trip.pax}
-                          </div>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Highlights */}
-                    <ul className="space-y-1.5 text-xs text-gray-300">
-                      {tour.highlights.slice(0, 4).map((hl, i) => (
-                        <li key={i} className="flex items-start gap-2 leading-tight">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-blue shrink-0 mt-0.5" />
-                          <span className="line-clamp-1">{hl}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                {/* Footer */}
-                <div className="p-6 pt-4 border-t border-[#1a1f2e] bg-[#0c0f15]/50">
-                  <div className="mb-4 flex items-end justify-between gap-2">
-                    <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-gray-400 block">
-                        {d.paket.startFrom}
-                      </span>
-                      <div className="flex items-baseline gap-1">
-                        <span className="font-outfit text-2xl font-black text-white group-hover:text-blue transition-colors">
-                          {tour.hargaDisplay}
+                      {isOpenTrip && (
+                        <span className="bg-[#3b82f6] text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+                          Open Trip
                         </span>
-                        <span className="text-xs text-gray-400">{tour.unit}</span>
-                      </div>
-                      {hargaWna && (
-                        <div className="text-[11px] text-gray-400 mt-0.5">
-                          {d.paket.wna}: <span className="text-blue font-semibold">{hargaWna}</span>
-                        </div>
                       )}
                     </div>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20 whitespace-nowrap">
-                      <ShieldCheck className="w-3 h-3" />
-                      {isOpenTrip ? `Min. ${minPax ?? "-"} Pax` : d.paket.private}
-                    </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5">
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <h3 className="font-display text-2xl text-[#0d1b2a] leading-snug">
+                      {tour.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-[#5d6875] text-sm leading-relaxed mb-6">
+                    {tour.desc}
+                  </p>
+
+                  {"routes" in tour && tour.routes && tour.routes.length > 0 && (
+                    <div className="border-l-2 border-[#3b82f6] pl-4 py-1 mb-6 text-xs text-[#5d6875]">
+                      <span className="font-bold text-[#0d1b2a] block mb-0.5">Rute Perjalanan:</span>
+                      {tour.routes.map((rt, idx) => (
+                        <div key={idx}>{rt.destinasi}</div>
+                      ))}
+                    </div>
+                  )}
+
+                  <ul className="space-y-2 text-xs text-[#5d6875] mb-8">
+                    {tour.highlights.slice(0, 3).map((hl, i) => (
+                      <li key={i} className="flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
+                        <span>{hl}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-6 border-t border-[#dbe1e8] flex items-center justify-between gap-4">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#5d6875] block">
+                      Harga Paket
+                    </span>
+                    <div className="font-display text-2xl font-bold text-[#0d1b2a]">
+                      {tour.hargaDisplay}
+                      <span className="text-xs font-sans text-[#5d6875] font-normal ml-1">{tour.unit}</span>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2">
                     <Link
                       href={routePath(tour, locale)}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-gray-300 bg-[#131720] border border-[#1a1f2e] hover:border-blue hover:text-white transition-all"
+                      className="px-4 py-2.5 text-xs font-bold text-[#0d1b2a] border border-[#dbe1e8] hover:border-[#0d1b2a] transition-all"
                     >
-                      <span>{d.paket.detail}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-blue" />
+                      Detail
                     </Link>
                     <WaLink
                       href={waUrl}
@@ -319,10 +248,10 @@ export default function PaketWisata({
                       label={tour.slug}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold text-[#07090d] bg-blue-gradient hover:brightness-110 shadow-blue transition-all"
+                      className="btn-blue text-xs px-4 py-2.5"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 fill-[#07090d]" />
-                      <span>{d.paket.order}</span>
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      Pesan
                     </WaLink>
                   </div>
                 </div>
@@ -335,9 +264,9 @@ export default function PaketWisata({
           <div className="text-center mt-12">
             <Link
               href={`${base}/paket-wisata`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-[#07090d] bg-blue-gradient shadow-blue hover:brightness-110 transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3 text-sm font-bold text-white bg-[#0d1b2a] hover:bg-[#3b82f6] transition-colors"
             >
-              {locale === "en" ? "View all packages" : "Lihat semua paket"}
+              {locale === "en" ? "View all packages" : "Lihat semua paket wisata"}
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

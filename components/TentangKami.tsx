@@ -131,27 +131,7 @@ export default function TentangKami({ locale = "id" }: { locale?: Locale }) {
             </div>
 
             {/* Map Frame with Overlay */}
-            <div className="relative rounded-xl overflow-hidden border border-[#1a1f2e] h-64 bg-[#0a0d14]">
-              <iframe
-                title={d.tentang.mapTitle}
-                src={MAP_EMBED_URL}
-                width="100%"
-                height="100%"
-                style={{ border: 0, filter: "grayscale(70%) contrast(1.1) brightness(0.8)" }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-              <a
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-[#07090d] bg-blue-gradient shadow-blue hover:brightness-110 transition-all"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                {d.tentang.openMaps}
-              </a>
-            </div>
+            {/* Peta lokasi akan dipasang setelah link Google Maps dibagikan */}
           </div>
 
           {/* Google Reviews , awaiting verification */}
