@@ -64,7 +64,7 @@ function CardSlideshow({ images, alt }: { images: string[]; alt: string }) {
           src={src}
           alt={alt}
           fill
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          sizes="(max-width: 1024px) 50vw, 40vw"
           className={`object-cover brightness-[0.9] contrast-[1.05] transition-all duration-700 ease-out group-hover:scale-105 ${
             i === index ? "opacity-100" : "opacity-0"
           }`}
@@ -169,7 +169,7 @@ export default function PaketWisata({
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <div className="grid grid-cols-2 gap-3 sm:gap-8 items-stretch">
           {shownTours.map((tour) => {
             const waUrl = buildWaUrl(tour.waMessage);
             const isOpenTrip = tour.categories.includes("opentrip");
@@ -178,35 +178,40 @@ export default function PaketWisata({
             return (
               <div
                 key={tour.id}
-                className="bg-white border border-[#dbe1e8] p-6 sm:p-8 flex flex-col justify-between group transition-all duration-200 hover:border-[#3b82f6]"
+                className="bg-white border border-[#dbe1e8] p-3 sm:p-8 flex flex-col justify-between group transition-all duration-200 hover:border-[#3b82f6]"
               >
                 <div>
-                  <div className="relative h-64 w-full overflow-hidden mb-6 bg-[#0d1b2a]">
+                  <div className="relative h-32 w-full overflow-hidden mb-3 sm:h-64 sm:mb-6 bg-[#0d1b2a]">
                     <CardSlideshow images={tour.images} alt={tour.imageAlt} />
-                    <div className="absolute top-3 left-3 z-10 flex gap-2">
-                      <span className="bg-[#0d1b2a] text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+                    <div className="absolute top-2 left-2 z-10 flex flex-wrap gap-1.5 sm:top-3 sm:left-3 sm:gap-2">
+                      <span className="bg-[#0d1b2a] text-white px-2 py-1 text-[10px] font-bold uppercase tracking-wider sm:px-3 sm:text-[11px]">
                         {tour.duration}
                       </span>
                       {isOpenTrip && (
-                        <span className="bg-[#3b82f6] text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+                        <span className="hidden sm:inline-flex bg-[#3b82f6] text-white px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
                           Open Trip
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-start justify-between gap-4 mb-3">
-                    <h3 className="font-display text-2xl text-[#0d1b2a] leading-snug">
-                      {tour.title}
+                  <div className="flex items-start justify-between gap-4 mb-2 sm:mb-3">
+                    <h3 className="font-display text-base sm:text-2xl text-[#0d1b2a] leading-snug">
+                      <Link
+                        href={routePath(tour, locale)}
+                        className="transition-colors hover:text-[#3b82f6]"
+                      >
+                        {tour.title}
+                      </Link>
                     </h3>
                   </div>
 
-                  <p className="text-[#5d6875] text-sm leading-relaxed mb-6">
+                  <p className="hidden sm:block text-[#5d6875] text-sm leading-relaxed mb-6">
                     {tour.desc}
                   </p>
 
                   {"routes" in tour && tour.routes && tour.routes.length > 0 && (
-                    <div className="border-l-2 border-[#3b82f6] pl-4 py-1 mb-6 text-xs text-[#5d6875]">
+                    <div className="hidden sm:block border-l-2 border-[#3b82f6] pl-4 py-1 mb-6 text-xs text-[#5d6875]">
                       <span className="font-bold text-[#0d1b2a] block mb-0.5">Rute Perjalanan:</span>
                       {tour.routes.map((rt, idx) => (
                         <div key={idx}>{rt.destinasi}</div>
@@ -214,7 +219,7 @@ export default function PaketWisata({
                     </div>
                   )}
 
-                  <ul className="space-y-2 text-xs text-[#5d6875] mb-8">
+                  <ul className="hidden sm:block space-y-2 text-xs text-[#5d6875] mb-8">
                     {tour.highlights.slice(0, 3).map((hl, i) => (
                       <li key={i} className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6]" />
@@ -224,21 +229,21 @@ export default function PaketWisata({
                   </ul>
                 </div>
 
-                <div className="pt-6 border-t border-[#dbe1e8] flex items-center justify-between gap-4">
+                <div className="pt-3 sm:pt-6 border-t border-[#dbe1e8] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#5d6875] block">
                       Harga Paket
                     </span>
-                    <div className="font-display text-2xl font-bold text-[#0d1b2a]">
+                    <div className="font-display text-lg sm:text-2xl font-bold text-[#0d1b2a]">
                       {tour.hargaDisplay}
-                      <span className="text-xs font-sans text-[#5d6875] font-normal ml-1">{tour.unit}</span>
+                      <span className="text-[10px] sm:text-xs font-sans text-[#5d6875] font-normal ml-1">{tour.unit}</span>
                     </div>
                   </div>
 
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 w-full sm:w-auto">
                     <Link
                       href={routePath(tour, locale)}
-                      className="px-4 py-2.5 text-xs font-bold text-[#0d1b2a] border border-[#dbe1e8] hover:border-[#0d1b2a] transition-all"
+                      className="hidden sm:inline-flex px-4 py-2.5 text-xs font-bold text-[#0d1b2a] border border-[#dbe1e8] hover:border-[#0d1b2a] transition-all"
                     >
                       Detail
                     </Link>
@@ -248,7 +253,7 @@ export default function PaketWisata({
                       label={tour.slug}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-blue text-xs px-4 py-2.5"
+                      className="btn-blue w-full sm:w-auto text-xs px-3 sm:px-4 py-2.5 justify-center"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       Pesan

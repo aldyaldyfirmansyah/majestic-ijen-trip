@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { Compass, Car, Send, MessageCircle } from "lucide-react";
 import { buildWaUrl, WHATSAPP_NUMBER } from "@/lib/data";
@@ -8,65 +8,15 @@ import { getDict, type Locale } from "@/lib/i18n";
 import { trackWaClick } from "@/lib/analytics";
 import WaLink from "./WaLink";
 
-const heroSlides = [
-  {
-    image: "/images/destinasi/kawahijen.jpg",
-    alt: "Kawah Ijen Blue Fire Banyuwangi",
-    badge: "Fenomena Alam Langka Dunia",
-    title: "Kawah Ijen Blue Fire",
-  },
-  {
-    image: "/images/destinasi/baluran.jpg",
-    alt: "Taman Nasional Baluran Savana Bekol",
-    badge: "Africa van Java",
-    title: "Savana Eksotis Baluran",
-  },
-  {
-    image: "/images/destinasi/djawatan.jpg",
-    alt: "Hutan De Djawatan Lord of the Rings",
-    badge: "Lord of the Rings van Java",
-    title: "Hutan Purba De Djawatan",
-  },
-  {
-    image: "/images/destinasi/pulaumerah.jpg",
-    alt: "Pantai Pulau Merah Sunset",
-    badge: "Golden Hour Sunset",
-    title: "Sunset Magis Pulau Merah",
-  },
-  {
-    image: "/images/destinasi/tabuhan.jpg",
-    alt: "Pulau Menjangan dan Pulau Tabuhan",
-    badge: "Surga Snorkeling",
-    title: "Pulau Menjangan & Tabuhan",
-  },
-  {
-    image: "/images/destinasi/telukhijau.jpg",
-    alt: "Green Bay Teluk Hijau Banyuwangi",
-    badge: "Pantai Kristal Tersembunyi",
-    title: "Green Bay (Teluk Hijau)",
-  },
-];
-
-const stats = [
-  { value: "18+", key: "statFleet" as const },
-  { value: "24 Jam", key: "statPickup" as const },
-  { value: "100%", key: "statTransparent" as const },
-  { value: "Guide", key: "statGuide" as const },
-];
+const heroImage = {
+  src: "/images/destinasi/kawahijen.jpg",
+  alt: "Kawah Ijen, Banyuwangi",
+};
 
 export default function Hero({ locale = "id" }: { locale?: Locale }) {
   const d = getDict(locale);
   const base = locale === "en" ? "/en" : "";
-  const [currentSlide, setCurrentSlide] = useState(0);
   const [activeTab, setActiveTab] = useState<"wisata" | "rental">("wisata");
-
-  // Slideshow auto-rotation (5 detik)
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, []);
 
   // Wisata form
   const [wisataPkg, setWisataPkg] = useState("One Day Tour South Banyuwangi");
@@ -99,113 +49,58 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
   )}`;
 
   return (
-    <section id="home" className="relative min-h-[720px] flex items-center pt-28 pb-32 overflow-visible">
-      {/* Background Slideshow (Wisata Banyuwangi: Baluran, Djawatan, Pulau Merah, Bangsring) */}
+    <section id="home" className="relative flex min-h-[640px] items-center overflow-visible pb-24 pt-28 sm:min-h-[700px] sm:pb-28">
+      {/* Background */}
       <div className="absolute inset-0 z-0">
-        {heroSlides.map((slide, idx) => (
-          <div
-            key={idx}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              idx === currentSlide ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          >
-            <Image
-              src={slide.image}
-              alt={slide.alt}
-              fill
-              priority={idx === 0}
-              sizes="100vw"
-              className="object-cover animate-ken-burns filter brightness-[0.38] contrast-[1.08]"
-            />
-          </div>
-        ))}
+        <Image
+          src={heroImage.src}
+          alt={heroImage.alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center brightness-[0.42] contrast-[1.05]"
+        />
 
-        {/* Cinematic Overlays */}
         <div className="absolute inset-0 bg-[#0d1b2a]/55" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/60 to-[#0d1b2a]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/65 to-[#0d1b2a]/20" />
         <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#f5f6f8] to-transparent" />
-
-        {/* Slide Indicator Dots (Bottom Right) */}
-        <div className="absolute bottom-8 right-8 z-20 hidden md:flex items-center gap-2 bg-[#07090d]/70 backdrop-blur-md px-4 py-2 rounded-full border border-[#1a1f2e]">
-          <span className="text-[11px] font-semibold text-blue mr-1">
-            {d.hero.slides[currentSlide].title}
-          </span>
-          {heroSlides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrentSlide(i)}
-              aria-label={`${d.hero.slideLabel} ${i + 1}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === currentSlide ? "w-6 bg-blue" : "w-2 bg-gray-600 hover:bg-gray-400"
-              }`}
-            />
-          ))}
-        </div>
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        {/* Main Content: Center Aligned, Highlight Utama WhatsApp */}
         <div className="max-w-3xl mr-auto text-left flex flex-col items-start">
-          {/* Badge Pill */}
-<div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#93c5fd] mb-6">
-             <span className="h-px w-8 bg-[#93c5fd]" />
-            <span>{d.hero.badge}</span>
-          </div>
-
           {/* Headline */}
-<h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold text-white leading-[1.05] mb-7">
-            {d.hero.title1} <br />
-            <span className="text-[#60a5fa]">{d.hero.title2}</span> <br />
-            {d.hero.title3}
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium text-white leading-[1.12] tracking-tight mb-8 max-w-2xl">
+            <span className="block">{d.hero.title1}</span>
+            <span className="block">{d.hero.title2}</span>
           </h1>
 
-          {/* HIGHLIGHT UTAMA: Tombol Pesan Sekarang Ditengah (Track WhatsApp) */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 w-full max-w-xl">
+          {/* Primary action */}
+          <div className="flex flex-col items-stretch gap-4 mb-10 w-full max-w-xl sm:flex-row sm:items-center sm:gap-6">
             <WaLink
               href={directWaPesanan}
               location="hero-direct"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl text-base sm:text-lg font-black text-[#07090d] bg-blue-gradient shadow-blue-lg hover:brightness-110 hover:scale-105 transition-all duration-300 ring-2 ring-blue/40 ring-offset-4 ring-offset-[#07090d] animate-pulse-blue group"
+              className="btn-blue min-h-12 w-full px-7 text-base sm:w-auto"
             >
-              <MessageCircle className="w-6 h-6 text-[#07090d] fill-[#07090d] group-hover:rotate-12 transition-transform" />
+              <MessageCircle className="w-5 h-5" />
               <span>{d.hero.ctaWhatsapp}</span>
             </WaLink>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-6">
               <a
                 href={`${base}/paket-wisata`}
-                className="px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-200 bg-[#131720]/80 border border-[#1a1f2e] hover:border-blue hover:text-blue transition-all"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-[#dbeafe] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 {d.hero.viewPackages}
               </a>
               <a
                 href={`${base}/sewa-armada`}
-                className="px-5 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-gray-200 bg-[#131720]/80 border border-[#1a1f2e] hover:border-blue hover:text-blue transition-all"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-[#dbeafe] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 {d.hero.rentFleet}
               </a>
             </div>
-          </div>
-
-          <div className="text-xs text-gray-400 mb-10 flex items-center justify-center gap-4 flex-wrap">
-            <span>{d.hero.trust1}</span>
-            <span>&bull;</span>
-            <span>{d.hero.trust2}</span>
-            <span>&bull;</span>
-            <span>{d.hero.trust3}</span>
-          </div>
-
-          {/* Quick Stats Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 sm:p-6 rounded-2xl bg-[#0f1218]/80 border border-[#1a1f2e] backdrop-blur-md mb-8 w-full max-w-3xl">
-            {stats.map((stat, idx) => (
-              <div key={idx} className="text-center">
-                <div className="font-display text-2xl sm:text-3xl font-bold text-[#60a5fa]">
-                  {stat.value}
-                </div>
-                <div className="text-xs text-gray-400 mt-0.5">{d.hero[stat.key]}</div>
-              </div>
-            ))}
           </div>
 
           {/* Quick Search Widget */}
@@ -217,7 +112,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 onClick={() => setActiveTab("wisata")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                   activeTab === "wisata"
-                    ? "bg-blue text-[#07090d] shadow-blue font-bold"
+                    ? "bg-blue text-[#07090d] font-bold"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -229,7 +124,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 onClick={() => setActiveTab("rental")}
                 className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
                   activeTab === "rental"
-                    ? "bg-blue text-[#07090d] shadow-blue font-bold"
+                    ? "bg-blue text-[#07090d] font-bold"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -242,7 +137,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
             {activeTab === "wisata" && (
               <form onSubmit={handleWisataSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelDestination}
                   </label>
                   <select
@@ -269,7 +164,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelDate}
                   </label>
                   <input
@@ -281,7 +176,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelParticipants}
                   </label>
                   <select
@@ -297,7 +192,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelTripType}
                   </label>
                   <select
@@ -324,7 +219,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
             {activeTab === "rental" && (
               <form onSubmit={handleRentalSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelVehicle}
                   </label>
                   <select
@@ -354,7 +249,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelRentalDate}
                   </label>
                   <input
@@ -366,7 +261,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelDuration}
                   </label>
                   <select
@@ -382,7 +277,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+                  <label className="text-xs font-medium text-gray-300">
                     {d.hero.labelService}
                   </label>
                   <select

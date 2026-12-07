@@ -11,9 +11,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const tour = openTrip.find((t) => t.slug === params.slug);
+  const { slug } = await params;
+  const tour = openTrip.find((t) => t.slug === slug);
   if (!tour) return {};
 
   const url = `${SITE_URL}/open-trip/${tour.slug}`;
@@ -46,8 +47,9 @@ export async function generateMetadata({
   };
 }
 
-export default function OpenTripDetailPage({ params }: { params: { slug: string } }) {
-  const tour = getOpenTrip("id").find((t) => t.slug === params.slug);
+export default async function OpenTripDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const tour = getOpenTrip("id").find((t) => t.slug === slug);
   if (!tour) notFound();
 
   const url = `${SITE_URL}/open-trip/${tour.slug}`;

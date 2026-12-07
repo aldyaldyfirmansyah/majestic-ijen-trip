@@ -135,8 +135,8 @@ const jsonLd = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = headers().get("x-locale") === "en" ? "en" : "id";
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const locale = (await headers()).get("x-locale") === "en" ? "en" : "id";
 
   return (
     <html lang={locale} className={`${playfair.variable} ${jakarta.variable}`}>
