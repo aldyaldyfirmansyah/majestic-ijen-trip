@@ -224,7 +224,7 @@ export default function PaketWisata({
                 <div className="pt-3 sm:pt-6 border-t border-[#dbe1e8] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <div>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#5d6875] block">
-                      Harga Paket
+                      START FROM
                     </span>
                     <div className="font-display text-lg sm:text-2xl font-bold text-[#0d1b2a]">
                       {tour.hargaDisplay}
@@ -272,3 +272,4 @@ export default function PaketWisata({
     </section>
   );
 }
+

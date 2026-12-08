@@ -286,7 +286,7 @@ carTab: "Sewa Mobil",
   trip: {
     back: "Kembali ke Paket Wisata",
     priceWni: "Harga WNI",
-    pricePackage: "Harga Paket",
+    pricePackage: "START FROM",
     priceWna: "WNA",
     order: "Pesan via WhatsApp",
     booking: "Booking via WhatsApp",

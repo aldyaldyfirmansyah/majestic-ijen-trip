@@ -60,7 +60,7 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
           <div className="flex flex-wrap items-end gap-6">
             <div>
               <span className="block text-xs font-medium text-[#bfdbfe]">
-                {isOpenTrip ? d.trip.priceWni : d.trip.pricePackage}
+                {isOpenTrip ? d.trip.priceWni : "START FROM"}
               </span>
               <div className="mt-1 font-display text-3xl text-white sm:text-4xl">
                 {tour.hargaDisplay}
