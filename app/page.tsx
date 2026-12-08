@@ -7,7 +7,7 @@ import { buildWaUrl } from "@/lib/data";
 
 const services = [
   { href: "/paket-wisata", title: "Paket wisata", text: "Rute sehari sampai perjalanan beberapa malam dengan detail biaya dan jadwal yang jelas.", icon: Compass },
-  { href: "/paket-wisata", title: "Paket open trip", text: "Gabung perjalanan ke Ijen, Baluran, atau Menjangan sesuai jadwal yang tersedia.", icon: Compass },
+  { href: "/paket-wisata?filter=opentrip", title: "Paket open trip", text: "Gabung perjalanan ke Ijen, Baluran, atau Menjangan sesuai jadwal yang tersedia.", icon: Compass },
   { href: "/sewa-armada", title: "Sewa kendaraan", text: "Pilih mobil atau motor untuk perjalanan keluarga dan kebutuhan mobilitas di Banyuwangi.", icon: CarFront },
 ];
 

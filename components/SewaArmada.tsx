@@ -49,9 +49,6 @@ export default function SewaArmada({
                     sizes="(max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3">
-                    <span className="badge-bestseller max-w-[calc(100%-1rem)] truncate">{unit.badge}</span>
-                  </div>
                 </div>
 
                 {/* Content */}
