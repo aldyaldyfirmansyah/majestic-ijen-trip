@@ -1,59 +1,39 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Hero from "@/components/Hero";
-import Keunggulan from "@/components/Keunggulan";
-import TentangKami from "@/components/TentangKami";
 import PaketWisata from "@/components/PaketWisata";
 import SewaArmada from "@/components/SewaArmada";
-import Kalkulator from "@/components/Kalkulator";
 import Galeri from "@/components/Galeri";
-import FAQ from "@/components/FAQ";
-import CTABanner from "@/components/CTABanner";
 import { SITE_URL } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Banyuwangi Tour & Travel – Ijen Blue Fire, Baluran & Vehicle Rental",
-  description:
-    "Trusted local tour & travel and car/motorbike rental in Banyuwangi. Ijen Blue Fire, Baluran safari, Menjangan snorkeling, De Djawatan and Pulau Merah packages. 24-hour pickup.",
-  keywords: [
-    "banyuwangi tour package",
-    "ijen blue fire tour",
-    "baluran safari tour",
-    "menjangan snorkeling",
-    "banyuwangi car rental",
-    "banyuwangi travel",
-    "open trip banyuwangi",
-  ],
-  alternates: {
-    canonical: `${SITE_URL}/en`,
-    languages: {
-      id: SITE_URL,
-      en: `${SITE_URL}/en`,
-      "x-default": SITE_URL,
-    },
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: `${SITE_URL}/en`,
-    siteName: "Majestic Ijen Trip",
-    title: "Banyuwangi Tour & Travel – Ijen, Baluran & Rental",
-    description:
-      "Ijen Blue Fire, Baluran safari, Menjangan snorkeling and Banyuwangi vehicle rental. Trusted local operator.",
-  },
+  title: "Banyuwangi Tour Packages and Car Rental",
+  description: "Majestic Ijen Trip tour packages and car rental for routes around Banyuwangi.",
+  alternates: { canonical: `${SITE_URL}/en`, languages: { id: SITE_URL, en: `${SITE_URL}/en`, "x-default": SITE_URL } },
 };
 
 export default function HomeEn() {
   return (
-    <main className="min-h-screen bg-[#07090d] text-white">
+    <main className="bg-[#f5f6f8] text-[#17202c]">
       <Hero locale="en" />
-      <Keunggulan locale="en" />
-      <TentangKami locale="en" />
-      <PaketWisata locale="en" teaser />
+      <section className="section-container grid gap-10 py-20 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:py-28">
+        <div>
+          <p className="section-tag">Majestic Ijen Trip</p>
+          <h2 className="font-display text-4xl leading-tight text-[#0d1b2a] sm:text-5xl">Choose the route that fits your trip.</h2>
+        </div>
+        <p className="max-w-xl text-sm leading-7 text-[#5d6875]">Join a planned route or choose a car for your own schedule around Banyuwangi.</p>
+      </section>
+      <section className="bg-[#0d1b2a] py-20 text-white lg:py-28">
+        <div className="section-container">
+          <p className="section-tag">Banyuwangi</p>
+          <h2 className="max-w-4xl font-display text-4xl leading-tight sm:text-6xl">Plan the places you want to see.</h2>
+          <p className="mt-6 max-w-xl text-sm leading-7 text-[#cbd5e1]">Kawah Ijen, Baluran, De Djawatan, Pulau Merah, and coastal routes are available through packages and car rental.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Link href="/en/paket-wisata" className="btn-blue">View packages</Link><Link href="/en/galeri" className="btn-outline-blue">View documentation</Link></div>
+        </div>
+      </section>
+      <section className="section-container py-20 lg:py-28"><PaketWisata locale="en" teaser /></section>
       <SewaArmada locale="en" teaser />
-      <Kalkulator locale="en" />
       <Galeri locale="en" />
-      <FAQ locale="en" />
-      <CTABanner locale="en" />
     </main>
   );
 }

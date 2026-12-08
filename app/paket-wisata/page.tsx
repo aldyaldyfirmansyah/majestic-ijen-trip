@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function PaketWisataPage() {
   return (
     <main className="pt-16">
-      <PaketWisata only="paket" />
+      <PaketWisata />
     </main>
   );
 }

@@ -27,7 +27,7 @@ export default function ContactPage() {
           <div className="mt-8 divide-y divide-[#dbe1e8] border-y border-[#dbe1e8]">
             <a href={buildWaUrl("Halo Majestic Ijen Trip, saya ingin konsultasi perjalanan di Banyuwangi.")} target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center gap-4 py-4 text-sm font-semibold hover:text-[#2563eb]"><MessageCircle className="h-5 w-5 text-[#3b82f6]" />+62 851 4379 9798</a>
             <a href="mailto:majesticijentrip@gmail.com" className="flex min-h-16 items-center gap-4 py-4 text-sm font-semibold hover:text-[#2563eb]"><Mail className="h-5 w-5 text-[#3b82f6]" />majesticijentrip@gmail.com</a>
-            <a href="https://maps.app.goo.gl/C1eoJE9TzJYoHJVU6" target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center gap-4 py-4 text-sm font-semibold hover:text-[#2563eb]"><MapPin className="h-5 w-5 text-[#3b82f6]" />Jl. Kapten Sarpan No. 27, Banyuwangi</a>
+            <a href="https://maps.app.goo.gl/cgjaRSSASGvZUwpL8" target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center gap-4 py-4 text-sm font-semibold hover:text-[#2563eb]"><MapPin className="h-5 w-5 text-[#3b82f6]" />Lihat lokasi operasional di Google Maps</a>
             <div className="flex min-h-16 items-center gap-4 py-4 text-sm font-semibold"><Clock className="h-5 w-5 text-[#3b82f6]" />08.00 sampai 22.00</div>
           </div>
           <Link href="/tentang-kami" className="mt-7 inline-block text-sm font-bold text-[#2563eb]">Lihat profil layanan</Link>

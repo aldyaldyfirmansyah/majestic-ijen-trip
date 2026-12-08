@@ -2,7 +2,6 @@ import {
   paketWisata,
   openTrip,
   armadaMobil,
-  armadaMotor,
   galeriItems,
   tourPrices,
   vehiclePrices,
@@ -12,15 +11,14 @@ import type { Locale } from "./i18n";
 type Paket = (typeof paketWisata)[number];
 type OpenTrip = (typeof openTrip)[number];
 type ArmadaMobil = (typeof armadaMobil)[number];
-type ArmadaMotor = (typeof armadaMotor)[number];
 
 const paketEn: Record<string, Record<string, unknown>> = {
   "one-day-south-banyuwangi": {
     title: "One Day Tour South Banyuwangi",
     shortTitle: "One Day South Banyuwangi",
-    badge: "Exotic Nature & Beaches",
+    badge: "Southern Forests and Beaches",
     duration: "1 Day (Full Day)",
-    desc: "Explore the wonders of southern Banyuwangi in one day: the ancient De Djawatan forest, the crystal-clear Green Bay (Teluk Hijau), and the blueen sunset of Pulau Merah Beach.",
+    desc: "Explore the wonders of southern Banyuwangi in one day: the ancient De Djawatan forest, the crystal-clear Green Bay (Teluk Hijau), and the late-afternoon sunset of Pulau Merah Beach.",
     routes: [{ opsi: "Route", destinasi: "De Djawatan → Green Bay (Teluk Hijau) → Pulau Merah" }],
     highlights: [
       "Entrance tickets to all official attractions",
@@ -114,9 +112,9 @@ const paketEn: Record<string, Record<string, unknown>> = {
   "2d1n": {
     title: "2 Days 1 Night Package (2D1N)",
     shortTitle: "2D1N Banyuwangi Package",
-    badge: "Most Popular",
+    badge: "Selected Route",
     duration: "2 Days 1 Night",
-    desc: "A dream combination: witness the world-rare Blue Fire of Kawah Ijen, the shade of the ancient De Djawatan forest, the crystal panorama of Green Bay, and the magical sunset of Red Island.",
+    desc: "A two-day route combining Kawah Ijen, De Djawatan, Green Bay, and Pulau Merah.",
     routes: [
       { opsi: "Main Destinations", destinasi: "Kawah Ijen (Blue Fire), De Djawatan, Green Bay, Red Island (Pulau Merah)" },
     ],
@@ -168,10 +166,10 @@ const paketEn: Record<string, Record<string, unknown>> = {
   },
   "3d2n": {
     title: "3 Days 2 Nights Package (3D2N)",
-    shortTitle: "Ultimate 3D2N All-In",
-    badge: "Best Value / Complete",
+    shortTitle: "3D2N Banyuwangi Package",
+    badge: "Complete Route",
     duration: "3 Days 2 Nights",
-    desc: "A complete, uncompromising holiday experience! Explore all of Banyuwangi's masterpieces: Ijen blue fire, Baluran savanna safari, the underwater paradise of Menjangan & Tabuhan, and the exotic southern beaches.",
+    desc: "A three-day route covering Kawah Ijen, Baluran National Park, Menjangan Island, Tabuhan Island, De Djawatan, Green Bay, and Pulau Merah.",
     routes: [
       {
         opsi: "Complete Destinations",
@@ -510,7 +508,7 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
       "Hello Majestic Ijen Trip! I would like to reserve *Toyota All New Veloz Rental* (Rp 450,000/24 hours). Please share unit availability. Thank you!",
   },
   avanza: {
-    badge: "Most Popular",
+    badge: "Selected Route",
     unit: "/ 24 Hours",
     specs: [
       { icon: "users", label: "7 Seats" },
@@ -575,117 +573,14 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
   },
 };
 
-const armadaMotorEn: Record<string, Record<string, unknown>> = {
-  nmax: {
-    badge: "Maxi Touring",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "zap", label: "155cc Power" },
-      { icon: "package", label: "Spacious Storage" },
-      { icon: "smartphone", label: "Phone Charger" },
-    ],
-    perks: [
-      "The strongest and most stable for the steep Paltuding Ijen climb",
-      "Free 2 clean SNI helmets + 2 quality raincoats",
-      "Equipped with a phone holder for Google Maps navigation",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Yamaha NMax 155 Rental* (Rp 110,000/24 hours). Please share unit availability. Thank you!",
-  },
-  pcx: {
-    badge: "Luxury & Comfort",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "armchair", label: "Wide Soft Seat" },
-      { icon: "shield", label: "Safe ABS Brake" },
-      { icon: "key", label: "Smart Keyless" },
-    ],
-    perks: [
-      "Relaxed riding position, fatigue-free for long distances",
-      "Free 2 fragrant SNI helmets + emergency raincoat",
-      "Free pickup within Banyuwangi Kota Station area",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Honda PCX 160 ABS Rental* (Rp 115,000/24 hours). Please share unit availability. Thank you!",
-  },
-  vario: {
-    badge: "Sporty & Agile",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "zap", label: "Responsive Pull" },
-      { icon: "fuel", label: "eSP+ Economical" },
-      { icon: "package", label: "Helmet-In Storage" },
-    ],
-    perks: [
-      "Agile for city culinary tours & beach trips",
-      "Free 2 SNI helmets + 2 raincoats",
-      "Fuel-efficient with excellent engine performance",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Honda Vario Rental* (Rp 95,000/24 hours). Please share unit availability. Thank you!",
-  },
-  stylo: {
-    badge: "Retro Modern",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "sparkles", label: "Fashion Design" },
-      { icon: "zap", label: "160cc Power" },
-      { icon: "key", label: "Smart Key" },
-    ],
-    perks: [
-      "The most stylish retro scooter for aesthetic holiday photos",
-      "Powerful 160cc engine for uphill routes",
-      "Free 2 retro SNI helmets + raincoat",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Honda Stylo 160 Rental* (Rp 110,000/24 hours). Please share unit availability. Thank you!",
-  },
-  scoopy: {
-    badge: "Aesthetic Favorite",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "sparkles", label: "Unique Design" },
-      { icon: "fuel", label: "Very Economical" },
-      { icon: "smartphone", label: "USB Charger" },
-    ],
-    perks: [
-      "Young people's favorite for leisurely city & beach rides",
-      "Free 2 clean, fragrant SNI helmets + raincoat",
-      "Light, easy to ride, and super fuel-efficient",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Honda Scoopy Rental* (Rp 85,000/24 hours). Please share unit availability. Thank you!",
-  },
-  beat: {
-    badge: "Most Economical",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "fuel", label: "Economy Champion" },
-      { icon: "zap", label: "Super Light" },
-      { icon: "shield", label: "Combi Brake" },
-    ],
-    perks: [
-      "The most economical choice for fast mobility in Banyuwangi",
-      "Free 2 SNI helmets + complete raincoat",
-      "On-time unit pickup/delivery to stations / accommodations",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Honda BeAT Rental* (Rp 75,000/24 hours). Please share unit availability. Thank you!",
-  },
-};
-
 const galeriEn: Record<string, { title: string; desc: string }> = {
-  "/images/destinasi/kawahijen.jpg": { title: "Kawah Ijen Blue Fire", desc: "Turquoise Acid Lake & World-Legendary Blue Fire" },
-  "/images/destinasi/baluran.jpg": { title: "Bekol Savanna", desc: "The Wild Atmosphere of Africa van Java" },
-  "/images/destinasi/djawatan.jpg": { title: "De Djawatan", desc: "The Mystical Lord of the Rings Forest" },
-  "/images/destinasi/pulaumerah.jpg": { title: "Pulau Merah", desc: "Exotic Golden Hour Sunset" },
-  "/images/destinasi/menjangan.jpg": { title: "Menjangan Island", desc: "Underwater Paradise of the Bali Strait" },
-  "/images/destinasi/telukhijau.jpg": { title: "Green Bay", desc: "Hidden Crystal Beach" },
-  "/images/destinasi/tabuhan.jpg": { title: "Tabuhan Island", desc: "Uninhabited White Sand Island" },
-  "/images/destinasi/pantaibama.jpg": { title: "Bama Beach", desc: "Exotic Beach within Baluran Savanna" },
-  "/images/destinasi/greenisland.jpg": { title: "Green Island", desc: "Turquoise Water & Panoramic Peak" },
-  "/images/destinasi/alaspurwo.jpg": { title: "Alas Purwo", desc: "Ancient Forest & Wild Savanna" },
-  "/images/destinasi/airterjunjagir.jpg": { title: "Jagir Waterfall", desc: "Exotic Tropical Forest Waterfall" },
+  "/images/placeholders/landscape-01.svg": { title: "Kawah Ijen", desc: "A highland route around the crater" },
+  "/images/placeholders/landscape-07.svg": { title: "Baluran", desc: "Open savanna and coastal roads" },
+  "/images/placeholders/landscape-03.svg": { title: "De Djawatan", desc: "A shaded forest stop" },
+  "/images/placeholders/landscape-04.svg": { title: "Pulau Merah", desc: "A southern coast sunset" },
+  "/images/placeholders/landscape-05.svg": { title: "Menjangan", desc: "Clear water and island routes" },
+  "/images/placeholders/landscape-02.svg": { title: "Green Bay", desc: "A quiet coastal destination" },
+  "/images/placeholders/landscape-06.svg": { title: "Pulau Tabuhan", desc: "A small island escape" },
 };
 
 export function getPaketWisata(locale: Locale): Paket[] {
@@ -701,11 +596,6 @@ export function getOpenTrip(locale: Locale): OpenTrip[] {
 export function getArmadaMobil(locale: Locale): ArmadaMobil[] {
   if (locale === "id") return armadaMobil;
   return armadaMobil.map((u) => ({ ...u, ...armadaMobilEn[u.id] })) as unknown as ArmadaMobil[];
-}
-
-export function getArmadaMotor(locale: Locale): ArmadaMotor[] {
-  if (locale === "id") return armadaMotor;
-  return armadaMotor.map((u) => ({ ...u, ...armadaMotorEn[u.id] })) as unknown as ArmadaMotor[];
 }
 
 export function getGaleriItems(locale: Locale) {
@@ -744,14 +634,12 @@ export function getVehiclePrices(locale: Locale) {
     xenia: "Daihatsu All New Xenia",
     brio: "Honda All New Brio RS",
     agya: "Toyota All New Agya GR",
-    "pcx-160": "Honda PCX 160 ABS",
-    "nmax-155": "Yamaha NMax 155 Connected",
-    "stylo-160": "Honda Stylo 160",
-    vario: "Honda Vario 160 / 125",
-    "scoopy-smart": "Honda Scoopy Prestige",
-    beat: "Honda BeAT FI eSP",
   };
   return Object.fromEntries(
     Object.entries(vehiclePrices).map(([k, v]) => [k, { ...v, name: names[k] ?? v.name }])
   );
 }
+
+
+
+

@@ -1,20 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Clock,
-  CheckCircle2,
-  XCircle,
-  MessageCircle,
-  MapPin,
-  Compass,
-  ShieldCheck,
-  Sparkles,
-  CalendarDays,
-  Backpack,
-  ScrollText,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
 import { paketWisata, openTrip, buildWaUrl } from "@/lib/data";
 import { getDict, type Locale } from "@/lib/i18n";
 import TripFAQ from "./TripFAQ";
@@ -34,65 +20,55 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
   const customNote = "customNote" in tour ? tour.customNote : null;
 
   return (
-    <article className="bg-[#07090d]">
-      {/* Hero */}
-      <div className="relative min-h-[62vh] flex items-end pt-28 pb-12 overflow-hidden">
+    <article className="bg-[#f5f6f8] text-[#17202c]">
+      <div className="relative flex min-h-[460px] items-end overflow-hidden bg-[#0d1b2a] pb-12 pt-28 sm:min-h-[520px]">
         <Image
           src={tour.image}
           alt={tour.imageAlt}
           fill
           priority
           sizes="100vw"
-          className="object-cover brightness-[0.38]"
+          className="object-cover opacity-45"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07090d] via-[#07090d]/50 to-[#07090d]/70" />
+        <div className="absolute inset-0 bg-[#0d1b2a]/65" />
 
-        <div className="section-container relative z-10">
+        <div className="section-container relative z-10 w-full">
           <Link
-            href={isOpenTrip ? `${base}/open-trip` : `${base}/paket-wisata`}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-gray-300 hover:text-blue mb-6 transition-colors"
+            href={`${base}/paket-wisata`}
+            className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#dbeafe] transition-colors hover:text-white"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {d.trip.back}
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span
-              className={
-                isOpenTrip
-                  ? "inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[11px] font-bold bg-blue text-[#07090d]"
-                  : "inline-flex items-center gap-1 px-3 py-1 rounded-lg text-[11px] font-bold bg-blue/15 text-blue border border-blue/30"
-              }
-            >
-              {isOpenTrip ? "Open Trip" : tour.badge}
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#07090d]/80 backdrop-blur-md text-gray-200 border border-white/10">
-              <Clock className="w-3.5 h-3.5 text-blue" />
+          <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#dbeafe]">
+            <span className="font-semibold text-[#93c5fd]">{isOpenTrip ? "Open Trip" : tour.badge}</span>
+            <span className="flex items-center gap-2 border-l border-white/30 pl-5">
+              <Clock className="h-4 w-4" aria-hidden="true" />
               {tour.duration}
             </span>
           </div>
 
-          <h1 className="font-outfit text-3xl sm:text-5xl font-black text-white leading-tight mb-4 max-w-3xl">
+          <h1 className="max-w-4xl font-display text-4xl leading-tight text-white sm:text-6xl">
             {tour.title}
           </h1>
 
-          <p className="text-gray-300 text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
+          <p className="mb-7 mt-5 max-w-2xl text-sm leading-7 text-[#dbeafe] sm:text-base">
             {tour.desc}
           </p>
 
-          <div className="flex flex-wrap items-end gap-6 mb-6">
+          <div className="flex flex-wrap items-end gap-6">
             <div>
-              <span className="text-[10px] uppercase tracking-wider text-gray-400 block">
+              <span className="block text-xs font-medium text-[#bfdbfe]">
                 {isOpenTrip ? d.trip.priceWni : d.trip.pricePackage}
               </span>
-              <div className="font-outfit text-2xl sm:text-3xl font-black text-blue">
+              <div className="mt-1 font-display text-3xl text-white sm:text-4xl">
                 {tour.hargaDisplay}
-                <span className="text-sm text-gray-400 font-normal ml-1">{unit}</span>
+                <span className="ml-1 font-sans text-sm text-[#bfdbfe]">{unit}</span>
               </div>
               {hargaWna && (
-                <div className="text-xs text-gray-400 mt-1">
-                  {d.trip.priceWna}: <span className="text-blue font-semibold">{hargaWna}</span>
-                  {unit}
+                <div className="mt-1 text-xs text-[#bfdbfe]">
+                  {d.trip.priceWna}: {hargaWna} {unit}
                 </div>
               )}
             </div>
@@ -103,163 +79,90 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
               label={tour.slug}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold text-[#07090d] bg-blue-gradient shadow-blue hover:brightness-110 transition-all"
+              className="btn-blue text-sm"
             >
-              <MessageCircle className="w-4 h-4 fill-[#07090d]" />
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {d.trip.order}
             </WaLink>
           </div>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="section-container py-14 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left / main */}
-        <div className="lg:col-span-2 space-y-8">
-          {/* Destinasi */}
+      <div className="section-container grid grid-cols-1 gap-8 py-14 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-6">
           {"routes" in tour && tour.routes && (
-            <section className="rounded-2xl bg-[#0f1218] border border-[#1a1f2e] p-6">
-              <h2 className="font-outfit text-lg font-bold text-white mb-4 flex items-center gap-2">
-                <Compass className="w-5 h-5 text-blue" />
-                {d.trip.destination}
-              </h2>
-              <div className="space-y-2">
-                {tour.routes.map((r, i) => (
-                  <div key={i} className="text-sm text-gray-300">
-                    <span className="font-semibold text-blue">{r.opsi}: </span>
-                    {r.destinasi}
-                  </div>
+            <section className="border border-[#dbe1e8] bg-white p-6 sm:p-8">
+              <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#3b82f6]">{d.trip.destination}</p>
+              <div className="space-y-3 text-sm leading-6 text-[#5d6875]">
+                {tour.routes.map((route, index) => (
+                  <p key={index}>
+                    <span className="font-semibold text-[#0d1b2a]">{route.opsi}: </span>
+                    {route.destinasi}
+                  </p>
                 ))}
               </div>
-              {customNote && (
-                <p className="text-xs text-blue/90 italic mt-3 pt-3 border-t border-[#1a1f2e]">
-                  * {customNote}
-                </p>
-              )}
+              {customNote && <p className="mt-5 border-t border-[#dbe1e8] pt-4 text-sm leading-6 text-[#5d6875]">{customNote}</p>}
             </section>
           )}
 
-          {/* Rundown */}
-          <section className="rounded-2xl bg-[#0f1218] border border-[#1a1f2e] p-6">
-            <h2 className="font-outfit text-lg font-bold text-white mb-5 flex items-center gap-2">
-              <CalendarDays className="w-5 h-5 text-blue" />
-              {d.trip.rundown}
-            </h2>
-            <ol className="relative border-l border-[#1a1f2e] ml-2 space-y-4">
-              {tour.rundown.map((item, i) => (
-                <li key={i} className="ml-5">
-                  <span className="absolute -left-[7px] mt-1.5 w-3 h-3 rounded-full bg-blue ring-4 ring-[#0f1218]" />
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    {"day" in item && item.day && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue bg-blue/10 border border-blue/30 px-2 py-0.5 rounded">
-                        {item.day}
-                      </span>
-                    )}
-                    <span className="font-outfit text-sm font-bold text-white">{item.time}</span>
-                    <span className="text-sm text-gray-300">{item.activity}</span>
+          <section className="border border-[#dbe1e8] bg-white p-6 sm:p-8">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.14em] text-[#3b82f6]">{d.trip.rundown}</p>
+            <ol className="space-y-5">
+              {tour.rundown.map((item, index) => (
+                <li key={index} className="grid grid-cols-[76px_minmax(0,1fr)] gap-4 border-l-2 border-[#93c5fd] pl-4">
+                  <div>
+                    {"day" in item && item.day && <p className="text-xs font-semibold text-[#3b82f6]">{item.day}</p>}
+                    <p className="mt-1 text-sm font-bold text-[#0d1b2a]">{item.time}</p>
                   </div>
+                  <p className="text-sm leading-6 text-[#5d6875]">{item.activity}</p>
                 </li>
               ))}
             </ol>
           </section>
 
-          {/* Includes / Excludes */}
-          <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="rounded-2xl bg-[#0f1218] border border-[#1a1f2e] p-6">
-              <h3 className="font-outfit text-sm font-bold text-white mb-4 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                {d.trip.includes}
-              </h3>
-              <ul className="space-y-2 text-xs text-gray-300">
-                {tour.includes.map((it, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                    <span>{it}</span>
-                  </li>
-                ))}
+          <section className="grid gap-6 sm:grid-cols-2">
+            <div className="border border-[#dbe1e8] bg-white p-6 sm:p-8">
+              <h2 className="mb-4 font-display text-2xl text-[#0d1b2a]">{d.trip.includes}</h2>
+              <ul className="space-y-3 text-sm leading-6 text-[#5d6875]">
+                {tour.includes.map((item, index) => <li key={index}>{item}</li>)}
               </ul>
             </div>
-            <div className="rounded-2xl bg-[#0f1218] border border-[#1a1f2e] p-6">
-              <h3 className="font-outfit text-sm font-bold text-white mb-4 flex items-center gap-2">
-                <XCircle className="w-4 h-4 text-rose-400" />
-                {d.trip.excludes}
-              </h3>
-              <ul className="space-y-2 text-xs text-gray-300">
-                {tour.excludes.map((it, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <XCircle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
-                    <span>{it}</span>
-                  </li>
-                ))}
+            <div className="border border-[#dbe1e8] bg-white p-6 sm:p-8">
+              <h2 className="mb-4 font-display text-2xl text-[#0d1b2a]">{d.trip.excludes}</h2>
+              <ul className="space-y-3 text-sm leading-6 text-[#5d6875]">
+                {tour.excludes.map((item, index) => <li key={index}>{item}</li>)}
               </ul>
             </div>
           </section>
 
-          {/* Terms */}
-          <section className="rounded-2xl bg-[#0f1218] border border-[#1a1f2e] p-6">
-            <h2 className="font-outfit text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <ScrollText className="w-5 h-5 text-blue" />
-              {d.trip.terms}
-            </h2>
-            <ul className="space-y-2 text-xs text-gray-300">
-              {tour.terms.map((t, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue shrink-0 mt-1.5" />
-                  <span>{t}</span>
-                </li>
-              ))}
+          <section className="border border-[#dbe1e8] bg-white p-6 sm:p-8">
+            <h2 className="mb-4 font-display text-2xl text-[#0d1b2a]">{d.trip.terms}</h2>
+            <ul className="space-y-3 text-sm leading-6 text-[#5d6875]">
+              {tour.terms.map((item, index) => <li key={index}>{item}</li>)}
             </ul>
           </section>
 
-          {/* FAQ */}
           <section>
-            <h2 className="font-outfit text-lg font-bold text-white mb-4 flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-blue" />
-              {d.trip.faqTitle}
-            </h2>
+            <h2 className="mb-4 font-display text-2xl text-[#0d1b2a]">{d.trip.faqTitle}</h2>
             <TripFAQ items={tour.faq} />
           </section>
         </div>
 
-        {/* Right / sidebar */}
-        <aside className="space-y-4 lg:sticky lg:top-24 self-start">
-          <div className="rounded-2xl bg-[#0f1218] border border-blue/40 p-6 shadow-blue">
-            <div className="text-[10px] uppercase tracking-wider text-gray-400">
-              {isOpenTrip ? d.trip.priceWni : d.trip.pricePackage}
-            </div>
-            <div className="font-outfit text-2xl font-black text-blue mb-1">
+        <aside className="self-start lg:sticky lg:top-24">
+          <div className="border border-[#dbe1e8] bg-white p-6 sm:p-7">
+            <p className="text-xs font-medium text-[#5d6875]">{isOpenTrip ? d.trip.priceWni : d.trip.pricePackage}</p>
+            <div className="mt-1 font-display text-3xl text-[#0d1b2a]">
               {tour.hargaDisplay}
-              <span className="text-xs text-gray-400 font-normal ml-1">{unit}</span>
+              <span className="ml-1 font-sans text-sm text-[#5d6875]">{unit}</span>
             </div>
-            {hargaWna && (
-              <div className="text-xs text-gray-400 mb-1">
-                {d.trip.priceWna}: <span className="text-blue font-semibold">{hargaWna}</span>
-                {unit}
-              </div>
-            )}
+            {hargaWna && <p className="mt-1 text-xs text-[#5d6875]">{d.trip.priceWna}: {hargaWna} {unit}</p>}
 
-            <div className="mt-4 pt-4 border-t border-[#1a1f2e] space-y-2 text-xs text-gray-300">
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-blue shrink-0" />
-                <span>{tour.duration}</span>
-              </div>
-              {jadwal && (
-                <div className="flex items-start gap-2">
-                  <Sparkles className="w-4 h-4 text-blue shrink-0 mt-0.5" />
-                  <span>{jadwal}</span>
-                </div>
-              )}
-              {minPax && (
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-blue shrink-0" />
-                  <span>{d.trip.minPax} {minPax} {d.trip.pax}</span>
-                </div>
-              )}
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-blue shrink-0 mt-0.5" />
-                <span>{tour.meetingPoint}</span>
-              </div>
-            </div>
+            <dl className="mt-6 space-y-4 border-t border-[#dbe1e8] pt-5 text-sm text-[#5d6875]">
+              <div className="flex items-start gap-3"><dt><Clock className="h-4 w-4 text-[#3b82f6]" aria-hidden="true" /></dt><dd>{tour.duration}</dd></div>
+              {jadwal && <div className="flex items-start gap-3"><dt className="font-semibold text-[#0d1b2a]">Jadwal</dt><dd>{jadwal}</dd></div>}
+              {minPax && <div className="flex items-start gap-3"><dt className="font-semibold text-[#0d1b2a]">{d.trip.minPax}</dt><dd>{minPax} {d.trip.pax}</dd></div>}
+              <div className="flex items-start gap-3"><dt><MapPin className="h-4 w-4 text-[#3b82f6]" aria-hidden="true" /></dt><dd>{tour.meetingPoint}</dd></div>
+            </dl>
 
             <WaLink
               href={waUrl}
@@ -267,45 +170,28 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
               label={tour.slug}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-[#07090d] bg-blue-gradient shadow-blue hover:brightness-110 transition-all"
+              className="btn-blue mt-6 w-full"
             >
-              <MessageCircle className="w-4 h-4 fill-[#07090d]" />
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
               {d.trip.booking}
             </WaLink>
           </div>
 
-          {/* Gear */}
-          <div className="rounded-2xl bg-[#0f1218] border border-[#1a1f2e] p-6">
-            <h3 className="font-outfit text-sm font-bold text-white mb-3 flex items-center gap-2">
-              <Backpack className="w-4 h-4 text-blue" />
-              {d.trip.gear}
-            </h3>
-            <ul className="space-y-1.5 text-xs text-gray-300">
-              {tour.gear.map((g, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue shrink-0 mt-1.5" />
-                  <span>{g}</span>
-                </li>
-              ))}
+          <div className="mt-4 border border-[#dbe1e8] bg-white p-6">
+            <h2 className="font-display text-2xl text-[#0d1b2a]">{d.trip.gear}</h2>
+            <ul className="mt-4 space-y-2 text-sm leading-6 text-[#5d6875]">
+              {tour.gear.map((item, index) => <li key={index}>{item}</li>)}
             </ul>
           </div>
 
-          {/* Rental cross-sell */}
-          <div className="rounded-2xl bg-[#0f1218] border border-blue/30 p-6">
-            <h3 className="font-outfit text-sm font-bold text-white mb-2">
-              {locale === "en" ? "Need a car or motorbike?" : "Butuh sewa mobil atau motor?"}
-            </h3>
-            <p className="text-xs text-gray-300 mb-4 leading-relaxed">
-              {locale === "en"
-                ? "Well-maintained fleet, self drive or with driver, 24-hour pickup in Banyuwangi."
-                : "Armada terawat, lepas kunci atau dengan driver, antar-jemput 24 jam di Banyuwangi."}
+          <div className="mt-4 border border-[#dbe1e8] bg-[#0d1b2a] p-6 text-white">
+            <h2 className="font-display text-2xl">{locale === "en" ? "Need a vehicle?" : "Butuh kendaraan?"}</h2>
+            <p className="mt-3 text-sm leading-6 text-[#dbeafe]">
+              {locale === "en" ? "Choose a car or motorbike for the rest of your route." : "Pilih mobil atau motor untuk melanjutkan rute perjalanan Anda."}
             </p>
-            <Link
-              href={`${base}/sewa-armada`}
-              className="inline-flex items-center gap-2 text-sm font-bold text-blue hover:brightness-110 transition-all"
-            >
-              {locale === "en" ? "View rental fleet" : "Lihat sewa armada"}
-              <ArrowRight className="w-4 h-4" />
+            <Link href={`${base}/sewa-armada`} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#93c5fd] hover:text-white">
+              {locale === "en" ? "View cars" : "Lihat sewa mobil"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </aside>

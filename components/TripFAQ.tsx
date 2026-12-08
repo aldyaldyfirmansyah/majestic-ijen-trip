@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 export default function TripFAQ({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
@@ -9,31 +9,21 @@ export default function TripFAQ({ items }: { items: { q: string; a: string }[] }
   if (!items?.length) return null;
 
   return (
-    <div className="space-y-3">
-      {items.map((faq, idx) => {
-        const isOpen = open === idx;
+    <div className="divide-y divide-[#dbe1e8] border-y border-[#dbe1e8] bg-white">
+      {items.map((faq, index) => {
+        const isOpen = open === index;
         return (
-          <div key={idx} className="rounded-xl bg-[#131720] border border-[#1a1f2e] overflow-hidden">
+          <div key={index}>
             <button
               type="button"
-              onClick={() => setOpen(isOpen ? null : idx)}
-              className="w-full p-4 text-left flex items-center justify-between gap-3 text-sm font-semibold text-white hover:text-blue transition-colors"
+              onClick={() => setOpen(isOpen ? null : index)}
+              aria-expanded={isOpen}
+              className="flex min-h-14 w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-[#0d1b2a] transition-colors hover:text-[#2563eb]"
             >
-              <span className="flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-blue shrink-0" />
-                {faq.q}
-              </span>
-              <ChevronDown
-                className={`w-4 h-4 text-blue shrink-0 transition-transform duration-300 ${
-                  isOpen ? "rotate-180" : ""
-                }`}
-              />
+              <span>{faq.q}</span>
+              <ChevronDown className={`h-4 w-4 shrink-0 text-[#3b82f6] transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
             </button>
-            {isOpen && (
-              <div className="px-4 pb-4 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[#1a1f2e] pt-3">
-                {faq.a}
-              </div>
-            )}
+            {isOpen && <div className="border-t border-[#dbe1e8] px-5 pb-5 pt-4 text-sm leading-6 text-[#5d6875]">{faq.a}</div>}
           </div>
         );
       })}

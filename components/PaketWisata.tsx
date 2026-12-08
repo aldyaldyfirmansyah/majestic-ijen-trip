@@ -4,13 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  Clock,
-  CheckCircle2,
   MessageCircle,
-  Sparkles,
   ArrowRight,
-  ShieldCheck,
-  Compass,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -32,9 +27,7 @@ const filterTabs = (locale: Locale) => {
 
 function routePath(tour: { slug: string; categories: string[] }, locale: Locale) {
   const base = locale === "en" ? "/en" : "";
-  return tour.categories.includes("opentrip")
-    ? `${base}/open-trip/${tour.slug}`
-    : `${base}/paket-wisata/${tour.slug}`;
+  return `${base}/paket-wisata/${tour.slug}`;
 }
 
 function CardSlideshow({ images, alt }: { images: string[]; alt: string }) {
@@ -173,7 +166,6 @@ export default function PaketWisata({
           {shownTours.map((tour) => {
             const waUrl = buildWaUrl(tour.waMessage);
             const isOpenTrip = tour.categories.includes("opentrip");
-            const minPax = "minPax" in tour ? tour.minPax : null;
 
             return (
               <div

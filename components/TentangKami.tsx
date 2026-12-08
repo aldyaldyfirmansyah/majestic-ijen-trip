@@ -1,195 +1,79 @@
-import { Shield, Sparkles, MapPin, Star, CheckCircle2 } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 import { buildWaUrl } from "@/lib/data";
 import { getDict, type Locale } from "@/lib/i18n";
 import WaLink from "./WaLink";
 
-const MAPS_URL = "https://maps.app.goo.gl/C1eoJE9TzJYoHJVU6";
-const MAP_EMBED_URL =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3948.642993687454!2d114.3585051!3d-8.2386073!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd15baac5198c1b%3A0xc1c002d38d0f4721!2sIndoTrans%20Wisata%20(Open%20Trip%20%26%20Private%20Trip%20Banyuwangi)!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid";
+const MAPS_URL = "https://maps.app.goo.gl/cgjaRSSASGvZUwpL8";
 
 export default function TentangKami({ locale = "id" }: { locale?: Locale }) {
   const d = getDict(locale);
-  const waContactUrl = buildWaUrl(d.tentang.waContact);
+  const base = locale === "en" ? "/en" : "";
 
   return (
-    <section id="tentang-kami" className="py-20 bg-[#0a0d14] relative overflow-hidden">
-      {/* Decorative Orb */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-blue/5 rounded-full blur-3xl pointer-events-none" />
+    <main className="bg-[#f5f6f8] text-[#17202c]">
+      <section className="bg-[#0d1b2a] py-24 text-white sm:py-32">
+        <div className="section-container max-w-5xl">
+          <p className="text-sm font-semibold text-[#93c5fd]">{d.tentang.tag}</p>
+          <h1 className="mt-5 max-w-4xl font-display text-5xl leading-tight sm:text-7xl">{d.tentang.heading}</h1>
+          <p className="mt-7 max-w-2xl text-sm leading-7 text-[#dbeafe] sm:text-base">{d.tentang.subtitle}</p>
+        </div>
+      </section>
 
-      <div className="section-container relative z-10">
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="section-tag">
-            <Sparkles className="w-4 h-4 text-blue" />
-            {d.tentang.tag}
-          </div>
-          <h2 className="font-outfit text-2xl sm:text-4xl font-extrabold text-white mb-4">
-            {d.tentang.title1}{" "}
-            <span className="text-blue-gradient">{d.tentang.title2}</span>
-          </h2>
-          <p className="text-gray-400 text-sm sm:text-base leading-relaxed">{d.tentang.subtitle}</p>
+      <section className="section-container grid gap-12 py-20 lg:grid-cols-[0.9fr_1.1fr] lg:py-28">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3b82f6]">{d.tentang.badge}</p>
+          <h2 className="mt-5 font-display text-4xl leading-tight text-[#0d1b2a] sm:text-5xl">{d.tentang.title1} {d.tentang.title2}</h2>
+          <p className="mt-6 text-sm leading-7 text-[#5d6875] sm:text-base">{d.tentang.body}</p>
+          <WaLink href={buildWaUrl(d.tentang.waContact)} location="tentang-kami" target="_blank" rel="noopener noreferrer" className="btn-blue mt-8 text-sm">
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            {d.tentang.cta}
+          </WaLink>
         </div>
 
-        {/* Story & Values Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue/15 text-blue border border-blue/30">
-              <Shield className="w-3.5 h-3.5" />
-              {d.tentang.badge}
-            </div>
-
-            <h3 className="font-outfit text-xl sm:text-2xl font-bold text-white">
-              {d.tentang.heading}
-            </h3>
-
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed">{d.tentang.body}</p>
-
-            <div className="space-y-3 pt-2">
-              {d.tentang.values.map((v, i) => (
-                <div key={i} className="flex gap-3">
-                  <CheckCircle2 className="w-5 h-5 text-blue shrink-0 mt-0.5" />
-                  <div>
-                    <h4 className="text-sm font-semibold text-white">{v.title}</h4>
-                    <p className="text-xs text-gray-400 mt-0.5">{v.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-4">
-              <WaLink href={waContactUrl} location="tentang-kami" target="_blank" rel="noopener noreferrer" className="btn-blue text-xs sm:text-sm">
-                {d.tentang.cta}
-              </WaLink>
-            </div>
-          </div>
-
-          {/* Stats Highlight Card */}
-          <div className="card-dark p-6 sm:p-8 bg-gradient-to-br from-[#131720] to-[#0f1218] border-blue/30 shadow-blue">
-            <h4 className="font-outfit text-lg font-bold text-white mb-6 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-blue" />
-              {d.tentang.statsTitle}
-            </h4>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 rounded-xl bg-[#07090d]/80 border border-[#1a1f2e]">
-                <div className="font-outfit text-2xl sm:text-3xl font-extrabold text-blue">18+</div>
-                <div className="text-xs text-gray-400 mt-1">{d.tentang.statFleet}</div>
+        <div className="border-l-2 border-[#3b82f6] pl-6 sm:pl-8">
+          <div className="space-y-8">
+            {d.tentang.values.map((value) => (
+              <div key={value.title}>
+                <h3 className="font-display text-2xl text-[#0d1b2a]">{value.title}</h3>
+                <p className="mt-2 text-sm leading-7 text-[#5d6875]">{value.desc}</p>
               </div>
-
-              <div className="p-4 rounded-xl bg-[#07090d]/80 border border-[#1a1f2e]">
-                <div className="font-outfit text-2xl sm:text-3xl font-extrabold text-blue">24 Jam</div>
-                <div className="text-xs text-gray-400 mt-1">{d.tentang.statPickup}</div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#07090d]/80 border border-[#1a1f2e]">
-                <div className="font-outfit text-2xl sm:text-3xl font-extrabold text-blue">100%</div>
-                <div className="text-xs text-gray-400 mt-1">{d.tentang.statTransparent}</div>
-              </div>
-
-              <div className="p-4 rounded-xl bg-[#07090d]/80 border border-[#1a1f2e]">
-                <div className="font-outfit text-2xl sm:text-3xl font-extrabold text-blue">Guide</div>
-                <div className="text-xs text-gray-400 mt-1">{d.tentang.statGuide}</div>
-              </div>
-            </div>
-
-            <div className="mt-6 p-4 rounded-xl bg-blue/5 border border-blue/20 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-blue/15 flex items-center justify-center shrink-0">
-                <MapPin className="w-5 h-5 text-blue" />
-              </div>
-              <div className="text-xs">
-                <div className="font-semibold text-white">{d.tentang.basecamp}</div>
-                <div className="text-gray-400">{d.tentang.address}</div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        {/* Placeholders Row: Google Maps + Google Review */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Google Maps Placeholder */}
-          <div className="card-dark p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-5 h-5 text-blue" />
-                  <h3 className="font-outfit text-base sm:text-lg font-bold text-white">
-                    {d.tentang.locationTitle}
-                  </h3>
-                </div>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors"
-                >
-                  <CheckCircle2 className="w-3 h-3" />
-                  {d.tentang.verification}
-                </a>
-              </div>
-
-              <p className="text-xs text-gray-400 mb-4">{d.tentang.locationDesc}</p>
-            </div>
-
-            {/* Map Frame with Overlay */}
-            {/* Peta lokasi akan dipasang setelah link Google Maps dibagikan */}
+      <section className="bg-white py-20 sm:py-24">
+        <div className="section-container grid gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-center">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3b82f6]">{d.tentang.locationTitle}</p>
+            <h2 className="mt-5 font-display text-4xl text-[#0d1b2a]">{d.tentang.mapTitle}</h2>
+            <p className="mt-5 max-w-xl text-sm leading-7 text-[#5d6875]">{d.tentang.locationDesc}</p>
+            <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#2563eb] hover:text-[#0d1b2a]">
+              <MapPin className="h-4 w-4" aria-hidden="true" />
+              {d.tentang.openMaps}
+            </a>
           </div>
+          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex min-h-64 items-end border border-[#dbe1e8] bg-[#0d1b2a] p-6 text-white transition-colors hover:bg-[#15283a]">
+            <span>
+              <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-[#93c5fd]">Majestic Ijen Trip</span>
+              <span className="mt-2 block font-display text-3xl">{d.tentang.basecamp}</span>
+              <span className="mt-2 block text-sm text-[#dbeafe]">{d.tentang.address}</span>
+            </span>
+          </a>
+        </div>
+      </section>
 
-          {/* Google Reviews , awaiting verification */}
-          <div className="card-dark p-5 sm:p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2">
-                  <Star className="w-5 h-5 text-blue" />
-                  <h3 className="font-outfit text-base sm:text-lg font-bold text-white">
-                    {d.tentang.reviewsTitle}
-                  </h3>
-                </div>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors"
-                >
-                  <CheckCircle2 className="w-3 h-3" />
-                  {d.tentang.waiting}
-                </a>
-              </div>
-
-              <p className="text-xs text-gray-400 mb-4">{d.tentang.reviewsDesc}</p>
-            </div>
-
-            <div className="rounded-xl bg-[#0a0d14] border border-[#1a1f2e] p-5 text-center">
-              <div className="w-12 h-12 rounded-full bg-blue/15 border border-blue/30 flex items-center justify-center mx-auto mb-3">
-                <Star className="w-6 h-6 text-blue" />
-              </div>
-              <div className="text-sm font-semibold text-white mb-1">{d.tentang.reviewsSoon}</div>
-              <div className="text-[11px] text-gray-400 leading-relaxed mb-4">{d.tentang.reviewsSoonDesc}</div>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-blue flex-1 justify-center text-xs py-2.5"
-                >
-                  {d.tentang.viewReviews}
-                </a>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center px-3 py-2.5 rounded-xl text-xs font-semibold text-gray-200 bg-[#131720] border border-[#1a1f2e] hover:border-blue hover:text-blue transition-all"
-                >
-                  {d.tentang.writeReview}
-                </a>
-              </div>
-            </div>
-
-            <div className="mt-4 pt-3 border-t border-[#1a1f2e] text-center text-[11px] text-gray-500">
-              {d.tentang.thanks}
-            </div>
+      <section className="section-container py-20 sm:py-24">
+        <div className="max-w-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3b82f6]">{locale === "en" ? "Plan your route" : "Rencanakan rute"}</p>
+          <h2 className="mt-5 font-display text-4xl text-[#0d1b2a] sm:text-5xl">{locale === "en" ? "Start with the places you want to see." : "Mulai dari tempat yang ingin Anda datangi."}</h2>
+          <p className="mt-5 text-sm leading-7 text-[#5d6875]">{locale === "en" ? "Tell us your dates and route. We will help you choose a package or car that fits the plan." : "Sampaikan tanggal dan rute Anda. Kami akan membantu memilih paket atau mobil yang sesuai."}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={`${base}/paket-wisata`} className="btn-blue">{locale === "en" ? "View tour packages" : "Lihat paket wisata"}</a>
+            <a href={`${base}/sewa-armada`} className="btn-outline-blue">{locale === "en" ? "View cars" : "Lihat mobil"}</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   );
 }

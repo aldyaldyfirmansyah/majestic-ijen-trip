@@ -7,7 +7,7 @@ import { buildWaUrl } from "@/lib/data";
 
 const services = [
   { href: "/paket-wisata", title: "Paket wisata", text: "Rute sehari sampai perjalanan beberapa malam dengan detail biaya dan jadwal yang jelas.", icon: Compass },
-  { href: "/open-trip", title: "Open trip", text: "Gabung perjalanan ke Ijen, Baluran, atau Menjangan sesuai jadwal yang tersedia.", icon: Compass },
+  { href: "/paket-wisata", title: "Paket open trip", text: "Gabung perjalanan ke Ijen, Baluran, atau Menjangan sesuai jadwal yang tersedia.", icon: Compass },
   { href: "/sewa-armada", title: "Sewa kendaraan", text: "Pilih mobil atau motor untuk perjalanan keluarga dan kebutuhan mobilitas di Banyuwangi.", icon: CarFront },
 ];
 
@@ -46,7 +46,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3"><Link href="/paket-wisata" className="btn-blue">Lihat paket wisata</Link><Link href="/galeri" className="btn-outline-blue">Lihat galeri</Link></div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden border border-white/15">
-            <Image src="/images/destinasi/kawahijen.jpg" alt="Kawah Ijen Banyuwangi" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+            <Image src="/images/placeholders/landscape-01.svg" alt="Placeholder lanskap perjalanan Majestic Ijen Trip" fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
             <div className="absolute inset-0 bg-[#0d1b2a]/20" />
           </div>
         </div>

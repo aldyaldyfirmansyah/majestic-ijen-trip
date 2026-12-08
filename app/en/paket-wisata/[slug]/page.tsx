@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { paketWisata, SITE_URL, SITE_NAME } from "@/lib/data";
-import { getPaketWisata } from "@/lib/data.en";
+import { openTrip, paketWisata, SITE_URL, SITE_NAME } from "@/lib/data";
+import { getOpenTrip, getPaketWisata } from "@/lib/data.en";
 import TripDetail from "@/components/TripDetail";
 
 export function generateStaticParams() {
-  return paketWisata.map((t) => ({ slug: t.slug }));
+  return [...paketWisata, ...openTrip].map((t) => ({ slug: t.slug }));
 }
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const tour = getPaketWisata("en").find((t) => t.slug === slug);
+  const tour = [...getPaketWisata("en"), ...getOpenTrip("en")].find((t) => t.slug === slug);
   if (!tour) return {};
 
   const url = `${SITE_URL}/en/paket-wisata/${tour.slug}`;
@@ -54,7 +54,7 @@ export async function generateMetadata({
 
 export default async function PaketDetailPageEn({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const tour = getPaketWisata("en").find((t) => t.slug === slug);
+  const tour = [...getPaketWisata("en"), ...getOpenTrip("en")].find((t) => t.slug === slug);
   if (!tour) notFound();
 
   const url = `${SITE_URL}/en/paket-wisata/${tour.slug}`;

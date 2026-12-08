@@ -1,11 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Car, Bike, Check, MessageCircle, Shield, ArrowRight } from "lucide-react";
+import { Check, MessageCircle, Shield, ArrowRight } from "lucide-react";
 import { buildWaUrl } from "@/lib/data";
-import { getArmadaMobil, getArmadaMotor } from "@/lib/data.en";
+import { getArmadaMobil } from "@/lib/data.en";
 import { getDict, type Locale } from "@/lib/i18n";
 import WaLink from "./WaLink";
 
@@ -18,52 +17,21 @@ export default function SewaArmada({
 }) {
   const d = getDict(locale);
   const base = locale === "en" ? "/en" : "";
-  const [activeTab, setActiveTab] = useState<"car" | "bike">("car");
   const mobil = getArmadaMobil(locale);
-  const motor = getArmadaMotor(locale);
-
-  const currentList = activeTab === "car" ? mobil : motor;
-  const shownList = teaser ? currentList.slice(0, 8) : currentList;
+  const shownList = teaser ? mobil.slice(0, 8) : mobil;
 
   return (
     <section id="sewa-armada" className="py-20 bg-[#0a0d14] relative">
       <div className="section-container">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="mx-auto mb-12 max-w-2xl text-center">
           <div className="section-tag">
-            <Shield className="w-4 h-4 text-blue" />
+            <Shield className="h-4 w-4 text-blue" />
             {d.armada.tag}
           </div>
-          <h2 className="font-outfit text-2xl sm:text-4xl font-extrabold text-white mb-4">
+          <h2 className="font-outfit mb-4 text-2xl font-extrabold text-white sm:text-4xl">
             {d.armada.title1} <span className="text-blue-gradient">{d.armada.title2}</span>
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base">{d.armada.subtitle}</p>
-        </div>
-
-        {/* Category Toggle */}
-        <div className="flex justify-center gap-3 mb-12">
-          <button
-            onClick={() => setActiveTab("car")}
-            className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-              activeTab === "car"
-                ? "bg-blue text-[#07090d] shadow-blue"
-                : "bg-[#131720] text-gray-400 hover:text-white border border-[#1a1f2e]"
-            }`}
-          >
-            <Car className="w-4 h-4" />
-            {d.armada.carTab} ({mobil.length} {d.armada.options})
-          </button>
-          <button
-            onClick={() => setActiveTab("bike")}
-            className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all ${
-              activeTab === "bike"
-                ? "bg-blue text-[#07090d] shadow-blue"
-                : "bg-[#131720] text-gray-400 hover:text-white border border-[#1a1f2e]"
-            }`}
-          >
-            <Bike className="w-4 h-4" />
-            {d.armada.bikeTab} ({motor.length} {d.armada.options})
-          </button>
+          <p className="text-sm text-gray-400 sm:text-base">{d.armada.subtitle}</p>
         </div>
 
         {/* Grid */}

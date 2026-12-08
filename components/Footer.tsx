@@ -30,9 +30,9 @@ export default function Footer() {
     { href: `${base}/paket-wisata/one-day-menjangan-baluran`, label: d.footer.feat2 },
     { href: `${base}/paket-wisata/2d1n`, label: d.footer.feat3 },
     { href: `${base}/paket-wisata/3d2n`, label: d.footer.feat4 },
-    { href: `${base}/open-trip/kawah-ijen`, label: d.footer.feat5 },
-    { href: `${base}/open-trip/baluran`, label: d.footer.feat6 },
-    { href: `${base}/open-trip/menjangan-tabuhan`, label: d.footer.feat7 },
+    { href: `${base}/paket-wisata/kawah-ijen`, label: d.footer.feat5 },
+    { href: `${base}/paket-wisata/baluran`, label: d.footer.feat6 },
+    { href: `${base}/paket-wisata/menjangan-tabuhan`, label: d.footer.feat7 },
   ];
 
   return (
@@ -57,40 +57,7 @@ export default function Footer() {
             <p className="text-gray-400 text-xs leading-relaxed mb-4">{d.footer.brandDesc}</p>
             <div className="flex gap-3 text-blue">
               <a
-                href="https://www.instagram.com/adiajayatour/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-[#131720] border border-[#1a1f2e] flex items-center justify-center hover:border-blue transition-colors"
-                aria-label="Instagram Majestic Ijen Trip"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  className="w-4 h-4"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="2" width="20" height="20" rx="5" />
-                  <circle cx="12" cy="12" r="4" />
-                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                </svg>
-              </a>
-              <a
-                href="https://www.tiktok.com/@adiajayatour"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-[#131720] border border-[#1a1f2e] flex items-center justify-center hover:border-blue transition-colors"
-                aria-label="TikTok Majestic Ijen Trip"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
-                  <path d="M16.5 3c.3 2.1 1.5 3.6 3.5 3.9V9c-1.4 0-2.6-.4-3.6-1.1v6.3c0 3.1-2.4 5.6-5.5 5.6S5.4 17.3 5.4 14.2c0-3 2.3-5.4 5.2-5.6v2.8c-1.4.2-2.4 1.4-2.4 2.8 0 1.6 1.3 2.8 2.9 2.8s2.9-1.2 2.9-2.8V3h2.5Z" />
-                </svg>
-              </a>
-              <a
-                href="https://maps.app.goo.gl/C1eoJE9TzJYoHJVU6"
+                href="https://maps.app.goo.gl/cgjaRSSASGvZUwpL8"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg bg-[#131720] border border-[#1a1f2e] flex items-center justify-center hover:border-blue transition-colors"
@@ -144,7 +111,7 @@ export default function Footer() {
                 <div>
                   <p className="text-gray-300 font-medium mb-1">{d.footer.officeOperationCheckpoint}</p>
                   <a
-                    href="https://maps.app.goo.gl/C1eoJE9TzJYoHJVU6"
+                    href="https://maps.app.goo.gl/cgjaRSSASGvZUwpL8"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="hover:text-blue transition-colors"
@@ -174,7 +141,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-[#1a1f2e] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
           <div>
-            &copy; {currentYear} PT. INDORAYA TRANATA SARANA. {d.footer.rights}
+            &copy; {currentYear} Majestic Ijen Trip. {d.footer.rights}
           </div>
           <div className="flex items-center gap-4">
             <span>{d.footer.location}</span>

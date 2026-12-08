@@ -61,7 +61,7 @@ export const metadata: Metadata = {
       "Paket wisata Kawah Ijen Blue Fire, Safari Baluran, De Djawatan & sewa mobil motor terpercaya di Banyuwangi. Armada baru, driver berlisensi, harga transparan.",
     images: [
       {
-        url: "/images/hero_bg.jpg",
+        url: "/images/placeholders/landscape-01.svg",
         width: 1200,
         height: 630,
         alt: "Majestic Ijen Trip – Tour & Travel Terpercaya",
@@ -95,30 +95,13 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "TouristAgency",
   name: SITE_NAME,
-  alternateName: "IndoTrans Wisata (Open Trip & Private Trip Banyuwangi)",
+  alternateName: "Majestic Ijen Trip",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.svg`,
   telephone: "+62-851-4379-9798",
   email: "majesticijentrip@gmail.com",
-  sameAs: [
-    "https://maps.app.goo.gl/C1eoJE9TzJYoHJVU6",
-    "https://www.instagram.com/adiajayatour/",
-    "https://www.tiktok.com/@adiajayatour",
-  ],
-  hasMap: "https://maps.app.goo.gl/C1eoJE9TzJYoHJVU6",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Jl. Kapten Sarpan No. 27",
-    addressLocality: "Banyuwangi",
-    addressRegion: "Jawa Timur",
-    postalCode: "68422",
-    addressCountry: "ID",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: -8.2386073,
-    longitude: 114.3585051,
-  },
+  sameAs: ["https://maps.app.goo.gl/cgjaRSSASGvZUwpL8"],
+  hasMap: "https://maps.app.goo.gl/cgjaRSSASGvZUwpL8",
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],

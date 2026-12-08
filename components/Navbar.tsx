@@ -19,7 +19,6 @@ export default function Navbar() {
     { href: `${base}/#home`, label: d.nav.home },
     { href: `${base}/tentang-kami`, label: d.nav.about },
     { href: `${base}/paket-wisata`, label: d.nav.packages },
-    { href: `${base}/open-trip`, label: "Open Trip" },
     { href: `${base}/sewa-armada`, label: d.nav.fleet },
     { href: `${base}/galeri`, label: d.nav.gallery },
     { href: `${base}/kontak`, label: "Kontak" },
