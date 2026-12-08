@@ -21,7 +21,7 @@ export default function FAQ({ locale = "id" }: { locale?: Locale }) {
           <h2 className="font-outfit text-2xl sm:text-4xl font-extrabold text-white mb-4">
             {d.faq.title1} <span className="text-blue-gradient">{d.faq.title2}</span>
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base">{d.faq.subtitle}</p>
+          <p className="text-[#cbd5e1] text-sm sm:text-base">{d.faq.subtitle}</p>
         </div>
 
         {/* Accordion List */}
@@ -31,7 +31,7 @@ export default function FAQ({ locale = "id" }: { locale?: Locale }) {
             return (
               <div
                 key={idx}
-                className="card-dark overflow-hidden transition-all duration-300"
+                className="overflow-hidden rounded-md border border-white/10 bg-[#15283a] transition-all duration-300"
               >
                 <button
                   type="button"
@@ -47,7 +47,7 @@ export default function FAQ({ locale = "id" }: { locale?: Locale }) {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-5 text-xs sm:text-sm text-gray-300 leading-relaxed border-t border-[#1a1f2e] pt-4">
+                  <div className="px-5 pb-5 text-xs leading-relaxed text-[#dbeafe] sm:text-sm border-t border-white/10 pt-4">
                     {faq.a}
                   </div>
                 )}
