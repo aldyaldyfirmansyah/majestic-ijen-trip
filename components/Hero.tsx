@@ -63,7 +63,7 @@ export default function Hero({ locale = "id" }: { locale?: Locale }) {
 
         <div className="absolute inset-0 bg-[#0d1b2a]/55" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d1b2a]/95 via-[#0d1b2a]/65 to-[#0d1b2a]/20" />
-        <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#f5f6f8] to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-t from-[#f1f3f6] to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">

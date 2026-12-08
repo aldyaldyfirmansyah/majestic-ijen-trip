@@ -13,7 +13,7 @@ const services = [
 
 export default function Home() {
   return (
-    <main className="bg-[#f5f6f8] text-[#17202c]">
+    <main className="bg-[#f1f3f6] text-[#17202c]">
       <Hero />
       <section className="section-container py-20 lg:py-28" aria-labelledby="services-title">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">

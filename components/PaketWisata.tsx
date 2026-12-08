@@ -139,7 +139,7 @@ export default function PaketWisata({
   const shownTours = teaser ? filteredTours.slice(0, 6) : filteredTours;
 
   return (
-    <section id="paket-wisata" className="py-24 bg-[#f5f6f8] text-[#17202c] relative">
+    <section id="paket-wisata" className="py-24 bg-[#f1f3f6] text-[#17202c] relative">
       <div className="section-container">
         <div className="max-w-3xl mb-14">
           <p className="section-tag">{d.paket.tag}</p>
