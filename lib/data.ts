@@ -1501,6 +1501,7 @@ export const armadaMobil = [
     harga: 4000000,
     hargaDisplay: "Rp 4.000.000",
     unit: "/ Hari (All-In)",
+    routePrices: [{ label: "City Tour", value: "Rp 2.750.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 1.500.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 4.000.000" }, { label: "Drop-off Bali", value: "Rp 4.500.000" }, { label: "Drop-off Bromo", value: "Rp 3.500.000" }],
     image: "/images/armada/alphard.jpg",
     imageAlt: "Sewa Toyota Alphard Banyuwangi",
     specs: [
@@ -1540,13 +1541,14 @@ export const armadaMobil = [
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Fortuner VRZ* (Rp 1.100.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
   },
   {
-    id: "zenix",
-    title: "Toyota Innova Zenix Hybrid",
+    id: "zenix-v",
+    title: "Toyota Innova Zenix V",
     badge: "Modern & Premium",
     transmission: "Automatic",
     harga: 850000,
     hargaDisplay: "Rp 850.000",
     unit: "/ 24 Jam",
+    routePrices: [{ label: "City Tour", value: "Rp 1.300.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 600.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 2.500.000" }, { label: "Drop-off Bali", value: "Rp 2.500.000" }, { label: "Drop-off Bromo", value: "Rp 2.000.000" }],
     image: "/images/armada/zenix.jpg",
     imageAlt: "Rental Toyota Innova Zenix Banyuwangi",
     specs: [
@@ -1563,6 +1565,21 @@ export const armadaMobil = [
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Innova Zenix* (Rp 850.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
   },
   {
+    id: "zenix-q",
+    title: "Toyota Innova Zenix Q",
+    badge: "Modern & Premium",
+    transmission: "Automatic",
+    harga: 1000000,
+    hargaDisplay: "Rp 1.000.000",
+    unit: "/ Hari (All-In)",
+    routePrices: [{ label: "City Tour", value: "Rp 1.500.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 800.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 3.000.000" }, { label: "Drop-off Bali", value: "Rp 3.000.000" }, { label: "Drop-off Bromo", value: "Rp 2.250.000" }],
+    image: "/images/armada/zenix.jpg",
+    imageAlt: "Rental Toyota Innova Zenix Q Banyuwangi",
+    specs: [],
+    perks: [],
+    waMessage: "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Innova Zenix Q*. Mohon info ketersediaan unit dan rute. Terima kasih!",
+  },
+  {
     id: "reborn",
     title: "Toyota Innova Reborn",
     badge: "Favorit Keluarga",
@@ -1570,6 +1587,7 @@ export const armadaMobil = [
     harga: 550000,
     hargaDisplay: "Rp 550.000",
     unit: "/ 24 Jam",
+    routePrices: [{ label: "City Tour", value: "Rp 900.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 350.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 1.800.000" }, { label: "Drop-off Bali", value: "Rp 1.800.000" }, { label: "Drop-off Bromo", value: "Rp 1.500.000" }],
     image: "/images/armada/reborn.jpg",
     imageAlt: "Rental Toyota Innova Reborn Banyuwangi",
     specs: [
@@ -1593,6 +1611,7 @@ export const armadaMobil = [
     harga: 1200000,
     hargaDisplay: "Rp 1.200.000",
     unit: "/ Hari (All-In)",
+    routePrices: [{ label: "City Tour", value: "Rp 1.500.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 800.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 3.000.000" }, { label: "Drop-off Bali", value: "Rp 3.500.000" }, { label: "Drop-off Bromo", value: "Rp 2.250.000" }],
     image: "/images/armada/premio.jpg",
     imageAlt: "Sewa HiAce Premio Banyuwangi",
     specs: [
@@ -1616,6 +1635,7 @@ export const armadaMobil = [
     harga: 1000000,
     hargaDisplay: "Rp 1.000.000",
     unit: "/ Hari (All-In)",
+    routePrices: [{ label: "City Tour", value: "Rp 1.300.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 600.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 2.500.000" }, { label: "Drop-off Bali", value: "Rp 3.000.000" }, { label: "Drop-off Bromo", value: "Rp 1.800.000" }],
     image: "/images/armada/commuter.jpg",
     imageAlt: "Sewa HiAce Commuter Banyuwangi",
     specs: [
@@ -1685,6 +1705,7 @@ export const armadaMobil = [
     harga: 350000,
     hargaDisplay: "Rp 350.000",
     unit: "/ 24 Jam",
+    routePrices: [{ label: "City Tour", value: "Rp 700.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 200.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 1.500.000" }, { label: "Drop-off Bali", value: "Rp 1.500.000" }, { label: "Drop-off Bromo", value: "Rp 1.300.000" }],
     image: "/images/armada/avanza.jpg",
     imageAlt: "Sewa Avanza Banyuwangi Murah",
     specs: [
@@ -1847,6 +1868,8 @@ export const testimoniData = [
     paket: "Banyuwangi Ultimate 3D2N",
   },
 ];
+
+
 
 
 

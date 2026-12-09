@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check, MessageCircle, Shield, ArrowRight } from "lucide-react";
+import { MessageCircle, Shield, ArrowRight } from "lucide-react";
 import { buildWaUrl } from "@/lib/data";
 import { getArmadaMobil } from "@/lib/data.en";
 import { getDict, type Locale } from "@/lib/i18n";
@@ -38,6 +38,7 @@ export default function SewaArmada({
         <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {shownList.map((unit) => {
             const waUrl = buildWaUrl(unit.waMessage);
+            const routePrices = "routePrices" in unit ? unit.routePrices ?? [] : [];
             return (
               <div key={unit.id} className="card-dark flex flex-col group">
                 {/* Thumbnail */}
@@ -63,34 +64,28 @@ export default function SewaArmada({
                       </span>
                     </div>
 
-                    {/* Specs Grid */}
-                    <div className="grid grid-cols-3 gap-1 sm:gap-2 py-2 sm:py-3 border-y border-[#dbe1e8] mb-3 sm:mb-4 text-center">
-                      {unit.specs.map((sp, idx) => (
-                        <div key={idx} className="flex flex-col items-center">
-                          <span className="text-[10px] sm:text-[11px] text-[#5d6875] font-medium">{sp.label}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Perks List */}
-                    <ul className="hidden sm:block space-y-1.5 mb-6 text-xs text-[#5d6875]">
-                      {unit.perks.map((p, i) => (
-                        <li key={i} className="flex items-start gap-1.5">
-                          <Check className="w-3.5 h-3.5 text-[#3b82f6] shrink-0 mt-0.5" />
-                          <span className="leading-tight">{p}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    {routePrices.length > 0 && (
+                      <div className="mt-4 border-y border-[#dbe1e8] py-3">
+                        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#5d6875]">
+                          Termasuk driver, BBM, dan tol
+                        </p>
+                        <dl className="space-y-1.5">
+                          {routePrices.map((route) => (
+                            <div key={route.label} className="flex items-start justify-between gap-2 text-[11px] leading-4">
+                              <dt className="text-[#5d6875]">{route.label}</dt>
+                              <dd className="shrink-0 font-bold text-[#0d1b2a]">{route.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      </div>
+                    )}
                   </div>
 
                   {/* Footer */}
                   <div className="pt-3 border-t border-[#dbe1e8] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <div className="text-[#0d1b2a] font-outfit text-sm sm:text-base font-bold">
-                        {unit.hargaDisplay}
-                      </div>
-                      <span className="text-[10px] text-[#5d6875]">{unit.unit}</span>
-                    </div>
+                    {routePrices.length === 0 && (
+                      <span className="text-xs text-[#5d6875]">Tarif rute via WhatsApp</span>
+                    )}
 
                     <WaLink
                       href={waUrl}
