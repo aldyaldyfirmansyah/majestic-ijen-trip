@@ -1736,17 +1736,18 @@ export const vehiclePrices: Record<string, { name: string; basePrice: number; ty
 };
 
 export const galeriItems = [
-  { image: "/images/placeholders/landscape-01.svg", alt: "Api biru Kawah Ijen Kawah Ijen", title: "Api biru Kawah Ijen", desc: "Danau Asam Toska & Api Biru Legendaris Dunia", span: "col-span-2 row-span-2" },
-  { image: "/images/placeholders/landscape-07.svg", alt: "Savana Bekol Baluran", title: "Savana Bekol", desc: "Bentang savana Taman Nasional Baluran", span: "" },
-  { image: "/images/placeholders/landscape-03.svg", alt: "Hutan De Djawatan", title: "De Djawatan", desc: "Rimbun trembesi De Djawatan", span: "" },
-  { image: "/images/placeholders/landscape-04.svg", alt: "Pulau Merah Banyuwangi", title: "Pulau Merah", desc: "Golden Hour Sunset Eksotis", span: "" },
-  { image: "/images/placeholders/landscape-05.svg", alt: "Snorkeling Pulau Menjangan", title: "Pulau Menjangan", desc: "Perairan jernih Selat Bali", span: "" },
-  { image: "/images/placeholders/landscape-02.svg", alt: "Green Bay Teluk Hijau", title: "Green Bay", desc: "Pantai Kristal Tersembunyi", span: "" },
-  { image: "/images/placeholders/landscape-06.svg", alt: "Pulau Tabuhan", title: "Pulau Tabuhan", desc: "Pasir Putih Tak Berpenghuni", span: "" },
-  { image: "/images/placeholders/landscape-02.svg", alt: "Pantai Bama Baluran", title: "Pantai Bama", desc: "Pantai Eksotis dalam Savana Baluran", span: "" },
-  { image: "/images/placeholders/landscape-03.svg", alt: "Green Island Banyuwangi", title: "Green Island", desc: "Air Toska & Puncak Panorama", span: "" },
-  { image: "/images/placeholders/landscape-05.svg", alt: "Taman Nasional Alas Purwo", title: "Alas Purwo", desc: "Hutan Purba & Savana Liar", span: "" },
-  { image: "/images/placeholders/landscape-06.svg", alt: "Air Terjun Jagir Banyuwangi", title: "Air Terjun Jagir", desc: "Air Terjun Eksotis Hutan Tropis", span: "" },
+  { image: "/images/paketwisata/kawahijen.jpeg", alt: "Kawah Ijen Banyuwangi", title: "Kawah Ijen", desc: "Danau kawah toska dan api biru di tengah dinginnya pagi." },
+  { image: "/images/paketwisata/baluran.jpeg", alt: "Savana Baluran Banyuwangi", title: "Savana Baluran", desc: "Savana terbuka dan hutan pantai di Taman Nasional Baluran." },
+  { image: "/images/paketwisata/djawatan.jpeg", alt: "Hutan De Djawatan Banyuwangi", title: "De Djawatan", desc: "Kanopi trembesi rindang di hutan De Djawatan." },
+  { image: "/images/paketwisata/pulaumerah.jpeg", alt: "Pulau Merah Banyuwangi", title: "Pulau Merah", desc: "Garis pantai selatan dengan panorama sunset." },
+  { image: "/images/paketwisata/menjangan.jpeg", alt: "Snorkeling Pulau Menjangan Banyuwangi", title: "Pulau Menjangan", desc: "Air jernih dan terumbu karang di Selat Bali." },
+  { image: "/images/paketwisata/greenisland1.jpeg", alt: "Green Island Banyuwangi", title: "Green Island", desc: "Air toska dan panorama pulau kecil di Banyuwangi." },
+  { image: "/images/paketwisata/tabuhan.jpeg", alt: "Pulau Tabuhan Banyuwangi", title: "Pulau Tabuhan", desc: "Pasir putih dan laut tenang untuk berhenti sejenak." },
+  { image: "/images/paketwisata/sukamade.jpg", alt: "Pantai Sukamade Banyuwangi", title: "Pantai Sukamade", desc: "Pantai peneluran penyu di dalam kawasan Meru Betiri." },
+  { image: "/images/paketwisata/merubetiri.jpg", alt: "Taman Nasional Meru Betiri", title: "Meru Betiri", desc: "Hutan tropis dan jalur pesisir Taman Nasional Meru Betiri." },
+  { image: "/images/paketwisata/jagir.jpeg", alt: "Air Terjun Jagir Banyuwangi", title: "Air Terjun Jagir", desc: "Air terjun di tengah hutan tropis Banyuwangi." },
+  { image: "/images/paketwisata/kawahwurung.jpg", alt: "Kawah Wurung Banyuwangi", title: "Kawah Wurung", desc: "Bukit savana dan hamparan hijau di Banyuwangi." },
+  { image: "/images/paketwisata/watudodol.jpg", alt: "Pantai Watu Dodol Banyuwangi", title: "Pantai Watu Dodol", desc: "Pantai batu di jalur utara Banyuwangi." },
 ];
 
 export const testimoniData = [

@@ -92,7 +92,7 @@ export default function Home() {
                 Lihat paket
               </Link>
               <Link href="/galeri" className="inline-flex items-center justify-center px-8 py-3.5 font-bold text-[#0d1b2a] bg-white border border-slate-200 rounded-xl hover:bg-slate-50 shadow-sm transition-all duration-300">
-                Galeri
+                Dokumentasi
               </Link>
             </div>
           </div>

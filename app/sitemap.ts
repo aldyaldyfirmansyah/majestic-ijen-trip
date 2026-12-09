@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/sewa-armada",
     "/tentang-kami",
+    "/galeri",
     "/paket-wisata",
     ...[...paketWisata, ...openTrip].map((p) => `/paket-wisata/${p.slug}`),
   ];

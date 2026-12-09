@@ -729,13 +729,18 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
 };
 
 const galeriEn: Record<string, { title: string; desc: string }> = {
-  "/images/placeholders/landscape-01.svg": { title: "Kawah Ijen", desc: "A highland route around the crater" },
-  "/images/placeholders/landscape-07.svg": { title: "Baluran", desc: "Open savanna and coastal roads" },
-  "/images/placeholders/landscape-03.svg": { title: "De Djawatan", desc: "A shaded forest stop" },
-  "/images/placeholders/landscape-04.svg": { title: "Pulau Merah", desc: "A southern coast sunset" },
-  "/images/placeholders/landscape-05.svg": { title: "Menjangan", desc: "Clear water and island routes" },
-  "/images/placeholders/landscape-02.svg": { title: "Green Bay", desc: "A quiet coastal destination" },
-  "/images/placeholders/landscape-06.svg": { title: "Pulau Tabuhan", desc: "A small island escape" },
+  "/images/paketwisata/kawahijen.jpeg": { title: "Kawah Ijen", desc: "The turquoise crater lake and blue fire at first light." },
+  "/images/paketwisata/baluran.jpeg": { title: "Baluran Savanna", desc: "Open savanna and coastal forest in Baluran National Park." },
+  "/images/paketwisata/djawatan.jpeg": { title: "De Djawatan", desc: "A shaded trembesi forest canopy in De Djawatan." },
+  "/images/paketwisata/pulaumerah.jpeg": { title: "Pulau Merah", desc: "A southern coastline with a wide sunset horizon." },
+  "/images/paketwisata/menjangan.jpeg": { title: "Menjangan Island", desc: "Clear water and reef routes in the Bali Strait." },
+  "/images/paketwisata/greenisland1.jpeg": { title: "Green Island", desc: "Turquoise water and a small island view in Banyuwangi." },
+  "/images/paketwisata/tabuhan.jpeg": { title: "Tabuhan Island", desc: "White sand and calm water for a quiet stop." },
+  "/images/paketwisata/sukamade.jpg": { title: "Sukamade Beach", desc: "A turtle nesting beach inside Meru Betiri." },
+  "/images/paketwisata/merubetiri.jpg": { title: "Meru Betiri", desc: "Tropical forest and coastal trails in Meru Betiri National Park." },
+  "/images/paketwisata/jagir.jpeg": { title: "Jagir Waterfall", desc: "A waterfall set in Banyuwangi's tropical forest." },
+  "/images/paketwisata/kawahwurung.jpg": { title: "Kawah Wurung", desc: "Rolling savanna and open green hills in Banyuwangi." },
+  "/images/paketwisata/watudodol.jpg": { title: "Watu Dodol Beach", desc: "A rocky coastal stop on Banyuwangi's north route." },
 };
 
 export function getPaketWisata(locale: Locale): Paket[] {
