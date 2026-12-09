@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Compass, Users, Car } from "lucide-react";
 import Hero from "@/components/Hero";
 import PaketWisata from "@/components/PaketWisata";
+import AtmosphereBackdrop from "@/components/AtmosphereBackdrop";
 import { buildWaUrl } from "@/lib/data";
 
 const services = [
@@ -13,11 +14,12 @@ const services = [
 
 export default function Home() {
   return (
-    <main className="bg-white text-[#17202c]">
+    <main className="bg-[#f5f6f8] text-[#17202c]">
       <Hero />
       
       {/* Layanan Kami */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/50 via-white to-white py-24 sm:py-32">
+      <section className="relative overflow-hidden atmosphere-paper py-24 sm:py-32">
+        <AtmosphereBackdrop />
         <div className="section-container relative z-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
             <div className="max-w-2xl">
@@ -75,8 +77,9 @@ export default function Home() {
       </section>
 
       {/* Destinasi */}
-      <section className="relative overflow-hidden bg-[#f8fafc] py-24 sm:py-32 border-y border-slate-100">
-        <div className="section-container grid gap-16 lg:grid-cols-2 lg:items-center">
+      <section className="relative overflow-hidden atmosphere-mist py-24 sm:py-32 border-y border-slate-200/70">
+        <AtmosphereBackdrop tone="mist" />
+        <div className="section-container relative z-10 grid gap-16 lg:grid-cols-2 lg:items-center">
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#3b82f6] bg-blue-50/80 px-3.5 py-1.5 rounded-full mb-4 border border-blue-100">
               Destinasi
@@ -97,7 +100,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-3xl shadow-2xl border border-slate-200/60 group">
-            <Image src="/images/placeholders/landscape-01.svg" alt="Banyuwangi" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+            <Image src="/images/paketwisata/mustika.jpg" alt="Pantai Mustika Banyuwangi" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover group-hover:scale-105 transition-transform duration-700" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2a]/40 via-transparent to-transparent pointer-events-none" />
           </div>
         </div>
@@ -122,9 +125,12 @@ export default function Home() {
       </section>
 
       {/* Bantuan / WhatsApp CTA */}
-      <section className="relative overflow-hidden bg-[#0d1b2a] py-24 sm:py-32 text-white">
-        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="relative overflow-hidden atmosphere-navy py-24 sm:py-32 text-white">
+        <AtmosphereBackdrop
+          photo="/images/paketwisata/watudodol.jpg"
+          tone="navy"
+          photoOpacity="low"
+        />
         
         <div className="section-container relative z-10 text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#93c5fd] bg-blue-950/80 px-3.5 py-1.5 rounded-full mb-6 border border-blue-800/50">

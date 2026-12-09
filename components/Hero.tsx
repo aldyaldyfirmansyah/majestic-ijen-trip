@@ -6,14 +6,21 @@ import { buildWaUrl } from "@/lib/data";
 import { getDict, type Locale } from "@/lib/i18n";
 import WaLink from "./WaLink";
 
-const heroImage = {
-  src: "/kawahijen.jpg",
-  alt: "Kawah Ijen Banyuwangi",
+const heroImages = {
+  id: {
+    src: "/kawahijen.jpg",
+    alt: "Kawah Ijen Banyuwangi",
+  },
+  en: {
+    src: "/images/paketwisata/pulaumerah.jpeg",
+    alt: "Pulau Merah Banyuwangi",
+  },
 };
 
 export default function Hero({ locale = "id" }: { locale?: Locale }) {
   const d = getDict(locale);
   const base = locale === "en" ? "/en" : "";
+  const heroImage = heroImages[locale];
   const directWaUrl = buildWaUrl(d.hero.waDirect);
 
   return (

@@ -32,8 +32,8 @@ export const metadata: Metadata = {
 
 export default function SewaArmadaPageEn() {
   return (
-    <main className="pt-16">
-      <SewaArmada locale="en" />
+    <main className="bg-[#0d1b2a]">
+      <SewaArmada locale="en" surface="page" />
     </main>
   );
 }

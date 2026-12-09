@@ -25,8 +25,8 @@ export const metadata: Metadata = {
 
 export default function PaketWisataPageEn() {
   return (
-    <main className="pt-16">
-      <PaketWisata locale="en" />
+    <main className="bg-[#f5f6f8]">
+      <PaketWisata locale="en" surface="page" />
     </main>
   );
 }

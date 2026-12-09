@@ -138,7 +138,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {open && (
-        <div className="absolute inset-x-0 top-full bg-[#0d1b2a]/98 backdrop-blur-xl border-b border-white/15 px-6 py-6 shadow-2xl xl:hidden animate-fadeIn">
+        <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-[#0d1b2a] border-b border-white/15 px-6 py-6 shadow-2xl xl:hidden animate-fadeIn">
           <nav className="flex flex-col space-y-2" aria-label="Navigasi mobile">
             {links.map((link) => {
               const isActive = pathname === link.href || (link.href !== base && pathname.startsWith(link.href));

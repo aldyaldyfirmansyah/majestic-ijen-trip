@@ -6,32 +6,50 @@ import { MessageCircle, Shield, ArrowRight } from "lucide-react";
 import { buildWaUrl } from "@/lib/data";
 import { getArmadaMobil } from "@/lib/data.en";
 import { getDict, type Locale } from "@/lib/i18n";
+import AtmosphereBackdrop from "./AtmosphereBackdrop";
 import WaLink from "./WaLink";
 
 export default function SewaArmada({
   locale = "id",
   teaser = false,
+  surface = "default",
 }: {
   locale?: Locale;
   teaser?: boolean;
+  surface?: "default" | "page";
 }) {
   const d = getDict(locale);
+  const isPage = surface === "page";
   const base = locale === "en" ? "/en" : "";
   const mobil = getArmadaMobil(locale);
   const shownList = teaser ? mobil.slice(0, 9) : mobil;
+  const Heading = isPage ? "h1" : "h2";
 
   return (
-    <section id="sewa-armada" className="py-20 bg-[#0a0d14] relative">
-      <div className="section-container">
+    <section
+      id="sewa-armada"
+      className={`relative overflow-hidden atmosphere-navy text-white ${
+        isPage ? "pt-32 pb-20" : "py-20"
+      }`}
+    >
+      {isPage && (
+        <AtmosphereBackdrop
+          photo="/images/paketwisata/bromo.jpg"
+          tone="navy"
+          photoOpacity="medium"
+          priority
+        />
+      )}
+      <div className="section-container relative z-10">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <div className="section-tag">
-            <Shield className="h-4 w-4 text-blue" />
+          <div className="section-tag section-tag-light">
+            <Shield className="h-4 w-4" />
             {d.armada.tag}
           </div>
-          <h2 className="font-outfit mb-4 text-2xl font-extrabold text-white sm:text-4xl">
-            {d.armada.title1} <span className="text-blue-gradient">{d.armada.title2}</span>
-          </h2>
-          <p className="text-sm text-gray-400 sm:text-base">{d.armada.subtitle}</p>
+          <Heading className="font-display mb-4 text-2xl font-extrabold text-white sm:text-4xl">
+            {d.armada.title1} <span className="text-[#93c5fd]">{d.armada.title2}</span>
+          </Heading>
+          <p className="text-sm text-[#cbd5e1] sm:text-base">{d.armada.subtitle}</p>
         </div>
 
         {/* Grid */}

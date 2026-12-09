@@ -28,7 +28,8 @@ Travel service website for visitors, families, and groups planning Banyuwangi tr
 ## Composition
 
 - The hero is a 650 to 750px photographic introduction with left-aligned content and a floating booking panel.
-- Content sections alternate between paper and navy surfaces to create rhythm without decorative gradients.
+- Content sections alternate between paper and navy surfaces. Static gradients and existing Banyuwangi photography create atmosphere on page-level mastheads; photos sit beneath a scrim so text stays legible.
+- Gold from the logo appears only as a thin route or waypoint accent, never as a broad gradient surface.
 - Cards use one clear image, a readable information hierarchy, and purposeful actions. No decorative badges are added.
 - Mobile uses a stacked reading order, compact navigation, and 44px minimum interactive targets.
 
@@ -40,4 +41,4 @@ Travel service website for visitors, families, and groups planning Banyuwangi tr
 
 ## Content boundary
 
-All business content, prices, contact details, routes, and testimonials remain sourced from the existing IndoTrans data. No NusaTour content or assets are used.
+All business content, prices, contact details, routes, and testimonials remain sourced from the existing Majestic Ijen Trip data. No NusaTour or IndoTrans content or assets are used.

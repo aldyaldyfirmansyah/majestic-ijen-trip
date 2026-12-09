@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function TentangKamiPage() {
   return (
-    <main className="pt-16">
+    <main className="bg-[#f5f6f8]">
       <TentangKami />
     </main>
   );

@@ -7,6 +7,7 @@
   --navy-surface: #15283a;
   --blue: #3b82f6;
   --blue-light: #93c5fd;
+  --gold: #d99a2b;
   --paper: #f5f6f8;
   --ink: #17202c;
   --muted: #5d6875;
@@ -42,6 +43,25 @@ button:disabled { cursor: not-allowed; }
   .section-tag {
     @apply inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] mb-5;
     color: var(--blue);
+  }
+  .section-tag-light { color: var(--blue-light); }
+  .atmosphere-paper {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(59, 130, 246, 0.08), transparent 32%),
+      radial-gradient(circle at 88% 12%, rgba(217, 154, 43, 0.06), transparent 28%);
+  }
+  .atmosphere-navy {
+    background-color: var(--navy);
+    background-image:
+      radial-gradient(circle at 18% 16%, rgba(59, 130, 246, 0.18), transparent 34%),
+      radial-gradient(circle at 82% 82%, rgba(217, 154, 43, 0.08), transparent 30%);
+  }
+  .atmosphere-mist {
+    background-color: #edf4ff;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.14), transparent 34%),
+      radial-gradient(circle at 85% 75%, rgba(217, 154, 43, 0.09), transparent 30%);
   }
   .btn-blue {
     @apply inline-flex min-h-11 items-center justify-center gap-2 px-6 py-3 font-bold transition-colors duration-200;

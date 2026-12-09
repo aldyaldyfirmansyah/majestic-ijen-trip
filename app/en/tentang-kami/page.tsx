@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function TentangKamiPageEn() {
   return (
-    <main className="pt-16">
+    <main className="bg-[#f5f6f8]">
       <TentangKami locale="en" />
     </main>
   );

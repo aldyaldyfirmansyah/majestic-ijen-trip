@@ -12,6 +12,7 @@ import {
 import { buildWaUrl } from "@/lib/data";
 import { getPaketWisata, getOpenTrip } from "@/lib/data.en";
 import { getDict, type Locale } from "@/lib/i18n";
+import AtmosphereBackdrop from "./AtmosphereBackdrop";
 import WaLink from "./WaLink";
 
 const filterTabs = (locale: Locale) => {
@@ -108,12 +109,15 @@ export default function PaketWisata({
   locale = "id",
   only,
   teaser = false,
+  surface = "default",
 }: {
   locale?: Locale;
   only?: "paket" | "opentrip";
   teaser?: boolean;
+  surface?: "default" | "page";
 }) {
   const d = getDict(locale);
+  const isPage = surface === "page";
   const base = locale === "en" ? "/en" : "";
   const tabs = filterTabs(locale);
   const rawTours =
@@ -137,20 +141,55 @@ export default function PaketWisata({
 
   const shownTours = teaser ? filteredTours.slice(0, 6) : filteredTours;
 
+  const heading = (
+    <div className={isPage ? "max-w-3xl" : "max-w-3xl mb-16"}>
+      {isPage ? (
+        <p className="section-tag section-tag-light">{d.paket.tag}</p>
+      ) : (
+        <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#3b82f6] bg-blue-50/80 px-3.5 py-1.5 rounded-full mb-4 border border-blue-100">
+          {d.paket.tag}
+        </span>
+      )}
+      {isPage ? (
+        <h1 className="font-display text-4xl sm:text-5xl text-white tracking-tight mb-4">
+          {d.paket.title1} <span className="text-[#93c5fd]">{d.paket.title2}</span>
+        </h1>
+      ) : (
+        <h2 className="font-display text-4xl sm:text-5xl text-[#0d1b2a] tracking-tight mb-4">
+          {d.paket.title1} <span className="text-[#3b82f6]">{d.paket.title2}</span>
+        </h2>
+      )}
+      <p className={isPage ? "text-[#cbd5e1] text-sm sm:text-base leading-relaxed" : "text-[#5d6875] text-sm sm:text-base leading-relaxed"}>
+        {d.paket.subtitle}
+      </p>
+    </div>
+  );
+
   return (
-    <section id="paket-wisata" className="py-24 sm:py-32 bg-gradient-to-b from-[#f8fafc] via-[#f1f5f9]/50 to-white text-[#17202c] relative">
-      <div className="section-container">
-        <div className="max-w-3xl mb-16">
-          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#3b82f6] bg-blue-50/80 px-3.5 py-1.5 rounded-full mb-4 border border-blue-100">
-            {d.paket.tag}
-          </span>
-          <h2 className="font-display text-4xl sm:text-5xl text-[#0d1b2a] tracking-tight mb-4">
-            {d.paket.title1} <span className="text-[#3b82f6]">{d.paket.title2}</span>
-          </h2>
-          <p className="text-[#5d6875] text-sm sm:text-base leading-relaxed">
-            {d.paket.subtitle}
-          </p>
+    <section
+      id="paket-wisata"
+      className={
+        isPage
+          ? "bg-[#f5f6f8] text-[#17202c]"
+          : "relative overflow-hidden py-24 sm:py-32 text-[#17202c]"
+      }
+    >
+      {!isPage && <AtmosphereBackdrop />}
+
+      {isPage && (
+        <div className="relative overflow-hidden atmosphere-navy pt-32 pb-20 sm:pb-24">
+          <AtmosphereBackdrop
+            photo="/images/paketwisata/pulaumerah.jpeg"
+            tone="navy"
+            photoOpacity="medium"
+            priority
+          />
+          <div className="section-container relative z-10">{heading}</div>
         </div>
+      )}
+
+      <div className={isPage ? "section-container py-16 sm:py-20" : "section-container relative z-10"}>
+        {!isPage && heading}
 
         {!only && (
           <div className="flex flex-wrap gap-2 sm:gap-3 mb-16 border-b border-slate-200/80 pb-6">
