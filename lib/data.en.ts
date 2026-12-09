@@ -613,23 +613,7 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *Toyota Alphard New Rental* (Rp 4,000,000/day). Please share unit availability and schedule. Thank you!",
-  },
-  fortuner: {
-    badge: "Tough & Bold",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "users", label: "7 Seats" },
-      { icon: "mountain", label: "Ground Clearance" },
-      { icon: "shield", label: "Safety Features" },
-    ],
-    perks: [
-      "Powerful enough to conquer the Paltuding Ijen climb",
-      "Bold & authoritative design for business trips",
-      "Self Drive or with Driver options",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Fortuner VRZ Rental* (Rp 1,100,000/24 hours). Please share unit availability. Thank you!",
-  },
+  },
   zenix: {
     badge: "Modern & Premium",
     unit: "/ 24 Hours",
@@ -693,39 +677,7 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *HiAce Commuter Rental* (Rp 1,000,000/day). Please share unit availability. Thank you!",
-  },
-  xpander: {
-    badge: "Stylish & Spacious",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "users", label: "7 Seats" },
-      { icon: "mountain", label: "Ground Clearance" },
-      { icon: "snowflake", label: "Soundproof Cabin" },
-    ],
-    perks: [
-      "Modern sporty design with the most spacious cabin in its class",
-      "Soft suspension, comfortable for intercity routes around Banyuwangi",
-      "Easy self-drive requirements & lightning-fast confirmation",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Mitsubishi Xpander Rental* (Rp 450,000/24 hours). Please share unit availability. Thank you!",
-  },
-  veloz: {
-    badge: "Modern Elegance",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "users", label: "7 Seats" },
-      { icon: "shield", label: "Electronic Brake" },
-      { icon: "smartphone", label: "Wireless Charge" },
-    ],
-    perks: [
-      "Premium features with electronic parking brake and luxurious interior",
-      "Very agile in the city and on coastal tour routes",
-      "Free pickup at Banyuwangi Kota / Ketapang Station",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Toyota All New Veloz Rental* (Rp 450,000/24 hours). Please share unit availability. Thank you!",
-  },
+  },
   avanza: {
     badge: "Selected Route",
     unit: "/ 24 Hours",
@@ -757,39 +709,7 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *Daihatsu All New Xenia Rental* (Rp 350,000/24 hours). Please share unit availability. Thank you!",
-  },
-  brio: {
-    badge: "Agile City Car",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "users", label: "5 Seats" },
-      { icon: "zap", label: "Agile & Powerful" },
-      { icon: "fuel", label: "Very Economical" },
-    ],
-    perks: [
-      "The most practical choice for solo travelers or couples",
-      "Agile handling and very easy to maneuver on city streets",
-      "Budget-friendly rental rate with Honda engine performance",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Honda Brio Rental* (Rp 300,000/24 hours). Please share unit availability. Thank you!",
-  },
-  agya: {
-    badge: "Compact & Economical",
-    unit: "/ 24 Hours",
-    specs: [
-      { icon: "users", label: "5 Seats" },
-      { icon: "fuel", label: "Super Economical" },
-      { icon: "snowflake", label: "Cold AC" },
-    ],
-    perks: [
-      "Very fuel-efficient for getting around Banyuwangi",
-      "Sporty and modern look with luggage space for 2 suitcases",
-      "Perfect for a hassle-free budget holiday",
-    ],
-    waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Toyota All New Agya Rental* (Rp 300,000/24 hours). Please share unit availability. Thank you!",
-  },
+  },
 };
 
 const galeriEn: Record<string, { title: string; desc: string }> = {
@@ -854,21 +774,18 @@ export function getVehiclePrices(locale: Locale) {
   const names: Record<string, string> = {
     alphard: "Toyota Alphard New",
     "hiace-premio": "Toyota HiAce Premio Luxury (14 Seats)",
-    "fortuner-vrz": "Toyota Fortuner VRZ 4x4",
     "hiace-commuter": "Toyota HiAce Commuter (15 Seats)",
-    zenix: "Toyota Innova Zenix Hybrid",
+    "zenix-v": "Toyota Innova Zenix V",
+    "zenix-g": "Toyota Innova Zenix G Hybrid",
     "innova-reborn": "Toyota Innova Reborn",
-    xpander: "Mitsubishi Xpander Cross",
-    veloz: "Toyota All New Veloz",
-    "avanza-facelift": "Toyota All New Avanza",
     xenia: "Daihatsu All New Xenia",
-    brio: "Honda All New Brio RS",
-    agya: "Toyota All New Agya GR",
   };
   return Object.fromEntries(
     Object.entries(vehiclePrices).map(([k, v]) => [k, { ...v, name: names[k] ?? v.name }])
   );
 }
+
+
 
 
 

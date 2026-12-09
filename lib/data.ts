@@ -1517,29 +1517,7 @@ export const armadaMobil = [
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Alphard New* (Rp 4.000.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
   },
-  {
-    id: "fortuner",
-    title: "Toyota Fortuner VRZ 4x4",
-    badge: "Tangguh & Gagah",
-    transmission: "Automatic",
-    harga: 1100000,
-    hargaDisplay: "Rp 1.100.000",
-    unit: "/ 24 Jam",
-    image: "/images/armada/fortuner.jpg",
-    imageAlt: "Sewa Toyota Fortuner Banyuwangi",
-    specs: [
-      { icon: "users", label: "7 Kursi" },
-      { icon: "mountain", label: "Ground Clearance" },
-      { icon: "shield", label: "Fitur Aman" },
-    ],
-    perks: [
-      "Sangat bertenaga menaklukkan tanjakan Paltuding Ijen",
-      "Desain gagah & berwibawa untuk perjalanan bisnis",
-      "Opsi Lepas Kunci maupun dengan Driver",
-    ],
-    waMessage:
-      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Fortuner VRZ* (Rp 1.100.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
-  },
+
   {
     id: "zenix-v",
     title: "Toyota Innova Zenix V",
@@ -1564,21 +1542,7 @@ export const armadaMobil = [
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Innova Zenix* (Rp 850.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
   },
-  {
-    id: "zenix-q",
-    title: "Toyota Innova Zenix Q",
-    badge: "Modern & Premium",
-    transmission: "Automatic",
-    harga: 1000000,
-    hargaDisplay: "Rp 1.000.000",
-    unit: "/ Hari (All-In)",
-    routePrices: [{ label: "City Tour", value: "Rp 1.500.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 800.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 3.000.000" }, { label: "Drop-off Bali", value: "Rp 3.000.000" }, { label: "Drop-off Bromo", value: "Rp 2.250.000" }],
-    image: "/images/armada/zenix.jpg",
-    imageAlt: "Rental Toyota Innova Zenix Q Banyuwangi",
-    specs: [],
-    perks: [],
-    waMessage: "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Innova Zenix Q*. Mohon info ketersediaan unit dan rute. Terima kasih!",
-  },
+
   {
     id: "reborn",
     title: "Toyota Innova Reborn",
@@ -1603,6 +1567,7 @@ export const armadaMobil = [
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Innova Reborn* (Rp 550.000/24 jam). Mohon info ketersediaan unit dan opsi driver. Terima kasih!",
   },
+
   {
     id: "hiace-premio",
     title: "Toyota HiAce Premio Luxury",
@@ -1627,6 +1592,7 @@ export const armadaMobil = [
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa HiAce Premio Luxury* (Rp 1.200.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
   },
+
   {
     id: "hiace-commuter",
     title: "Toyota HiAce Commuter",
@@ -1651,52 +1617,7 @@ export const armadaMobil = [
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa HiAce Commuter* (Rp 1.000.000/hari). Mohon info ketersediaan unit. Terima kasih!",
   },
-  {
-    id: "xpander",
-    title: "Mitsubishi Xpander Cross",
-    badge: "Stylish & Luas",
-    transmission: "Matic / Manual",
-    harga: 450000,
-    hargaDisplay: "Rp 450.000",
-    unit: "/ 24 Jam",
-    image: "/images/armada/xpander.jpg",
-    imageAlt: "Sewa Mitsubishi Xpander Banyuwangi",
-    specs: [
-      { icon: "users", label: "7 Kursi" },
-      { icon: "mountain", label: "Ground Clearance" },
-      { icon: "snowflake", label: "Kabin Kedap" },
-    ],
-    perks: [
-      "Desain sporty modern dengan kabin paling lega di kelasnya",
-      "Suspensi lembut nyaman untuk rute lintas kota Banyuwangi",
-      "Syarat lepas kunci mudah & proses konfirmasi kilat",
-    ],
-    waMessage:
-      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Mitsubishi Xpander* (Rp 450.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
-  },
-  {
-    id: "veloz",
-    title: "Toyota All New Veloz",
-    badge: "Elegan Modern",
-    transmission: "Matic CVT",
-    harga: 450000,
-    hargaDisplay: "Rp 450.000",
-    unit: "/ 24 Jam",
-    image: "/images/armada/veloz.jpg",
-    imageAlt: "Sewa Toyota Veloz Banyuwangi",
-    specs: [
-      { icon: "users", label: "7 Kursi" },
-      { icon: "shield", label: "Rem Elektronik" },
-      { icon: "smartphone", label: "Wireless Charge" },
-    ],
-    perks: [
-      "Fitur premium dengan rem tangan elektrik dan interior mewah",
-      "Sangat lincah di dalam kota maupun rute wisata pantai",
-      "Gratis antar jemput di Stasiun Banyuwangi Kota / Ketapang",
-    ],
-    waMessage:
-      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota All New Veloz* (Rp 450.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
-  },
+
   {
     id: "avanza",
     title: "Toyota All New Avanza",
@@ -1721,8 +1642,10 @@ export const armadaMobil = [
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota All New Avanza* (Rp 350.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
   },
+
   {
     id: "xenia",
+    routePrices: [{ label: "City Tour", value: "Rp 700.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 200.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 1.500.000" }, { label: "Drop-off Bali", value: "Rp 1.500.000" }, { label: "Drop-off Bromo", value: "Rp 1.300.000" }],
     title: "Daihatsu All New Xenia",
     badge: "Ekonomis Handal",
     transmission: "Matic / Manual",
@@ -1744,51 +1667,21 @@ export const armadaMobil = [
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Daihatsu All New Xenia* (Rp 350.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
   },
+
   {
-    id: "brio",
-    title: "Honda All New Brio RS",
-    badge: "City Car Lincah",
-    transmission: "Matic / Manual",
-    harga: 300000,
-    hargaDisplay: "Rp 300.000",
-    unit: "/ 24 Jam",
-    image: "/images/armada/brio.jpg",
-    imageAlt: "Sewa Honda Brio Banyuwangi Murah",
-    specs: [
-      { icon: "users", label: "5 Kursi" },
-      { icon: "zap", label: "Lincah & Bertenaga" },
-      { icon: "fuel", label: "Sangat Irit" },
-    ],
-    perks: [
-      "Paling praktis untuk solo traveler atau pasangan liburan",
-      "Handling lincah dan sangat mudah bermanuver di jalan kota",
-      "Tarif sewa ramah di kantong dengan performa mesin Honda",
-    ],
-    waMessage:
-      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Honda Brio* (Rp 300.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
-  },
-  {
-    id: "agya",
-    title: "Toyota All New Agya GR",
-    badge: "Kompak Hemat",
-    transmission: "Matic / Manual",
-    harga: 300000,
-    hargaDisplay: "Rp 300.000",
-    unit: "/ 24 Jam",
-    image: "/images/armada/agya.jpg",
-    imageAlt: "Sewa Toyota Agya Banyuwangi",
-    specs: [
-      { icon: "users", label: "5 Kursi" },
-      { icon: "fuel", label: "Super Irit" },
-      { icon: "snowflake", label: "AC Dingin" },
-    ],
-    perks: [
-      "Konsumsi bahan bakar sangat irit untuk keliling Banyuwangi",
-      "Tampilan sporty dan modern dengan bagasi muat 2 koper",
-      "Cocok untuk liburan hemat tanpa ribet",
-    ],
-    waMessage:
-      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota All New Agya* (Rp 300.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
+    id: "zenix-g",
+    title: "Toyota Innova Zenix G Hybrid",
+    badge: "Hybrid Family",
+    transmission: "Automatic",
+    harga: 900000,
+    hargaDisplay: "Rp 900.000",
+    unit: "/ Hari (All-In)",
+    routePrices: [{ label: "City Tour", value: "Rp 1.100.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 450.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 2.000.000" }, { label: "Drop-off Bali", value: "Rp 2.000.000" }, { label: "Drop-off Bromo", value: "Rp 1.700.000" }],
+    image: "/images/armada/zenix.jpg",
+    imageAlt: "Rental Toyota Innova Zenix G Hybrid Banyuwangi",
+    specs: [],
+    perks: [],
+    waMessage: "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Innova Zenix G Hybrid*. Mohon info ketersediaan unit dan rute. Terima kasih!",
   },
 ];
 
@@ -1814,18 +1707,15 @@ export const tourPrices: Record<string, { name: string; pricePerPax: number; pri
 };
 
 export const vehiclePrices: Record<string, { name: string; basePrice: number; type: "car" }> = {
-  "alphard": { name: "Toyota Alphard New", basePrice: 4000000, type: "car" },
-  "hiace-premio": { name: "Toyota HiAce Premio Luxury (14 Seat)", basePrice: 1200000, type: "car" },
-  "fortuner-vrz": { name: "Toyota Fortuner VRZ 4x4", basePrice: 1100000, type: "car" },
-  "hiace-commuter": { name: "Toyota HiAce Commuter (15 Seat)", basePrice: 1000000, type: "car" },
-  "zenix": { name: "Toyota Innova Zenix Hybrid", basePrice: 850000, type: "car" },
+  alphard: { name: "Toyota Alphard New", basePrice: 4000000, type: "car" },
+  "hiace-premio": { name: "Toyota HiAce Premio Luxury", basePrice: 1200000, type: "car" },
+  "hiace-commuter": { name: "Toyota HiAce Commuter", basePrice: 1000000, type: "car" },
+  "zenix-v": { name: "Toyota Innova Zenix V", basePrice: 850000, type: "car" },
+  "zenix-q": { name: "Toyota Innova Zenix Q", basePrice: 1000000, type: "car" },
+  "zenix-g": { name: "Toyota Innova Zenix G Hybrid", basePrice: 900000, type: "car" },
   "innova-reborn": { name: "Toyota Innova Reborn", basePrice: 550000, type: "car" },
-  "xpander": { name: "Mitsubishi Xpander Cross", basePrice: 450000, type: "car" },
-  "veloz": { name: "Toyota All New Veloz", basePrice: 450000, type: "car" },
-  "avanza-facelift": { name: "Toyota All New Avanza", basePrice: 350000, type: "car" },
-  "xenia": { name: "Daihatsu All New Xenia", basePrice: 350000, type: "car" },
-  "brio": { name: "Honda All New Brio RS", basePrice: 300000, type: "car" },
-  "agya": { name: "Toyota All New Agya GR", basePrice: 300000, type: "car" },
+  avanza: { name: "Toyota All New Avanza", basePrice: 350000, type: "car" },
+  xenia: { name: "Daihatsu All New Xenia", basePrice: 350000, type: "car" },
 };
 
 export const galeriItems = [
@@ -1868,6 +1758,10 @@ export const testimoniData = [
     paket: "Banyuwangi Ultimate 3D2N",
   },
 ];
+
+
+
+
 
 
 
