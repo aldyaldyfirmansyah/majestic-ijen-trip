@@ -7,7 +7,6 @@ const MAPS_URL = "https://maps.app.goo.gl/cgjaRSSASGvZUwpL8";
 
 export default function TentangKami({ locale = "id" }: { locale?: Locale }) {
   const d = getDict(locale);
-  const base = locale === "en" ? "/en" : "";
 
   return (
     <main className="bg-white text-[#17202c]">
