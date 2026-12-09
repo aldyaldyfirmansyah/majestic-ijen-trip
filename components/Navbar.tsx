@@ -57,12 +57,12 @@ export default function Navbar() {
           className="group flex items-center gap-3.5 focus:outline-none"
           onClick={() => setOpen(false)}
         >
-          <div className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl overflow-hidden bg-white shadow-md transition-transform duration-300 group-hover:scale-105">
+          <div className="relative flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <Image 
               src="/LogoMajestic.png" 
               alt="Majestic Ijen Trip Logo" 
               fill 
-              className="object-contain p-0.5" 
+              className="object-contain" 
             />
           </div>
           <div className="flex flex-col">

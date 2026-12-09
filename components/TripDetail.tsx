@@ -112,7 +112,7 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
                 <li key={index} className="grid grid-cols-[76px_minmax(0,1fr)] gap-4 border-l-2 border-[#93c5fd] pl-4">
                   <div>
                     {"day" in item && item.day && <p className="text-xs font-semibold text-[#3b82f6]">{item.day}</p>}
-                    <p className="mt-1 text-sm font-bold text-[#0d1b2a]">{item.time}</p>
+                      {("time" in item) && <p className="mt-1 text-sm font-bold text-[#0d1b2a]">{item.time}</p>}
                   </div>
                   <p className="text-sm leading-6 text-[#5d6875]">{item.activity}</p>
                 </li>

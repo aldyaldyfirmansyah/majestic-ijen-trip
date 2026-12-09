@@ -42,7 +42,8 @@ const id = {
     english: "English",
   },
   hero: {
-    title1: "Bersama kami, Temukan Sisi Terbaik Ujung Timur Jawa: Kawah Ijen, Pantai, dan Hutan Djawatan",
+    title1: "DISCOVER · EXPLORE · EXPERIENCE",
+    title2: "Explore Banyuwangi\nwith Professional\nTour Guide",
     ctaWhatsapp: "Pesan via WhatsApp",
     viewPackages: "Lihat Paket Wisata",
     rentFleet: "Sewa Mobil",
@@ -367,7 +368,8 @@ const en: typeof id = {
     english: "English",
   },
   hero: {
-    title1: "Discover East Java's Edge with Us: Kawah Ijen, Southern Beaches, and Djawatan Forest",
+    title1: "DISCOVER · EXPLORE · EXPERIENCE",
+    title2: "Explore Banyuwangi\nwith Professional\nTour Guide",
     ctaWhatsapp: "Book via WhatsApp",
     viewPackages: "View Tour Packages",
     rentFleet: "Rent a Vehicle",
