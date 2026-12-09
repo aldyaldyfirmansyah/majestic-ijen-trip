@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { WHATSAPP_NUMBER } from "@/lib/data";
@@ -42,8 +43,14 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <Link href={base || "/"} className="inline-flex items-center gap-3 mb-4 group">
-              <div className="flex h-10 w-10 items-center justify-center border border-[#93c5fd]/60 text-[#93c5fd] font-display text-lg group-hover:border-white group-hover:text-white transition-colors shrink-0" aria-label="Majestic Ijen Trip">
-                M
+              <div className="relative h-10 w-10 shrink-0">
+                <Image
+                  src="/LogoMajestic.png"
+                  alt="Majestic Ijen Trip Logo"
+                  fill
+                  sizes="40px"
+                  className="object-contain"
+                />
               </div>
               <div className="flex flex-col">
                 <span className="font-display text-xl sm:text-2xl font-bold tracking-[0.08em] text-white leading-none">

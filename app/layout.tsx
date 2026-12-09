@@ -76,10 +76,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/logo.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png" },
     ],
-    shortcut: "/logo.svg",
-    apple: "/logo.svg",
+    shortcut: "/icon.png",
+    apple: "/apple-icon.png",
   },
   alternates: {
     canonical: SITE_URL,
@@ -97,7 +97,7 @@ const jsonLd = {
   name: SITE_NAME,
   alternateName: "Majestic Ijen Trip",
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.svg`,
+  logo: `${SITE_URL}/LogoMajestic.png`,
   telephone: "+62-851-4379-9798",
   email: "majesticijentrip@gmail.com",
   sameAs: ["https://maps.app.goo.gl/cgjaRSSASGvZUwpL8"],
