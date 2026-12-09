@@ -35,7 +35,7 @@ Travel service website for visitors, families, and groups planning Banyuwangi tr
 
 ## Interaction
 
-- Motion is limited to image transitions, hover feedback, and the existing slide behavior. Non-essential motion stops under reduced-motion preferences.
+- Motion is limited to image transitions, hover feedback, the hero photo cycle, and the existing slide behavior. The hero cycle includes a pause control and stops automatically under reduced-motion preferences.
 - Every navigation item points to an existing route or section.
 - WhatsApp actions preserve their existing messages and destinations.
 
