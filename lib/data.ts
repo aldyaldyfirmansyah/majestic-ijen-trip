@@ -1544,6 +1544,23 @@ export const armadaMobil = [
   },
 
   {
+    id: "zenix-q",
+    title: "Toyota Innova Zenix Q Hybrid",
+    badge: "Hybrid Premium",
+    transmission: "Automatic",
+    harga: 1000000,
+    hargaDisplay: "Rp 1.000.000",
+    unit: "/ 24 Jam",
+    routePrices: [{ label: "City Tour", value: "Rp 1.500.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 800.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 3.000.000" }, { label: "Drop-off Bali", value: "Rp 3.000.000" }, { label: "Drop-off Bromo", value: "Rp 2.250.000" }],
+    image: "/images/armada/zenix.jpg",
+    imageAlt: "Rental Toyota Innova Zenix Q Hybrid Banyuwangi",
+    specs: [],
+    perks: [],
+    waMessage:
+      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Innova Zenix Q Hybrid*. Mohon info ketersediaan unit dan rute. Terima kasih!",
+  },
+
+  {
     id: "reborn",
     title: "Toyota Innova Reborn",
     badge: "Favorit Keluarga",
@@ -1711,7 +1728,7 @@ export const vehiclePrices: Record<string, { name: string; basePrice: number; ty
   "hiace-premio": { name: "Toyota HiAce Premio Luxury", basePrice: 1200000, type: "car" },
   "hiace-commuter": { name: "Toyota HiAce Commuter", basePrice: 1000000, type: "car" },
   "zenix-v": { name: "Toyota Innova Zenix V", basePrice: 850000, type: "car" },
-  "zenix-q": { name: "Toyota Innova Zenix Q", basePrice: 1000000, type: "car" },
+  "zenix-q": { name: "Toyota Innova Zenix Q Hybrid", basePrice: 1000000, type: "car" },
   "zenix-g": { name: "Toyota Innova Zenix G Hybrid", basePrice: 900000, type: "car" },
   "innova-reborn": { name: "Toyota Innova Reborn", basePrice: 550000, type: "car" },
   avanza: { name: "Toyota All New Avanza", basePrice: 350000, type: "car" },

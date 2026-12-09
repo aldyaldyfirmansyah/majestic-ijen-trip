@@ -18,7 +18,7 @@ export default function SewaArmada({
   const d = getDict(locale);
   const base = locale === "en" ? "/en" : "";
   const mobil = getArmadaMobil(locale);
-  const shownList = teaser ? mobil.slice(0, 8) : mobil;
+  const shownList = teaser ? mobil.slice(0, 9) : mobil;
 
   return (
     <section id="sewa-armada" className="py-20 bg-[#0a0d14] relative">

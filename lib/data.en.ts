@@ -614,7 +614,7 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *Toyota Alphard New Rental* (Rp 4,000,000/day). Please share unit availability and schedule. Thank you!",
   },
-  zenix: {
+  "zenix-v": {
     badge: "Modern & Premium",
     unit: "/ 24 Hours",
     specs: [
@@ -628,7 +628,23 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
       "Advanced Toyota Safety Sense features",
     ],
     waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Innova Zenix Rental* (Rp 850,000/24 hours). Please share unit availability. Thank you!",
+      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Innova Zenix V Rental* (Rp 850,000/24 hours). Please share unit availability. Thank you!",
+  },
+  "zenix-q": {
+    badge: "Hybrid Premium",
+    unit: "/ 24 Hours",
+    specs: [],
+    perks: [],
+    waMessage:
+      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Innova Zenix Q Hybrid Rental*. Please share unit availability and routes. Thank you!",
+  },
+  "zenix-g": {
+    badge: "Hybrid Family",
+    unit: "/ Day (All-In)",
+    specs: [],
+    perks: [],
+    waMessage:
+      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Innova Zenix G Hybrid Rental*. Please share unit availability and routes. Thank you!",
   },
   reborn: {
     badge: "Family Favorite",
@@ -776,6 +792,7 @@ export function getVehiclePrices(locale: Locale) {
     "hiace-premio": "Toyota HiAce Premio Luxury (14 Seats)",
     "hiace-commuter": "Toyota HiAce Commuter (15 Seats)",
     "zenix-v": "Toyota Innova Zenix V",
+    "zenix-q": "Toyota Innova Zenix Q Hybrid",
     "zenix-g": "Toyota Innova Zenix G Hybrid",
     "innova-reborn": "Toyota Innova Reborn",
     xenia: "Daihatsu All New Xenia",
