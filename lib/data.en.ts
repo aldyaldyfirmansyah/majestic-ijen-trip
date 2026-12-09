@@ -729,7 +729,7 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
 };
 
 const galeriEn: Record<string, { title: string; desc: string }> = {
-  "/images/paketwisata/kawahijen.jpeg": { title: "Kawah Ijen", desc: "The turquoise crater lake and blue fire at first light." },
+  "/images/paketwisata/kawahijen1.jpg": { title: "Kawah Ijen", desc: "The turquoise crater lake and blue fire at first light." },
   "/images/paketwisata/baluran.jpeg": { title: "Baluran Savanna", desc: "Open savanna and coastal forest in Baluran National Park." },
   "/images/paketwisata/djawatan.jpeg": { title: "De Djawatan", desc: "A shaded trembesi forest canopy in De Djawatan." },
   "/images/paketwisata/pulaumerah.jpeg": { title: "Pulau Merah", desc: "A southern coastline with a wide sunset horizon." },

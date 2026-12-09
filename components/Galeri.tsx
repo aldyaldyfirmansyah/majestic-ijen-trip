@@ -22,20 +22,19 @@ export default function Galeri({ locale = "id" }: { locale?: Locale }) {
         </div>
 
         {/* Masonry-style Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {items.map((item, idx) => (
+        <div className="columns-1 gap-4 sm:columns-2 lg:columns-3">
+          {items.map((item) => (
             <div
-              key={idx}
-              className={`relative rounded-2xl overflow-hidden group h-72 border border-[#1a1f2e] bg-[#131720] ${
-                idx === 0 ? "sm:col-span-2 sm:h-80 lg:h-96" : ""
-              }`}
+              key={item.image}
+              className="relative mb-4 break-inside-avoid overflow-hidden rounded-2xl group border border-[#1a1f2e] bg-[#131720]"
             >
               <Image
                 src={item.image}
                 alt={item.alt}
-                fill
+                width={item.width}
+                height={item.height}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover group-hover:scale-110 transition-transform duration-700"
+                className="h-auto w-full group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#07090d]/90 via-[#07090d]/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 
