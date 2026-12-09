@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, MessageCircle, Compass, Users, Car } from "lucide-react";
 import Hero from "@/components/Hero";
 import PaketWisata from "@/components/PaketWisata";
 import { buildWaUrl } from "@/lib/data";
 
 const services = [
-  { href: "/paket-wisata", title: "Paket Wisata", text: "Rute terencana dari 1 hari hingga beberapa malam dengan detail biaya yang transparan." },
-  { href: "/paket-wisata?filter=opentrip", title: "Open Trip", text: "Jelajahi Banyuwangi bersama traveler lain, hemat dan penuh keseruan." },
-  { href: "/sewa-armada", title: "Sewa Kendaraan", text: "Pilihan armada aman dan nyaman untuk menjelajah Banyuwangi secara mandiri." },
+  { href: "/paket-wisata", title: "Paket Wisata", text: "Rute terencana dari 1 hari hingga beberapa malam dengan detail biaya yang transparan.", icon: Compass, num: "01" },
+  { href: "/paket-wisata?filter=opentrip", title: "Open Trip", text: "Jelajahi Banyuwangi bersama traveler lain, hemat dan penuh keseruan.", icon: Users, num: "02" },
+  { href: "/sewa-armada", title: "Sewa Kendaraan", text: "Pilihan armada aman dan nyaman untuk menjelajah Banyuwangi secara mandiri.", icon: Car, num: "03" },
 ];
 
 export default function Home() {
@@ -16,57 +16,132 @@ export default function Home() {
     <main className="bg-white text-[#17202c]">
       <Hero />
       
-      <section className="section-container py-24 sm:py-32">
-        <div className="max-w-3xl mb-20">
-          <p className="text-sm font-semibold tracking-widest text-[#3b82f6] uppercase">Layanan Kami</p>
-          <h2 className="mt-6 font-display text-4xl sm:text-5xl text-[#0d1b2a]">Pilihan perjalanan sesuai kebutuhan Anda.</h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-8">
-          {services.map(({ href, title, text }) => (
-            <Link key={href} href={href} className="group block border-t border-[#e5e7eb] pt-8 hover:border-[#3b82f6] transition-colors">
-              <h3 className="font-display text-2xl text-[#0d1b2a]">{title}</h3>
-              <p className="mt-4 leading-7 text-[#5d6875]">{text}</p>
-              <span className="mt-6 inline-flex items-center gap-2 font-bold text-[#3b82f6]">
-                Lihat detail <ArrowRight className="h-4 w-4" />
+      {/* Layanan Kami */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50/50 via-white to-white py-24 sm:py-32">
+        <div className="section-container relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#3b82f6] bg-blue-50/80 px-3.5 py-1.5 rounded-full mb-4 border border-blue-100">
+                Layanan Kami
               </span>
-            </Link>
-          ))}
+              <h2 className="font-display text-3xl sm:text-5xl text-[#0d1b2a] tracking-tight">
+                Pilihan perjalanan sesuai kebutuhan Anda.
+              </h2>
+            </div>
+            <p className="text-sm sm:text-base text-[#5d6875] max-w-sm">
+              Nikmati pengalaman menjelajah keindahan Banyuwangi dengan pilihan layanan eksklusif yang dirancang khusus untuk kenyamanan Anda.
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-3 gap-8">
+            {services.map(({ href, title, text, icon: Icon, num }) => (
+              <Link 
+                key={href} 
+                href={href} 
+                className="group relative bg-white rounded-2xl p-8 border border-slate-100 shadow-[0_4px_20px_rgba(13,27,42,0.04)] hover:shadow-[0_20px_40px_rgba(59,130,246,0.1)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-bl-full pointer-events-none group-hover:scale-125 transition-transform duration-500" />
+                
+                <div>
+                  <div className="flex items-center justify-between mb-8">
+                    <div className="w-14 h-14 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-[#3b82f6] group-hover:bg-[#3b82f6] group-hover:text-white transition-all duration-300 shadow-sm">
+                      <Icon className="w-6 h-6" />
+                    </div>
+                    <span className="font-display text-2xl font-bold text-slate-200 group-hover:text-blue-200 transition-colors">
+                      {num}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-2xl text-[#0d1b2a] group-hover:text-[#3b82f6] transition-colors mb-3">
+                    {title}
+                  </h3>
+                  <p className="text-sm sm:text-base leading-relaxed text-[#5d6875]">
+                    {text}
+                  </p>
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 font-bold text-sm text-[#3b82f6]">
+                    Lihat detail
+                  </span>
+                  <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center text-[#3b82f6] group-hover:bg-[#3b82f6] group-hover:text-white group-hover:translate-x-1 transition-all duration-300">
+                    <ArrowRight className="h-4 w-4" />
+                  </div>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="bg-[#f5f6f8] py-24 sm:py-32">
+      {/* Destinasi */}
+      <section className="relative overflow-hidden bg-[#f8fafc] py-24 sm:py-32 border-y border-slate-100">
         <div className="section-container grid gap-16 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="text-sm font-semibold tracking-widest text-[#3b82f6] uppercase">Destinasi</p>
-            <h2 className="mt-6 font-display text-4xl sm:text-5xl text-[#0d1b2a]">Jelajahi ikon Banyuwangi.</h2>
-            <p className="mt-6 text-lg leading-8 text-[#5d6875]">Mulai dari Ijen, Baluran, hingga pesona bahari, semua tersaji dalam layanan kami.</p>
-            <div className="mt-10 flex gap-4">
-              <Link href="/paket-wisata" className="bg-[#0d1b2a] text-white px-8 py-3 hover:bg-[#3b82f6] transition-colors">Lihat paket</Link>
-              <Link href="/galeri" className="border border-[#e5e7eb] px-8 py-3 hover:bg-white transition-colors">Galeri</Link>
+          <div className="max-w-xl">
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#3b82f6] bg-blue-50/80 px-3.5 py-1.5 rounded-full mb-4 border border-blue-100">
+              Destinasi
+            </span>
+            <h2 className="font-display text-4xl sm:text-5xl text-[#0d1b2a] tracking-tight">
+              Jelajahi ikon Banyuwangi.
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-[#5d6875]">
+              Mulai dari Ijen, Baluran, hingga pesona bahari, semua tersaji dalam layanan kami.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link href="/paket-wisata" className="inline-flex items-center justify-center px-8 py-3.5 font-bold text-white bg-[#0d1b2a] rounded-xl hover:bg-[#3b82f6] shadow-lg shadow-slate-900/10 transition-all duration-300">
+                Lihat paket
+              </Link>
+              <Link href="/galeri" className="inline-flex items-center justify-center px-8 py-3.5 font-bold text-[#0d1b2a] bg-white border border-slate-200 rounded-xl hover:bg-slate-50 shadow-sm transition-all duration-300">
+                Galeri
+              </Link>
             </div>
           </div>
-          <div className="relative aspect-[3/2] overflow-hidden">
-            <Image src="/images/placeholders/landscape-01.svg" alt="Banyuwangi" fill className="object-cover" />
+          <div className="relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-3xl shadow-2xl border border-slate-200/60 group">
+            <Image src="/images/placeholders/landscape-01.svg" alt="Banyuwangi" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0d1b2a]/40 via-transparent to-transparent pointer-events-none" />
           </div>
         </div>
       </section>
 
+      {/* Rekomendasi */}
       <section className="section-container py-24 sm:py-32">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-16">
           <div>
-            <p className="text-sm font-semibold tracking-widest text-[#3b82f6] uppercase">Rekomendasi</p>
-            <h2 className="mt-6 font-display text-4xl text-[#0d1b2a]">Paket yang paling diminati.</h2>
+            <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#3b82f6] bg-blue-50/80 px-3.5 py-1.5 rounded-full mb-4 border border-blue-100">
+              Rekomendasi
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl text-[#0d1b2a]">
+              Paket yang paling diminati.
+            </h2>
           </div>
-          <Link href="/paket-wisata" className="font-bold text-[#3b82f6] hover:text-[#0d1b2a]">Lihat semua</Link>
+          <Link href="/paket-wisata" className="inline-flex items-center gap-2 font-bold text-[#3b82f6] hover:text-[#0d1b2a] group transition-colors">
+            Lihat semua <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
         <PaketWisata teaser />
       </section>
 
-      <section className="border-t border-[#f1f3f6] py-24 sm:py-32">
-        <div className="section-container text-center max-w-2xl">
-          <h2 className="font-display text-4xl text-[#0d1b2a]">Butuh bantuan perencanaan?</h2>
-          <p className="mt-6 leading-8 text-[#5d6875]">Konsultasikan rencana perjalanan Anda bersama tim kami secara langsung via WhatsApp.</p>
-          <a href={buildWaUrl("Halo Majestic Ijen Trip, saya ingin konsultasi perjalanan di Banyuwangi.")} target="_blank" rel="noopener noreferrer" className="mt-10 inline-flex items-center gap-3 bg-[#3b82f6] text-white px-8 py-4 font-bold hover:bg-[#0d1b2a] transition-colors">
+      {/* Bantuan / WhatsApp CTA */}
+      <section className="relative overflow-hidden bg-[#0d1b2a] py-24 sm:py-32 text-white">
+        <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        
+        <div className="section-container relative z-10 text-center max-w-3xl mx-auto">
+          <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#93c5fd] bg-blue-950/80 px-3.5 py-1.5 rounded-full mb-6 border border-blue-800/50">
+            Konsultasi 24 Jam
+          </span>
+          <h2 className="font-display text-4xl sm:text-5xl text-white tracking-tight">
+            Butuh bantuan perencanaan?
+          </h2>
+          <p className="mt-6 text-lg leading-relaxed text-gray-300 max-w-xl mx-auto font-light">
+            Konsultasikan rencana perjalanan Anda bersama tim kami secara langsung via WhatsApp.
+          </p>
+          <a 
+            href={buildWaUrl("Halo Majestic Ijen Trip, saya ingin konsultasi perjalanan di Banyuwangi.")} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="mt-10 inline-flex items-center gap-3 bg-[#3b82f6] text-white px-9 py-4 font-bold rounded-xl hover:bg-white hover:text-[#0d1b2a] shadow-xl shadow-blue-500/20 transition-all duration-300 transform hover:-translate-y-1"
+          >
             <MessageCircle className="h-5 w-5" /> Hubungi WhatsApp
           </a>
         </div>
