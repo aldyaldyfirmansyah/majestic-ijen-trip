@@ -613,6 +613,22 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *Toyota Alphard New Rental* (Rp 4,000,000/day). Please share unit availability and schedule. Thank you!",
+  },
+  "alphard-hybrid": {
+    badge: "Ultra Luxury VIP",
+    unit: "/ Day (All-In)",
+    specs: [
+      { icon: "users", label: "7 Seats" },
+      { icon: "zap", label: "Hybrid Engine" },
+      { icon: "shield", label: "VIP Sunroof" },
+    ],
+    perks: [
+      "Top-class comfort with eco-friendly hybrid technology",
+      "Includes a professional, well-dressed driver + fuel",
+      "Extra-soft suspension & super-silent cabin",
+    ],
+    waMessage:
+      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Alphard Hybrid Rental* (Rp 4,000,000/day). Please share unit availability and schedule. Thank you!",
   },
   "zenix-v": {
     badge: "Modern & Premium",
@@ -676,7 +692,23 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
       "Ideal for corporate tour groups & large families",
     ],
     waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *HiAce Premio Luxury Rental* (Rp 1,200,000/day). Please share unit availability and schedule. Thank you!",
+      "Hello Majestic Ijen Trip! I would like to reserve *Toyota HiAce Premio Rental* (Rp 1,200,000/day). Please share unit availability and schedule. Thank you!",
+  },
+  "hiace-premio-luxury": {
+    badge: "Ultra VIP Group",
+    unit: "/ Day (All-In)",
+    specs: [
+      { icon: "users", label: "10 – 12 Seats" },
+      { icon: "armchair", label: "Captain Seat Luxury" },
+      { icon: "shield", label: "Premium Interior" },
+    ],
+    perks: [
+      "Extra luxury comfort with exclusive Captain Seats",
+      "Includes a friendly professional driver + fuel",
+      "Best choice for long-distance VIP travel",
+    ],
+    waMessage:
+      "Hello Majestic Ijen Trip! I would like to reserve *Toyota HiAce Premio Luxury Rental* (Rp 1,500,000/day). Please share unit availability and schedule. Thank you!",
   },
   "hiace-commuter": {
     badge: "Economical Group",
@@ -794,7 +826,9 @@ export function getVehiclePrices(locale: Locale) {
   if (locale === "id") return vehiclePrices;
   const names: Record<string, string> = {
     alphard: "Toyota Alphard New",
-    "hiace-premio": "Toyota HiAce Premio Luxury (14 Seats)",
+    "alphard-hybrid": "Toyota Alphard Hybrid",
+    "hiace-premio": "Toyota HiAce Premio",
+    "hiace-premio-luxury": "Toyota HiAce Premio Luxury",
     "hiace-commuter": "Toyota HiAce Commuter (15 Seats)",
     "zenix-v": "Toyota Innova Zenix V",
     "zenix-q": "Toyota Innova Zenix Q Hybrid",

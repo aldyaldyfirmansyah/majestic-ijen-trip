@@ -1,13 +1,30 @@
 "use client";
 
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, Shield, ArrowRight } from "lucide-react";
+import { MessageCircle, Shield, ArrowRight, X, Check, Calendar, MapPin, ExternalLink } from "lucide-react";
 import { buildWaUrl } from "@/lib/data";
 import { getArmadaMobil } from "@/lib/data.en";
 import { getDict, type Locale } from "@/lib/i18n";
 import AtmosphereBackdrop from "./AtmosphereBackdrop";
 import WaLink from "./WaLink";
+
+interface ArmadaUnit {
+  id: string;
+  title: string;
+  badge: string;
+  transmission: string;
+  harga: number;
+  hargaDisplay: string;
+  unit: string;
+  routePrices?: { label: string; value: string }[];
+  image: string;
+  imageAlt: string;
+  specs: { icon: string; label: string }[];
+  perks: string[];
+  waMessage: string;
+}
 
 export default function SewaArmada({
   locale = "id",
@@ -21,9 +38,44 @@ export default function SewaArmada({
   const d = getDict(locale);
   const isPage = surface === "page";
   const base = locale === "en" ? "/en" : "";
-  const mobil = getArmadaMobil(locale);
+  const mobil = getArmadaMobil(locale) as unknown as ArmadaUnit[];
   const shownList = teaser ? mobil.slice(0, 9) : mobil;
   const Heading = isPage ? "h1" : "h2";
+
+  // Modal State
+  const [selectedUnit, setSelectedUnit] = useState<ArmadaUnit | null>(null);
+  const [selectedOptionType, setSelectedOptionType] = useState<"city" | "airport" | "dropoff" | "">("");
+  const [cityDays, setCityDays] = useState<number>(1);
+  const [dropoffDestination, setDropoffDestination] = useState<string>("Surabaya / Malang");
+
+  const handleOpenModal = (unit: ArmadaUnit) => {
+    setSelectedUnit(unit);
+    setSelectedOptionType("city");
+    setCityDays(1);
+    setDropoffDestination("Surabaya / Malang");
+  };
+
+  const handleCloseModal = () => {
+    setSelectedUnit(null);
+  };
+
+  const generateCustomWaUrl = () => {
+    if (!selectedUnit) return "#";
+    
+    let optionText = "";
+    if (selectedOptionType === "city") {
+      optionText = `City Tour (${cityDays} Hari)`;
+    } else if (selectedOptionType === "airport") {
+      optionText = `Drop off Bandara BWI`;
+    } else if (selectedOptionType === "dropoff") {
+      optionText = `Drop off ${dropoffDestination} (Apakah bisa?)`;
+    } else {
+      optionText = `Sewa Umum`;
+    }
+
+    const message = `Halo Majestic Ijen Trip! Saya ingin memesan/bertanya mengenai:\n\n*Armada:* ${selectedUnit.title}\n*Opsi:* ${optionText}\n\nMohon info ketersediaan dan detail harga lebih lanjut. Terima kasih!`;
+    return buildWaUrl(message);
+  };
 
   return (
     <section
@@ -55,8 +107,7 @@ export default function SewaArmada({
         {/* Grid */}
         <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {shownList.map((unit) => {
-            const waUrl = buildWaUrl(unit.waMessage);
-            const routePrices = "routePrices" in unit ? unit.routePrices ?? [] : [];
+            const routePrices = unit.routePrices ?? [];
             return (
               <div key={unit.id} className="card-dark flex flex-col group">
                 {/* Thumbnail */}
@@ -105,17 +156,13 @@ export default function SewaArmada({
                       <span className="text-xs text-[#5d6875]">Tarif rute via WhatsApp</span>
                     )}
 
-                    <WaLink
-                      href={waUrl}
-                      location="armada-card"
-                      label={unit.id}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-blue w-full sm:w-auto text-xs px-3 py-2 justify-center"
+                    <button
+                      onClick={() => handleOpenModal(unit)}
+                      className="btn-blue w-full sm:w-auto text-xs px-3 py-2 justify-center cursor-pointer inline-flex items-center gap-1.5 font-bold"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
                       {d.armada.rent}
-                    </WaLink>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -135,6 +182,171 @@ export default function SewaArmada({
           </div>
         )}
       </div>
+
+      {/* Booking Options Modal */}
+      {selectedUnit && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
+          <div className="relative w-full max-w-lg bg-[#131720] border border-blue-500/30 rounded-2xl shadow-2xl overflow-hidden text-white p-6 sm:p-8">
+            <button
+              onClick={handleCloseModal}
+              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="mb-6">
+              <span className="text-xs font-semibold uppercase tracking-wider text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded-md border border-blue-500/20">
+                Pilih Varian & Opsi Sewa
+              </span>
+              <h3 className="font-display text-xl sm:text-2xl font-bold mt-2 text-white">
+                {selectedUnit.title}
+              </h3>
+              <p className="text-xs text-gray-400 mt-1">
+                Fasilitas sudah termasuk: Driver, Bahan Bakar (Bensin/Solar), dan Tol (khusus drop off luar kota).
+              </p>
+            </div>
+
+            {/* Selection Form */}
+            <div className="space-y-4 mb-6">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-300">
+                Pilih Jenis Layanan
+              </label>
+              
+              <div className="grid grid-cols-1 gap-2.5">
+                {/* Option 1: City Tour */}
+                <div
+                  onClick={() => setSelectedOptionType("city")}
+                  className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col gap-2 ${
+                    selectedOptionType === "city"
+                      ? "bg-blue-600/20 border-blue-500 text-white shadow-lg"
+                      : "bg-[#1a2130] border-gray-800 text-gray-300 hover:border-gray-700"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${selectedOptionType === "city" ? "border-blue-400 bg-blue-500" : "border-gray-500"}`}>
+                        {selectedOptionType === "city" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                      </div>
+                      <span className="font-bold text-sm">City Tour</span>
+                    </div>
+                    <span className="text-xs text-blue-300 font-semibold">Opsi Durasi Hari</span>
+                  </div>
+
+                  {selectedOptionType === "city" && (
+                    <div className="mt-2 pt-2 border-t border-blue-500/20 flex items-center justify-between">
+                      <span className="text-xs text-gray-300">Berapa hari?</span>
+                      <div className="flex items-center gap-2">
+                        {[1, 2, 3, 4, 5].map((num) => (
+                          <button
+                            key={num}
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCityDays(num);
+                            }}
+                            className={`w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                              cityDays === num
+                                ? "bg-blue-600 text-white shadow"
+                                : "bg-black/30 text-gray-300 hover:bg-black/50 border border-gray-700"
+                            }`}
+                          >
+                            {num}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Option 2: Airport Shuttle BWI */}
+                <div
+                  onClick={() => setSelectedOptionType("airport")}
+                  className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
+                    selectedOptionType === "airport"
+                      ? "bg-blue-600/20 border-blue-500 text-white shadow-lg"
+                      : "bg-[#1a2130] border-gray-800 text-gray-300 hover:border-gray-700"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${selectedOptionType === "airport" ? "border-blue-400 bg-blue-500" : "border-gray-500"}`}>
+                      {selectedOptionType === "airport" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                    </div>
+                    <span className="font-bold text-sm">Drop off Bandara BWI</span>
+                  </div>
+                  <span className="text-xs text-gray-400">Antar Bandara Banyuwangi</span>
+                </div>
+
+                {/* Option 3: Drop off Sby/Mlg or others */}
+                <div
+                  onClick={() => setSelectedOptionType("dropoff")}
+                  className={`p-3.5 rounded-xl border cursor-pointer transition-all flex flex-col gap-2 ${
+                    selectedOptionType === "dropoff"
+                      ? "bg-blue-600/20 border-blue-500 text-white shadow-lg"
+                      : "bg-[#1a2130] border-gray-800 text-gray-300 hover:border-gray-700"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${selectedOptionType === "dropoff" ? "border-blue-400 bg-blue-500" : "border-gray-500"}`}>
+                        {selectedOptionType === "dropoff" && <div className="w-1.5 h-1.5 rounded-full bg-white" />}
+                      </div>
+                      <span className="font-bold text-sm">Drop off Luar Kota (Sby/Mlg / Lainnya)</span>
+                    </div>
+                    <span className="text-xs text-blue-300 font-semibold">Cek Ketersediaan</span>
+                  </div>
+
+                  {selectedOptionType === "dropoff" && (
+                    <div className="mt-2 pt-2 border-t border-blue-500/20 flex items-center gap-2">
+                      <span className="text-xs text-gray-300 shrink-0">Tujuan:</span>
+                      <select
+                        value={dropoffDestination}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          setDropoffDestination(e.target.value);
+                        }}
+                        onClick={(e) => e.stopPropagation()}
+                        className="w-full bg-black/40 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500"
+                      >
+                        <option value="Surabaya / Malang">Surabaya / Malang (Apakah bisa?)</option>
+                        <option value="Bali">Bali</option>
+                        <option value="Bromo">Bromo</option>
+                        <option value="Lainnya">Lainnya (Spesifik via WhatsApp)</option>
+                      </select>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Note */}
+            <div className="mb-6 p-3 rounded-lg bg-blue-950/40 border border-blue-500/20 text-xs text-blue-200">
+              <p className="font-semibold mb-1">Catatan Penting:</p>
+              <p className="text-gray-300">Untuk permintaan spesifik silahkan hubungi kami melalui WhatsApp.</p>
+            </div>
+
+            {/* Actions */}
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={handleCloseModal}
+                className="w-1/3 py-2.5 rounded-xl text-xs font-bold text-gray-300 bg-gray-800 hover:bg-gray-700 transition-colors"
+              >
+                Batal
+              </button>
+              <WaLink
+                href={generateCustomWaUrl()}
+                location="armada-modal"
+                label={selectedUnit.id}
+                target="_blank"
+                className="w-2/3 btn-blue py-2.5 text-xs justify-center font-bold"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Lanjutkan ke WhatsApp
+              </WaLink>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

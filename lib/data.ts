@@ -1501,7 +1501,7 @@ export const armadaMobil = [
     harga: 4000000,
     hargaDisplay: "Rp 4.000.000",
     unit: "/ Hari (All-In)",
-    routePrices: [{ label: "City Tour", value: "Rp 2.750.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 1.500.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 4.000.000" }, { label: "Drop-off Bali", value: "Rp 4.500.000" }, { label: "Drop-off Bromo", value: "Rp 3.500.000" }],
+    routePrices: [{ label: "City Tour", value: "Rp 3.000.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 1.500.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 4.000.000" }, { label: "Drop-off Bali", value: "Rp 4.500.000" }, { label: "Drop-off Bromo", value: "Rp 3.500.000" }],
     image: "/images/armada/alphard.jpg",
     imageAlt: "Sewa Toyota Alphard Banyuwangi",
     specs: [
@@ -1516,6 +1516,37 @@ export const armadaMobil = [
     ],
     waMessage:
       "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Alphard New* (Rp 4.000.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
+  },
+
+  {
+    id: "alphard-hybrid",
+    title: "Toyota Alphard Hybrid",
+    badge: "Ultra Luxury VIP",
+    transmission: "Automatic",
+    harga: 4000000,
+    hargaDisplay: "Rp 4.000.000",
+    unit: "/ Hari (All-In)",
+    routePrices: [
+      { label: "City Tour", value: "Rp 3.750.000" },
+      { label: "Airport Shuttle Banyuwangi", value: "Rp 3.000.000" },
+      { label: "Drop-off Surabaya / Malang", value: "Rp 5.000.000" },
+      { label: "Drop-off Bali", value: "Rp 5.500.000" },
+      { label: "Drop-off Bromo", value: "Rp 4.500.000" }
+    ],
+    image: "/images/armada/alphard.jpg",
+    imageAlt: "Sewa Toyota Alphard Hybrid Banyuwangi",
+    specs: [
+      { icon: "users", label: "7 Kursi" },
+      { icon: "zap", label: "Mesin Hybrid" },
+      { icon: "shield", label: "Sunroof VIP" },
+    ],
+    perks: [
+      "Kenyamanan kasta tertinggi dengan teknologi hybrid ramah lingkungan",
+      "Termasuk Driver Profesional berbusana rapi + BBM",
+      "Suspensi ekstra lembut & kabin super senyap",
+    ],
+    waMessage:
+      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Alphard Hybrid* (Rp 4.000.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
   },
 
   {
@@ -1587,9 +1618,9 @@ export const armadaMobil = [
 
   {
     id: "hiace-premio",
-    title: "Toyota HiAce Premio Luxury",
+    title: "Toyota HiAce Premio",
     badge: "Rombongan VIP",
-    transmission: "VIP Captain Seat",
+    transmission: "Reclining Seat",
     harga: 1200000,
     hargaDisplay: "Rp 1.200.000",
     unit: "/ Hari (All-In)",
@@ -1607,7 +1638,32 @@ export const armadaMobil = [
       "Sangat cocok untuk rombongan wisata korporat & keluarga besar",
     ],
     waMessage:
-      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa HiAce Premio Luxury* (Rp 1.200.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
+      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota HiAce Premio* (Rp 1.200.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
+  },
+
+  {
+    id: "hiace-premio-luxury",
+    title: "Toyota HiAce Premio Luxury",
+    badge: "Ultra VIP Group",
+    transmission: "VIP Captain Seat",
+    harga: 1500000,
+    hargaDisplay: "Rp 1.500.000",
+    unit: "/ Hari (All-In)",
+    routePrices: [{ label: "City Tour", value: "Rp 2.500.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 1.500.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 4.000.000" }, { label: "Drop-off Bali", value: "Rp 4.500.000" }, { label: "Drop-off Bromo", value: "Rp 3.500.000" }],
+    image: "/images/armada/premio.jpg",
+    imageAlt: "Sewa HiAce Premio Luxury Banyuwangi",
+    specs: [
+      { icon: "users", label: "10 – 12 Kursi" },
+      { icon: "armchair", label: "Captain Seat Luxury" },
+      { icon: "shield", label: "Premium Interior" },
+    ],
+    perks: [
+      "Kenyamanan ekstra mewah dengan Captain Seat eksklusif",
+      "Include Driver Profesional ramah + BBM",
+      "Pilihan terbaik untuk perjalanan VIP jarak jauh",
+    ],
+    waMessage:
+      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota HiAce Premio Luxury* (Rp 1.500.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
   },
 
   {
