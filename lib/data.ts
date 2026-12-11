@@ -1495,7 +1495,7 @@ export const openTrip = [
 export const armadaMobil = [
   {
     id: "alphard",
-    title: "Toyota Alphard New",
+    title: "Toyota Alphard",
     badge: "Ultra Luxury VIP",
     transmission: "Automatic",
     harga: 4000000,
@@ -1515,7 +1515,7 @@ export const armadaMobil = [
       "Suspensi ekstra lembut & kabin super senyap",
     ],
     waMessage:
-      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Alphard New* (Rp 4.000.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
+      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Toyota Alphard* (Rp 4.000.000/hari). Mohon info ketersediaan unit dan jadwal. Terima kasih!",
   },
 
   {
@@ -1780,7 +1780,7 @@ export const tourPrices: Record<string, { name: string; pricePerPax: number; pri
 };
 
 export const vehiclePrices: Record<string, { name: string; basePrice: number; type: "car" }> = {
-  alphard: { name: "Toyota Alphard New", basePrice: 4000000, type: "car" },
+  alphard: { name: "Toyota Alphard", basePrice: 4000000, type: "car" },
   "hiace-premio": { name: "Toyota HiAce Premio Luxury", basePrice: 1200000, type: "car" },
   "hiace-commuter": { name: "Toyota HiAce Commuter", basePrice: 1000000, type: "car" },
   "zenix-v": { name: "Toyota Innova Zenix V", basePrice: 850000, type: "car" },
