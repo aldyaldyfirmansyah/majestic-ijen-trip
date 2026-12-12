@@ -612,7 +612,7 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
       "Extra-soft suspension & super-silent cabin",
     ],
     waMessage:
-      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Alphard New Rental* (Rp 4,000,000/day). Please share unit availability and schedule. Thank you!",
+      "Hello Majestic Ijen Trip! I would like to reserve *Toyota Alphard Rental* (Rp 4,000,000/day). Please share unit availability and schedule. Thank you!",
   },
   "alphard-hybrid": {
     badge: "Ultra Luxury VIP",
@@ -757,6 +757,22 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *Daihatsu All New Xenia Rental* (Rp 350,000/24 hours). Please share unit availability. Thank you!",
+  },
+  xpander: {
+    badge: "Family MPV",
+    unit: "/ 24 Hours",
+    specs: [
+      { icon: "users", label: "7 Seats" },
+      { icon: "fuel", label: "Fuel-Efficient" },
+      { icon: "snowflake", label: "Cold AC" },
+    ],
+    perks: [
+      "A spacious, modern cabin for family trips",
+      "Comfortable seating with flexible luggage space",
+      "Self drive or all-in package with driver",
+    ],
+    waMessage:
+      "Hello Majestic Ijen Trip! I would like to reserve *Mitsubishi Xpander Exceed Rental* (Rp 450,000/24 hours). Please share unit availability. Thank you!",
   },
 };
 
@@ -825,7 +841,7 @@ export function getTourPrices(locale: Locale) {
 export function getVehiclePrices(locale: Locale) {
   if (locale === "id") return vehiclePrices;
   const names: Record<string, string> = {
-    alphard: "Toyota Alphard New",
+    alphard: "Toyota Alphard",
     "alphard-hybrid": "Toyota Alphard Hybrid",
     "hiace-premio": "Toyota HiAce Premio",
     "hiace-premio-luxury": "Toyota HiAce Premio Luxury",
@@ -835,6 +851,7 @@ export function getVehiclePrices(locale: Locale) {
     "zenix-g": "Toyota Innova Zenix G Hybrid",
     "innova-reborn": "Toyota Innova Reborn",
     xenia: "Daihatsu All New Xenia",
+    xpander: "Mitsubishi Xpander Exceed",
   };
   return Object.fromEntries(
     Object.entries(vehiclePrices).map(([k, v]) => [k, { ...v, name: names[k] ?? v.name }])

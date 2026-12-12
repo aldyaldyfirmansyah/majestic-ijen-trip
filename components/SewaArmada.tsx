@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MessageCircle, Shield, ArrowRight, X, Check, Calendar, MapPin, ExternalLink } from "lucide-react";
+import { MessageCircle, Shield, ArrowRight, X } from "lucide-react";
 import { buildWaUrl } from "@/lib/data";
 import { getArmadaMobil } from "@/lib/data.en";
 import { getDict, type Locale } from "@/lib/i18n";

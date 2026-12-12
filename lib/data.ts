@@ -1742,6 +1742,31 @@ export const armadaMobil = [
   },
 
   {
+    id: "xpander",
+    title: "Mitsubishi Xpander Exceed",
+    badge: "MPV Keluarga",
+    transmission: "Matic / Manual",
+    harga: 450000,
+    hargaDisplay: "Rp 450.000",
+    unit: "/ 24 Jam",
+    routePrices: [{ label: "City Tour", value: "Rp 800.000" }, { label: "Airport Shuttle Banyuwangi", value: "Rp 300.000" }, { label: "Drop-off Surabaya / Malang", value: "Rp 1.600.000" }, { label: "Drop-off Bali", value: "Rp 1.600.000" }, { label: "Drop-off Bromo", value: "Rp 1.400.000" }],
+    image: "/images/armada/xpander.jpg",
+    imageAlt: "Sewa Mitsubishi Xpander Exceed Banyuwangi",
+    specs: [
+      { icon: "users", label: "7 Kursi" },
+      { icon: "fuel", label: "Irit BBM" },
+      { icon: "snowflake", label: "AC Dingin" },
+    ],
+    perks: [
+      "Kabin luas dan modern untuk perjalanan keluarga",
+      "Posisi duduk nyaman dengan bagasi fleksibel",
+      "Bisa lepas kunci atau paket all-in dengan driver",
+    ],
+    waMessage:
+      "Halo Majestic Ijen Trip! Saya ingin reservasi *Sewa Mitsubishi Xpander Exceed* (Rp 450.000/24 jam). Mohon info ketersediaan unit. Terima kasih!",
+  },
+
+  {
     id: "zenix-g",
     title: "Toyota Innova Zenix G Hybrid",
     badge: "Hybrid Family",
@@ -1789,6 +1814,7 @@ export const vehiclePrices: Record<string, { name: string; basePrice: number; ty
   "innova-reborn": { name: "Toyota Innova Reborn", basePrice: 550000, type: "car" },
   avanza: { name: "Toyota All New Avanza", basePrice: 350000, type: "car" },
   xenia: { name: "Daihatsu All New Xenia", basePrice: 350000, type: "car" },
+  xpander: { name: "Mitsubishi Xpander Exceed", basePrice: 450000, type: "car" },
 };
 
 export const galeriItems = [
