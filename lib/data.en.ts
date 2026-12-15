@@ -629,7 +629,8 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *Toyota Alphard Hybrid Rental* (Rp 4,000,000/day). Please share unit availability and schedule. Thank you!",
-  },
+  },
+
   "zenix-v": {
     badge: "Modern & Premium",
     unit: "/ 24 Hours",
@@ -725,7 +726,9 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *HiAce Commuter Rental* (Rp 1,000,000/day). Please share unit availability. Thank you!",
-  },
+  },
+
+
   avanza: {
     badge: "Selected Route",
     unit: "/ 24 Hours",
@@ -773,7 +776,9 @@ const armadaMobilEn: Record<string, Record<string, unknown>> = {
     ],
     waMessage:
       "Hello Majestic Ijen Trip! I would like to reserve *Mitsubishi Xpander Exceed Rental* (Rp 450,000/24 hours). Please share unit availability. Thank you!",
-  },
+  },
+
+
 };
 
 const galeriEn: Record<string, { title: string; desc: string }> = {
@@ -814,7 +819,11 @@ export function getGaleriItems(locale: Locale) {
 export function getTourPrices(locale: Locale) {
   if (locale === "id") return tourPrices;
   const names: Record<string, string> = {
-    "one-day-south": "One Day Tour South Banyuwangi",
+    "one-day-south-a": "One Day Tour South Banyuwangi A",
+    "one-day-south-b": "One Day Tour South Banyuwangi B",
+    "one-day-south-c": "One Day Tour South Banyuwangi C",
+    "one-day-south-d": "One Day Tour South Banyuwangi D",
+    "one-day-south-e": "One Day Tour South Banyuwangi E",
     "one-day-east": "One Day Tour Menjangan & Baluran",
     "2d1n": "2 Days 1 Night Package (2D1N)",
     "tour-djawatan-green-island-baluran-2d1n": "Tour Djawatan Green Island – Snorkeling Baluran 2D1N",

@@ -8,11 +8,7 @@ import { getDict, type Locale } from "@/lib/i18n";
 import WaLink from "./WaLink";
 
 function formatIDR(amount: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+  return `Rp ${Math.round(amount).toLocaleString("id-ID")}`;
 }
 
 export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
@@ -22,7 +18,7 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
   const [serviceType, setServiceType] = useState<"wisata" | "kendaraan">(
     "wisata",
   );
-  const [selectedTour, setSelectedTour] = useState("one-day-south");
+  const [selectedTour, setSelectedTour] = useState("one-day-south-a");
   const [selectedVehicle, setSelectedVehicle] = useState("innova-reborn");
   const [days, setDays] = useState(1);
   const [pax, setPax] = useState(2);
@@ -34,7 +30,7 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
   let details = "";
 
   if (serviceType === "wisata") {
-    const tour = tourPrices[selectedTour] || tourPrices["one-day-south"];
+    const tour = tourPrices[selectedTour] || tourPrices["one-day-south-a"];
     title = tour.name;
     let unitPrice = tour.pricePerPax;
     if (pax >= 5)
