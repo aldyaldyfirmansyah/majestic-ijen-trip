@@ -148,16 +148,10 @@ export default function PaketWisata({
     "3d2n": "3-hari-2-malam",
     opentrip: "open-trip",
   };
-  const category = searchParams.get("kategori") || "";
-  const initialFilter = categoryToFilter[category] || "all";
-  const [activeFilter, setActiveFilter] = useState(initialFilter);
-
-  useEffect(() => {
-    setActiveFilter(categoryToFilter[searchParams.get("kategori") || ""] || "all");
-  }, [searchParams]);
+  const activeFilter =
+    categoryToFilter[searchParams.get("kategori") || ""] || "all";
 
   const selectFilter = (filter: string) => {
-    setActiveFilter(filter);
     const next = new URLSearchParams(searchParams.toString());
     if (filter === "all") next.delete("kategori");
     else next.set("kategori", filterToCategory[filter]);
