@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -132,7 +133,36 @@ export default function PaketWisata({
     new Map(rawTours.map((tour) => [tour.id || tour.slug, tour])).values()
   );
 
-  const [activeFilter, setActiveFilter] = useState("all");
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const categoryToFilter: Record<string, string> = {
+    "1-hari": "1day",
+    "2-hari-1-malam": "2d1n",
+    "3-hari-2-malam": "3d2n",
+    "open-trip": "opentrip",
+  };
+  const filterToCategory: Record<string, string> = {
+    "1day": "1-hari",
+    "2d1n": "2-hari-1-malam",
+    "3d2n": "3-hari-2-malam",
+    opentrip: "open-trip",
+  };
+  const category = searchParams.get("kategori") || "";
+  const initialFilter = categoryToFilter[category] || "all";
+  const [activeFilter, setActiveFilter] = useState(initialFilter);
+
+  useEffect(() => {
+    setActiveFilter(categoryToFilter[searchParams.get("kategori") || ""] || "all");
+  }, [searchParams]);
+
+  const selectFilter = (filter: string) => {
+    setActiveFilter(filter);
+    const next = new URLSearchParams(searchParams.toString());
+    if (filter === "all") next.delete("kategori");
+    else next.set("kategori", filterToCategory[filter]);
+    router.replace(`${pathname}${next.toString() ? `?${next.toString()}` : ""}`, { scroll: false });
+  };
 
   const filteredTours = allTours.filter((t) => {
     if (activeFilter === "all") return true;
@@ -196,7 +226,7 @@ export default function PaketWisata({
             {tabs.map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveFilter(tab.id)}
+                onClick={() => selectFilter(tab.id)}
                 className={`px-6 py-3 text-xs sm:text-sm font-bold rounded-xl transition-all duration-300 ${
                   activeFilter === tab.id
                     ? "bg-[#0d1b2a] text-white shadow-lg shadow-slate-900/10 scale-105"
@@ -237,7 +267,7 @@ export default function PaketWisata({
                   <div className="flex items-start justify-between gap-4 mb-3">
                     <h3 className="font-display text-xl sm:text-2xl text-[#0d1b2a] leading-snug">
                       <Link
-                        href={routePath(tour, locale)}
+href={`${routePath(tour, locale)}?kategori=${filterToCategory[activeFilter] || ""}`}
                         className="transition-colors hover:text-[#3b82f6]"
                       >
                         {tour.title}
@@ -281,7 +311,7 @@ export default function PaketWisata({
 
                   <div className="flex items-center gap-2">
                     <Link
-                      href={routePath(tour, locale)}
+                      href={`${routePath(tour, locale)}?kategori=${filterToCategory[activeFilter] || ""}`}
                       className="hidden sm:inline-flex px-4 py-2.5 text-xs font-bold text-[#0d1b2a] bg-slate-50 border border-slate-200 rounded-xl hover:bg-[#0d1b2a] hover:text-white hover:border-[#0d1b2a] transition-all"
                     >
                       Detail

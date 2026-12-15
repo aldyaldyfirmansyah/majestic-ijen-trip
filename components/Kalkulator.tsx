@@ -19,7 +19,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
   const d = getDict(locale);
   const tourPrices = getTourPrices(locale);
   const vehiclePrices = getVehiclePrices(locale);
-  const [serviceType, setServiceType] = useState<"wisata" | "kendaraan">("wisata");
+  const [serviceType, setServiceType] = useState<"wisata" | "kendaraan">(
+    "wisata",
+  );
   const [selectedTour, setSelectedTour] = useState("one-day-south");
   const [selectedVehicle, setSelectedVehicle] = useState("innova-reborn");
   const [days, setDays] = useState(1);
@@ -35,7 +37,8 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
     const tour = tourPrices[selectedTour] || tourPrices["one-day-south"];
     title = tour.name;
     let unitPrice = tour.pricePerPax;
-    if (pax >= 5) unitPrice *= 0.9; // 10% off
+    if (pax >= 5)
+      unitPrice *= 0.9; // 10% off
     else if (pax >= 3) unitPrice *= 0.95; // 5% off
 
     const isMultiDay = selectedTour === "2d1n" || selectedTour === "3d2n";
@@ -43,10 +46,11 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
     total = unitPrice * pax * multiplier;
 
     details = `${d.kalkulator.waServiceTour} (${title})\n${d.kalkulator.waPax}: ${pax} ${d.kalkulator.person}\n${d.kalkulator.waDuration}: ${days} ${d.kalkulator.day}\n${d.kalkulator.waEstimate}: ${formatIDR(
-      total
+      total,
     )}`;
   } else {
-    const veh = vehiclePrices[selectedVehicle] || vehiclePrices["innova-reborn"];
+    const veh =
+      vehiclePrices[selectedVehicle] || vehiclePrices["innova-reborn"];
     title = veh.name;
     let driverCost = 0;
     if (veh.type === "car" && withDriver) {
@@ -55,7 +59,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
     total = (veh.basePrice + driverCost) * days;
 
     details = `${d.kalkulator.waServiceRental} (${title})\n${d.kalkulator.waDuration}: ${days} ${d.kalkulator.day}\n${d.kalkulator.waDriver}: ${
-      withDriver && veh.type === "car" ? d.kalkulator.waDriverIncluded : d.kalkulator.waSelfDrive
+      withDriver && veh.type === "car"
+        ? d.kalkulator.waDriverIncluded
+        : d.kalkulator.waSelfDrive
     }\n${d.kalkulator.waEstimate}: ${formatIDR(total)}`;
   }
 
@@ -72,9 +78,12 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
             {d.kalkulator.tag}
           </div>
           <h2 className="font-outfit text-2xl sm:text-4xl font-extrabold text-white mb-4">
-            {d.kalkulator.title1} <span className="text-blue-gradient">{d.kalkulator.title2}</span>
+            {d.kalkulator.title1}{" "}
+            <span className="text-blue-gradient">{d.kalkulator.title2}</span>
           </h2>
-          <p className="text-gray-400 text-sm sm:text-base">{d.kalkulator.subtitle}</p>
+          <p className="text-gray-400 text-sm sm:text-base">
+            {d.kalkulator.subtitle}
+          </p>
         </div>
 
         {/* Card Calculator */}
@@ -153,7 +162,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
 
               {/* Days Counter */}
               <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#0a0d14] border border-[#1a1f2e]">
-                <span className="text-sm text-white font-medium">{d.kalkulator.days}</span>
+                <span className="text-sm text-white font-medium">
+                  {d.kalkulator.days}
+                </span>
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
@@ -162,7 +173,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-8 text-center text-sm font-bold text-blue">{days}</span>
+                  <span className="w-8 text-center text-sm font-bold text-blue">
+                    {days}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setDays(Math.min(14, days + 1))}
@@ -176,7 +189,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
               {/* Pax Counter */}
               <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#0a0d14] border border-[#1a1f2e]">
                 <span className="text-sm text-white font-medium">
-                  {serviceType === "wisata" ? d.kalkulator.participants : d.kalkulator.passengers}
+                  {serviceType === "wisata"
+                    ? d.kalkulator.participants
+                    : d.kalkulator.passengers}
                 </span>
                 <div className="flex items-center gap-3">
                   <button
@@ -186,7 +201,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-8 text-center text-sm font-bold text-blue">{pax}</span>
+                  <span className="w-8 text-center text-sm font-bold text-blue">
+                    {pax}
+                  </span>
                   <button
                     type="button"
                     onClick={() => setPax(Math.min(30, pax + 1))}
@@ -207,7 +224,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
                       onChange={(e) => setWithDriver(e.target.checked)}
                       className="w-4 h-4 accent-blue"
                     />
-                    <span className="text-sm text-gray-300">{d.kalkulator.driver}</span>
+                    <span className="text-sm text-gray-300">
+                      {d.kalkulator.driver}
+                    </span>
                   </label>
                 )}
             </div>
@@ -228,12 +247,18 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-gray-400">{d.kalkulator.durationLabel}</dt>
-                    <dd className="text-white font-medium">{days} {d.kalkulator.day}</dd>
+                    <dt className="text-gray-400">
+                      {d.kalkulator.durationLabel}
+                    </dt>
+                    <dd className="text-white font-medium">
+                      {days} {d.kalkulator.day}
+                    </dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-gray-400">{d.kalkulator.paxLabel}</dt>
-                    <dd className="text-white font-medium">{pax} {d.kalkulator.person}</dd>
+                    <dd className="text-white font-medium">
+                      {pax} {d.kalkulator.person}
+                    </dd>
                   </div>
                   {pax >= 3 && serviceType === "wisata" && (
                     <div className="flex justify-between text-emerald-400">
@@ -255,7 +280,9 @@ export default function Kalkulator({ locale = "id" }: { locale?: Locale }) {
                 <WaLink
                   href={waUrl}
                   location="kalkulator"
-                  label={serviceType === "wisata" ? selectedTour : selectedVehicle}
+                  label={
+                    serviceType === "wisata" ? selectedTour : selectedVehicle
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-blue w-full justify-center text-xs sm:text-sm py-3"

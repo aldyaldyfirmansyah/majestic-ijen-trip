@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
 import { paketWisata, openTrip, buildWaUrl } from "@/lib/data";
@@ -11,6 +14,7 @@ type Tour = (typeof paketWisata)[number] | (typeof openTrip)[number];
 export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale?: Locale }) {
   const d = getDict(locale);
   const base = locale === "en" ? "/en" : "";
+  const router = useRouter();
   const unit = locale === "en" ? "/ person" : tour.unit;
   const waUrl = buildWaUrl(tour.waMessage);
   const isOpenTrip = tour.categories.includes("opentrip");
@@ -33,13 +37,14 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
         <div className="absolute inset-0 bg-[#0d1b2a]/65" />
 
         <div className="section-container relative z-10 w-full">
-          <Link
-            href={`${base}/paket-wisata`}
+          <button
+            type="button"
+            onClick={() => router.back()}
             className="mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#dbeafe] transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {d.trip.back}
-          </Link>
+          </button>
 
           <div className="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#dbeafe]">
             <span className="font-semibold text-[#93c5fd]">{isOpenTrip ? "Open Trip" : tour.badge}</span>
@@ -118,6 +123,11 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
                 </li>
               ))}
             </ol>
+            <p className="mt-6 border-t border-[#dbe1e8] pt-5 text-sm text-[#0d1b2a]">
+              <strong>
+                {"Catatan: Itinerary bersifat flexible dan dapat berubah mengikuti kondisi lapangan dan atau peserta serta kondisi cuaca dan atau lingkungan."}
+              </strong>
+            </p>
           </section>
 
           <section className="grid gap-6 sm:grid-cols-2">
