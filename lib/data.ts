@@ -2747,6 +2747,261 @@ export const tourPrices: Record<string, { name: string; pricePerPax: number; pri
   "ot-menjangan": { name: "Open Trip Menjangan & Tabuhan (Weekend)", pricePerPax: 325000, priceWna: 475000 },
 };
 
+export type TourPriceSection = {
+  label: string;
+  prices: Array<{ pax: number; amount: number }>;
+  unit?: "person" | "couple";
+};
+
+export type TourPriceTable = {
+  sections: TourPriceSection[];
+  notes?: string[];
+};
+
+export const tourPriceTables: Record<string, TourPriceTable> = {
+  "tour-djawatan-green-island-baluran-2d1n": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 2778000 }, { pax: 3, amount: 1945000 }, { pax: 4, amount: 1590000 }, { pax: 5, amount: 1420000 }, { pax: 6, amount: 1400000 }, { pax: 7, amount: 1350000 }, { pax: 8, amount: 1216000 }, { pax: 9, amount: 1140000 }, { pax: 10, amount: 1053000 }] },
+      { label: "Homestay bintang 2", prices: [{ pax: 2, amount: 3040000 }, { pax: 3, amount: 2204000 }, { pax: 4, amount: 1753000 }, { pax: 5, amount: 1558000 }, { pax: 6, amount: 1516000 }, { pax: 7, amount: 1489000 }, { pax: 8, amount: 1390000 }, { pax: 9, amount: 1295000 }, { pax: 10, amount: 1216000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 3140000 }, { pax: 3, amount: 2300000 }, { pax: 4, amount: 1853000 }, { pax: 5, amount: 1688000 }, { pax: 6, amount: 1616000 }, { pax: 7, amount: 1588000 }, { pax: 8, amount: 1490000 }, { pax: 9, amount: 1395000 }, { pax: 10, amount: 1316000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 3198000 }, { pax: 3, amount: 2398000 }, { pax: 4, amount: 1911000 }, { pax: 5, amount: 1768000 }, { pax: 6, amount: 1674000 }, { pax: 7, amount: 1663000 }, { pax: 8, amount: 1548000 }, { pax: 9, amount: 1465000 }, { pax: 10, amount: 1373000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 3210000 }, { pax: 3, amount: 2364000 }, { pax: 4, amount: 1923000 }, { pax: 5, amount: 1754000 }, { pax: 6, amount: 1685000 }, { pax: 7, amount: 1665000 }, { pax: 8, amount: 1560000 }, { pax: 9, amount: 1463000 }, { pax: 10, amount: 1385000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 3315000 }, { pax: 3, amount: 2453000 }, { pax: 4, amount: 2028000 }, { pax: 5, amount: 1848000 }, { pax: 6, amount: 1790000 }, { pax: 7, amount: 1753000 }, { pax: 8, amount: 1665000 }, { pax: 9, amount: 1562000 }, { pax: 10, amount: 1490000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 3215000 }, { pax: 3, amount: 2387000 }, { pax: 4, amount: 1928000 }, { pax: 5, amount: 1768000 }, { pax: 6, amount: 1690000 }, { pax: 7, amount: 1668000 }, { pax: 8, amount: 1565000 }, { pax: 9, amount: 1473000 }, { pax: 10, amount: 1390000 }] },
+      { label: "El Hotel Banyuwangi bintang 4", prices: [{ pax: 2, amount: 3215000 }, { pax: 3, amount: 2386000 }, { pax: 4, amount: 1928000 }, { pax: 5, amount: 1768000 }, { pax: 6, amount: 1690000 }, { pax: 7, amount: 1668000 }, { pax: 8, amount: 1667000 }, { pax: 9, amount: 1565000 }, { pax: 10, amount: 1390000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 3278000 }, { pax: 3, amount: 2430000 }, { pax: 4, amount: 1990000 }, { pax: 5, amount: 1820000 }, { pax: 6, amount: 1775000 }, { pax: 7, amount: 1725000 }, { pax: 8, amount: 1630000 }, { pax: 9, amount: 1430000 }, { pax: 10, amount: 1453000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 4095000 }, { pax: 3, amount: 3360000 }, { pax: 4, amount: 2720000 }, { pax: 5, amount: 2673000 }, { pax: 6, amount: 2600000 }, { pax: 7, amount: 2565000 }, { pax: 8, amount: 2400000 }, { pax: 9, amount: 2322000 }, { pax: 10, amount: 2170000 }] },
+    ],
+  },
+  "safari-glamping-ijen-2d1n": {
+    sections: [
+      { label: "Transport reguler", prices: [{ pax: 2, amount: 2440000 }, { pax: 3, amount: 1825000 }, { pax: 4, amount: 1495000 }, { pax: 5, amount: 1460000 }, { pax: 6, amount: 1400000 }, { pax: 7, amount: 1380000 }, { pax: 8, amount: 1300000 }, { pax: 9, amount: 1225000 }, { pax: 10, amount: 1215000 }] },
+      { label: "Transport safari jeep", prices: [{ pax: 2, amount: 2850000 }, { pax: 3, amount: 2100000 }, { pax: 4, amount: 1815000 }, { pax: 5, amount: 1750000 }, { pax: 6, amount: 1732000 }, { pax: 7, amount: 1610000 }, { pax: 8, amount: 1465000 }, { pax: 9, amount: 1425000 }, { pax: 10, amount: 1365000 }] },
+    ],
+    notes: ["Set barbeque Rp 480.000, maksimal 4 orang.", "Fotografer Rp 800.000 per hari, videographer Rp 900.000 per hari, foto dan videographer Rp 1.200.000 per hari.", "Drone Rp 1.250.000 per hari, drone dan fotografer Rp 1.700.000 per hari.", "Troli pulang-pergi Rp 1.500.000, troli naik saja Rp 1.000.000, tracking pole Rp 35.000, headlamp Rp 15.000, jaket Rp 50.000, sepatu Rp 50.000, surat sehat Rp 35.000."],
+  },
+  "green-island-ijen-baluran-2d1n": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 2267000 }, { pax: 3, amount: 1607000 }, { pax: 4, amount: 1340000 }, { pax: 5, amount: 1220000 }, { pax: 6, amount: 1190000 }, { pax: 7, amount: 1177000 }, { pax: 8, amount: 1065000 }, { pax: 9, amount: 1035000 }, { pax: 10, amount: 960000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 2528000 }, { pax: 3, amount: 1860000 }, { pax: 4, amount: 1504000 }, { pax: 5, amount: 1390000 }, { pax: 6, amount: 1353000 }, { pax: 7, amount: 1315000 }, { pax: 8, amount: 1240000 }, { pax: 9, amount: 1190000 }, { pax: 10, amount: 1123000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 2628000 }, { pax: 3, amount: 1965000 }, { pax: 4, amount: 1603000 }, { pax: 5, amount: 1490000 }, { pax: 6, amount: 1453000 }, { pax: 7, amount: 1415000 }, { pax: 8, amount: 1340000 }, { pax: 9, amount: 1290000 }, { pax: 10, amount: 1223000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 2685000 }, { pax: 3, amount: 2060000 }, { pax: 4, amount: 1660000 }, { pax: 5, amount: 1570000 }, { pax: 6, amount: 1511000 }, { pax: 7, amount: 1490000 }, { pax: 8, amount: 1398000 }, { pax: 9, amount: 1360000 }, { pax: 10, amount: 1280000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 2698000 }, { pax: 3, amount: 2129000 }, { pax: 4, amount: 1673000 }, { pax: 5, amount: 1557000 }, { pax: 6, amount: 1523000 }, { pax: 7, amount: 1483000 }, { pax: 8, amount: 1410000 }, { pax: 9, amount: 1359000 }, { pax: 10, amount: 1293000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 2703000 }, { pax: 3, amount: 2050000 }, { pax: 4, amount: 1678000 }, { pax: 5, amount: 1570000 }, { pax: 6, amount: 1528000 }, { pax: 7, amount: 1495000 }, { pax: 8, amount: 1415000 }, { pax: 9, amount: 1369000 }, { pax: 10, amount: 1299000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 2803000 }, { pax: 3, amount: 2116000 }, { pax: 4, amount: 1778000 }, { pax: 5, amount: 1651000 }, { pax: 6, amount: 1628000 }, { pax: 7, amount: 1580000 }, { pax: 8, amount: 1516000 }, { pax: 9, amount: 1457000 }, { pax: 10, amount: 1380000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 2765000 }, { pax: 3, amount: 2100000 }, { pax: 4, amount: 1740000 }, { pax: 5, amount: 1620000 }, { pax: 6, amount: 1590000 }, { pax: 7, amount: 1548000 }, { pax: 8, amount: 1478000 }, { pax: 9, amount: 1425000 }, { pax: 10, amount: 1360000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 3582000 }, { pax: 3, amount: 3022000 }, { pax: 4, amount: 2500000 }, { pax: 5, amount: 2475000 }, { pax: 6, amount: 2400000 }, { pax: 7, amount: 2395000 }, { pax: 8, amount: 2300000 }, { pax: 9, amount: 2217000 }, { pax: 10, amount: 2077000 }] },
+    ],
+  },
+  "tour-djawatan-wedi-ireng-2d1n": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 2220000 }, { pax: 3, amount: 1630000 }, { pax: 4, amount: 1310000 }, { pax: 5, amount: 1198000 }, { pax: 6, amount: 1180000 }, { pax: 7, amount: 1160000 }, { pax: 8, amount: 1050000 }, { pax: 9, amount: 993000 }, { pax: 10, amount: 950000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 2320000 }, { pax: 3, amount: 1750000 }, { pax: 4, amount: 1410000 }, { pax: 5, amount: 1310000 }, { pax: 6, amount: 1270000 }, { pax: 7, amount: 1265000 }, { pax: 8, amount: 1150000 }, { pax: 9, amount: 1100000 }, { pax: 10, amount: 1050000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 2645000 }, { pax: 3, amount: 2005000 }, { pax: 4, amount: 1650000 }, { pax: 5, amount: 1535000 }, { pax: 6, amount: 1450000 }, { pax: 7, amount: 1410000 }, { pax: 8, amount: 1305000 }, { pax: 9, amount: 1240000 }, { pax: 10, amount: 1175000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 2695000 }, { pax: 3, amount: 2060000 }, { pax: 4, amount: 1700000 }, { pax: 5, amount: 1610000 }, { pax: 6, amount: 1550000 }, { pax: 7, amount: 1500000 }, { pax: 8, amount: 1355000 }, { pax: 9, amount: 1330000 }, { pax: 10, amount: 1225000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 2715000 }, { pax: 3, amount: 2050000 }, { pax: 4, amount: 1720000 }, { pax: 5, amount: 1610000 }, { pax: 6, amount: 1500000 }, { pax: 7, amount: 1495000 }, { pax: 8, amount: 1375000 }, { pax: 9, amount: 1330000 }, { pax: 10, amount: 1245000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 2720000 }, { pax: 3, amount: 2015000 }, { pax: 4, amount: 1725000 }, { pax: 5, amount: 1570000 }, { pax: 6, amount: 1500000 }, { pax: 7, amount: 1460000 }, { pax: 8, amount: 1380000 }, { pax: 9, amount: 1295000 }, { pax: 10, amount: 1250000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 2725000 }, { pax: 3, amount: 2020000 }, { pax: 4, amount: 1730000 }, { pax: 5, amount: 1575000 }, { pax: 6, amount: 1500000 }, { pax: 7, amount: 1460000 }, { pax: 8, amount: 1385000 }, { pax: 9, amount: 1300000 }, { pax: 10, amount: 1255000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 2785000 }, { pax: 3, amount: 2065000 }, { pax: 4, amount: 1785000 }, { pax: 5, amount: 1625000 }, { pax: 6, amount: 1550000 }, { pax: 7, amount: 1515000 }, { pax: 8, amount: 1445000 }, { pax: 9, amount: 1355000 }, { pax: 10, amount: 1315000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 2845000 }, { pax: 3, amount: 2100000 }, { pax: 4, amount: 1850000 }, { pax: 5, amount: 1670000 }, { pax: 6, amount: 1600000 }, { pax: 7, amount: 1565000 }, { pax: 8, amount: 1505000 }, { pax: 9, amount: 1405000 }, { pax: 10, amount: 1375000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 3395000 }, { pax: 3, amount: 2920000 }, { pax: 4, amount: 2700000 }, { pax: 5, amount: 2655000 }, { pax: 6, amount: 2630000 }, { pax: 7, amount: 2620000 }, { pax: 8, amount: 2550000 }, { pax: 9, amount: 2500000 }, { pax: 10, amount: 1925000 }] },
+    ],
+    notes: ["Green Island atau Pulau Bedil Rp 150.000 per orang."],
+  },
+  "tour-djawatan-baluran-snorkeling-2d1n": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 2215000 }, { pax: 3, amount: 1630000 }, { pax: 4, amount: 1310000 }, { pax: 5, amount: 1200000 }, { pax: 6, amount: 1150000 }, { pax: 7, amount: 1127000 }, { pax: 8, amount: 1060000 }, { pax: 9, amount: 1000000 }, { pax: 10, amount: 960000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 2350000 }, { pax: 3, amount: 1770000 }, { pax: 4, amount: 1450000 }, { pax: 5, amount: 1340000 }, { pax: 6, amount: 1310000 }, { pax: 7, amount: 1305000 }, { pax: 8, amount: 1195000 }, { pax: 9, amount: 1140000 }, { pax: 10, amount: 1100000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 2510000 }, { pax: 3, amount: 1955000 }, { pax: 4, amount: 1550000 }, { pax: 5, amount: 1535000 }, { pax: 6, amount: 1450000 }, { pax: 7, amount: 1420000 }, { pax: 8, amount: 1280000 }, { pax: 9, amount: 1250000 }, { pax: 10, amount: 1160000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 2690000 }, { pax: 3, amount: 2050000 }, { pax: 4, amount: 1700000 }, { pax: 5, amount: 1610000 }, { pax: 6, amount: 1550000 }, { pax: 7, amount: 1500000 }, { pax: 8, amount: 1365000 }, { pax: 9, amount: 1340000 }, { pax: 10, amount: 1235000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 2710000 }, { pax: 3, amount: 2040000 }, { pax: 4, amount: 1720000 }, { pax: 5, amount: 1605000 }, { pax: 6, amount: 1550000 }, { pax: 7, amount: 1500000 }, { pax: 8, amount: 1385000 }, { pax: 9, amount: 1340000 }, { pax: 10, amount: 1255000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 2710000 }, { pax: 3, amount: 2010000 }, { pax: 4, amount: 1725000 }, { pax: 5, amount: 1570000 }, { pax: 6, amount: 1500000 }, { pax: 7, amount: 1465000 }, { pax: 8, amount: 1390000 }, { pax: 9, amount: 1300000 }, { pax: 10, amount: 1260000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 2715000 }, { pax: 3, amount: 2015000 }, { pax: 4, amount: 1730000 }, { pax: 5, amount: 1575000 }, { pax: 6, amount: 1500000 }, { pax: 7, amount: 1470000 }, { pax: 8, amount: 1395000 }, { pax: 9, amount: 1305000 }, { pax: 10, amount: 1265000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 2775000 }, { pax: 3, amount: 2060000 }, { pax: 4, amount: 1785000 }, { pax: 5, amount: 1625000 }, { pax: 6, amount: 1550000 }, { pax: 7, amount: 1520000 }, { pax: 8, amount: 1450000 }, { pax: 9, amount: 1360000 }, { pax: 10, amount: 1320000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 2835000 }, { pax: 3, amount: 2835000 }, { pax: 4, amount: 1850000 }, { pax: 5, amount: 1670000 }, { pax: 6, amount: 1590000 }, { pax: 7, amount: 1570000 }, { pax: 8, amount: 1515000 }, { pax: 9, amount: 1415000 }, { pax: 10, amount: 1385000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 3385000 }, { pax: 3, amount: 2915000 }, { pax: 4, amount: 2670000 }, { pax: 5, amount: 2655000 }, { pax: 6, amount: 2630000 }, { pax: 7, amount: 2625000 }, { pax: 8, amount: 2520000 }, { pax: 9, amount: 2510000 }, { pax: 10, amount: 1935000 }] },
+    ],
+    notes: ["Jeep safari Baluran Rp 650.000 per jeep, maksimal 5 orang.", "Jetski Tabuhan 15 menit dan drone Rp 450.000 per unit, maksimal 2 orang. Paddleboard Tabuhan 30 menit dan drone Rp 150.000 per orang."],
+  },
+  "menjangan-tabuhan-ijen-2d1n": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 2195000 }, { pax: 3, amount: 1590000 }, { pax: 4, amount: 1265000 }, { pax: 5, amount: 1200000 }, { pax: 6, amount: 1150000 }, { pax: 7, amount: 1090000 }, { pax: 8, amount: 980000 }, { pax: 9, amount: 950000 }, { pax: 10, amount: 910000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 2700000 }, { pax: 3, amount: 1945000 }, { pax: 4, amount: 1605000 }, { pax: 5, amount: 1480000 }, { pax: 6, amount: 1320000 }, { pax: 7, amount: 1315000 }, { pax: 8, amount: 1205000 }, { pax: 9, amount: 1175000 }, { pax: 10, amount: 1110000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 2770000 }, { pax: 3, amount: 2075000 }, { pax: 4, amount: 1650000 }, { pax: 5, amount: 1565000 }, { pax: 6, amount: 1400000 }, { pax: 7, amount: 1385000 }, { pax: 8, amount: 1250000 }, { pax: 9, amount: 1245000 }, { pax: 10, amount: 1155000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 2835000 }, { pax: 3, amount: 2130000 }, { pax: 4, amount: 1715000 }, { pax: 5, amount: 1650000 }, { pax: 6, amount: 1430000 }, { pax: 7, amount: 1485000 }, { pax: 8, amount: 1350000 }, { pax: 9, amount: 1345000 }, { pax: 10, amount: 1220000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 2857000 }, { pax: 3, amount: 2110000 }, { pax: 4, amount: 1735000 }, { pax: 5, amount: 1650000 }, { pax: 6, amount: 1500000 }, { pax: 7, amount: 1450000 }, { pax: 8, amount: 1335000 }, { pax: 9, amount: 1315000 }, { pax: 10, amount: 1245000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 2960000 }, { pax: 3, amount: 2175000 }, { pax: 4, amount: 1835000 }, { pax: 5, amount: 1700000 }, { pax: 6, amount: 1600000 }, { pax: 7, amount: 1535000 }, { pax: 8, amount: 1435000 }, { pax: 9, amount: 1400000 }, { pax: 10, amount: 1345000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 2770000 }, { pax: 3, amount: 2075000 }, { pax: 4, amount: 1650000 }, { pax: 5, amount: 1565000 }, { pax: 6, amount: 1400000 }, { pax: 7, amount: 1390000 }, { pax: 8, amount: 1250000 }, { pax: 9, amount: 1245000 }, { pax: 10, amount: 1155000 }] },
+    ],
+    notes: ["Kawah Wurung dengan MPV Rp 75.000 per orang atau jeep Rp 600.000 per jeep, maksimal 5 orang.", "Permintaan tanpa Ijen dikurangi Rp 50.000 per orang."],
+  },
+  "kawah-ijen-bromo-2d1n": {
+    sections: [{ label: "Paket Ijen Bromo", prices: [{ pax: 2, amount: 3600000 }, { pax: 3, amount: 2650000 }, { pax: 4, amount: 2500000 }, { pax: 5, amount: 2255000 }, { pax: 6, amount: 2235000 }, { pax: 7, amount: 2050000 }, { pax: 8, amount: 1860000 }, { pax: 9, amount: 1780000 }, { pax: 10, amount: 1665000 }] }],
+    notes: ["Kawah Wurung dengan MPV Rp 75.000 per orang atau jeep Rp 600.000 per jeep, maksimal 5 orang.", "Permintaan tanpa Ijen dikurangi Rp 50.000 per orang."],
+  },
+  "tour-djawatan-baluran-ijen-2d1n": {
+    sections: [
+      { label: "Transport reguler", prices: [{ pax: 2, amount: 1600000 }, { pax: 3, amount: 1250000 }, { pax: 4, amount: 990000 }, { pax: 5, amount: 965000 }, { pax: 6, amount: 910000 }, { pax: 7, amount: 905000 }, { pax: 8, amount: 825000 }, { pax: 9, amount: 820000 }, { pax: 10, amount: 760000 }] },
+      { label: "Transport safari jeep", prices: [{ pax: 2, amount: 1825000 }, { pax: 3, amount: 1385000 }, { pax: 4, amount: 1150000 }, { pax: 5, amount: 1020000 }, { pax: 6, amount: 1000000 }, { pax: 7, amount: 940000 }, { pax: 8, amount: 855000 }, { pax: 9, amount: 845000 }, { pax: 10, amount: 785000 }] },
+    ],
+    notes: ["Jeep safari Baluran Rp 650.000 per jeep, maksimal 5 orang.", "Kawah Wurung dengan MPV Rp 75.000 per orang atau jeep Rp 600.000 per jeep, maksimal 5 orang.", "Permintaan tanpa Ijen dikurangi Rp 50.000 per orang."],
+  },
+  "kawah-ijen-baluran-2d1n": {
+    sections: [{ label: "Paket Ijen Baluran", prices: [{ pax: 2, amount: 1415000 }, { pax: 3, amount: 1050000 }, { pax: 4, amount: 800000 }, { pax: 5, amount: 760000 }, { pax: 6, amount: 750000 }, { pax: 7, amount: 740000 }, { pax: 8, amount: 670000 }, { pax: 9, amount: 585000 }, { pax: 10, amount: 525000 }] }],
+    notes: ["Jeep safari Baluran Rp 650.000 per jeep, maksimal 5 orang.", "Kawah Wurung dengan MPV Rp 75.000 per orang atau jeep Rp 600.000 per jeep, maksimal 5 orang.", "Permintaan tanpa Ijen dikurangi Rp 50.000 per orang."],
+  },
+  "wisata-sukamade-2d1n": {
+    sections: [{ label: "Paket Sukamade", prices: [{ pax: 2, amount: 2470000 }, { pax: 3, amount: 1890000 }, { pax: 4, amount: 1700000 }, { pax: 5, amount: 1600000 }, { pax: 6, amount: 1550000 }, { pax: 7, amount: 1510000 }, { pax: 8, amount: 1390000 }, { pax: 9, amount: 1360000 }, { pax: 10, amount: 1280000 }] }],
+    notes: ["Green Island atau Pulau Bedil Rp 150.000 per orang.", "WNA dikenakan tambahan Rp 250.000 per orang."],
+  },
+  "camping-tabuhan-2d1n": {
+    sections: [{ label: "Paket camping Pulau Tabuhan", prices: [{ pax: 6, amount: 600000 }, { pax: 7, amount: 540000 }, { pax: 8, amount: 480000 }, { pax: 9, amount: 445000 }, { pax: 10, amount: 410000 }, { pax: 11, amount: 390000 }, { pax: 12, amount: 370000 }, { pax: 13, amount: 350000 }, { pax: 14, amount: 340000 }, { pax: 15, amount: 320000 }] }],
+    notes: ["Harga berlaku mulai 6 peserta.", "Fotografer Rp 600.000 per hari, videographer Rp 700.000 per hari, foto dan videographer Rp 1.000.000 per hari, drone Rp 1.250.000 per hari, drone dan fotografer Rp 1.500.000 per hari."],
+  },
+  "3d2n-explore-banyuwangi": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 3065000 }, { pax: 3, amount: 2195000 }, { pax: 4, amount: 1850000 }, { pax: 5, amount: 1700000 }, { pax: 6, amount: 1650000 }, { pax: 7, amount: 1600000 }, { pax: 8, amount: 1470000 }, { pax: 9, amount: 1410000 }, { pax: 10, amount: 1335000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 3675000 }, { pax: 3, amount: 2720000 }, { pax: 4, amount: 2255000 }, { pax: 5, amount: 2100000 }, { pax: 6, amount: 2000000 }, { pax: 7, amount: 1995000 }, { pax: 8, amount: 1850000 }, { pax: 9, amount: 1765000 }, { pax: 10, amount: 1676000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 4050000 }, { pax: 3, amount: 3110000 }, { pax: 4, amount: 2500000 }, { pax: 5, amount: 2375000 }, { pax: 6, amount: 2200000 }, { pax: 7, amount: 2215000 }, { pax: 8, amount: 2100000 }, { pax: 9, amount: 1985000 }, { pax: 10, amount: 1850000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 4145000 }, { pax: 3, amount: 3230000 }, { pax: 4, amount: 2600000 }, { pax: 5, amount: 2545000 }, { pax: 6, amount: 2500000 }, { pax: 7, amount: 2475000 }, { pax: 8, amount: 2300000 }, { pax: 9, amount: 2285000 }, { pax: 10, amount: 2060000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 4115000 }, { pax: 3, amount: 3175000 }, { pax: 4, amount: 2610000 }, { pax: 5, amount: 2515000 }, { pax: 6, amount: 2490000 }, { pax: 7, amount: 2475000 }, { pax: 8, amount: 2300000 }, { pax: 9, amount: 2285000 }, { pax: 10, amount: 2115000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 4115000 }, { pax: 3, amount: 3125000 }, { pax: 4, amount: 2610000 }, { pax: 5, amount: 2455000 }, { pax: 6, amount: 2400000 }, { pax: 7, amount: 2395000 }, { pax: 8, amount: 2255000 }, { pax: 9, amount: 2200000 }, { pax: 10, amount: 2115000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 4125000 }, { pax: 3, amount: 3135000 }, { pax: 4, amount: 2620000 }, { pax: 5, amount: 2460000 }, { pax: 6, amount: 2410000 }, { pax: 7, amount: 2405000 }, { pax: 8, amount: 2265000 }, { pax: 9, amount: 2215000 }, { pax: 10, amount: 2130000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 4390000 }, { pax: 3, amount: 3310000 }, { pax: 4, amount: 2845000 }, { pax: 5, amount: 2645000 }, { pax: 6, amount: 2525000 }, { pax: 7, amount: 2515000 }, { pax: 8, amount: 2380000 }, { pax: 9, amount: 2330000 }, { pax: 10, amount: 2245000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 4287000 }, { pax: 3, amount: 3245000 }, { pax: 4, amount: 2780000 }, { pax: 5, amount: 2595000 }, { pax: 6, amount: 2590000 }, { pax: 7, amount: 2580000 }, { pax: 8, amount: 2470000 }, { pax: 9, amount: 2395000 }, { pax: 10, amount: 2335000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 5475000 }, { pax: 3, amount: 5080000 }, { pax: 4, amount: 4500000 }, { pax: 5, amount: 4460000 }, { pax: 6, amount: 4200000 }, { pax: 7, amount: 4030000 }, { pax: 8, amount: 3800000 }, { pax: 9, amount: 3765000 }, { pax: 10, amount: 3505000 }] },
+    ],
+    notes: ["Hotel Dialoog dikenakan charge weekend Rp 150.000 per room per malam."],
+  },
+  "3d2n-family-tour": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 2935000 }, { pax: 3, amount: 2086000 }, { pax: 4, amount: 1756000 }, { pax: 5, amount: 1700000 }, { pax: 6, amount: 1650000 }, { pax: 7, amount: 1622000 }, { pax: 8, amount: 1468000 }, { pax: 9, amount: 1350000 }, { pax: 10, amount: 1253000 }] },
+      { label: "Homestay bintang 2", prices: [{ pax: 2, amount: 3295000 }, { pax: 3, amount: 2446000 }, { pax: 4, amount: 2116000 }, { pax: 5, amount: 2050000 }, { pax: 6, amount: 2000000 }, { pax: 7, amount: 1982000 }, { pax: 8, amount: 1828000 }, { pax: 9, amount: 1710000 }, { pax: 10, amount: 1615000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 3360000 }, { pax: 3, amount: 2655000 }, { pax: 4, amount: 2195000 }, { pax: 5, amount: 2050000 }, { pax: 6, amount: 2020000 }, { pax: 7, amount: 2000000 }, { pax: 8, amount: 1845000 }, { pax: 9, amount: 1785000 }, { pax: 10, amount: 1655000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 3660000 }, { pax: 3, amount: 2736000 }, { pax: 4, amount: 2356000 }, { pax: 5, amount: 2200000 }, { pax: 6, amount: 2180000 }, { pax: 7, amount: 2136000 }, { pax: 8, amount: 2010000 }, { pax: 9, amount: 1882000 }, { pax: 10, amount: 1778000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 3812000 }, { pax: 3, amount: 2872000 }, { pax: 4, amount: 2505000 }, { pax: 5, amount: 2400000 }, { pax: 6, amount: 2370000 }, { pax: 7, amount: 2315000 }, { pax: 8, amount: 2152000 }, { pax: 9, amount: 2115000 }, { pax: 10, amount: 2030000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 3810000 }, { pax: 3, amount: 2892000 }, { pax: 4, amount: 2491000 }, { pax: 5, amount: 2400000 }, { pax: 6, amount: 2350000 }, { pax: 7, amount: 2307000 }, { pax: 8, amount: 2197000 }, { pax: 9, amount: 2100000 }, { pax: 10, amount: 2005000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 3828000 }, { pax: 3, amount: 2905000 }, { pax: 4, amount: 2509000 }, { pax: 5, amount: 2400000 }, { pax: 6, amount: 2350000 }, { pax: 7, amount: 2232000 }, { pax: 8, amount: 2150000 }, { pax: 9, amount: 2120000 }, { pax: 10, amount: 2025000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 4010000 }, { pax: 3, amount: 3036000 }, { pax: 4, amount: 2706000 }, { pax: 5, amount: 2600000 }, { pax: 6, amount: 2550000 }, { pax: 7, amount: 2500000 }, { pax: 8, amount: 2356000 }, { pax: 9, amount: 2271000 }, { pax: 10, amount: 2178000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 3935000 }, { pax: 3, amount: 2975000 }, { pax: 4, amount: 2616000 }, { pax: 5, amount: 2500000 }, { pax: 6, amount: 2450000 }, { pax: 7, amount: 2415000 }, { pax: 8, amount: 2257000 }, { pax: 9, amount: 2239000 }, { pax: 10, amount: 2160000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 5317000 }, { pax: 3, amount: 4905000 }, { pax: 4, amount: 4125000 }, { pax: 5, amount: 4118000 }, { pax: 6, amount: 4110000 }, { pax: 7, amount: 4102000 }, { pax: 8, amount: 3850000 }, { pax: 9, amount: 3800000 }, { pax: 10, amount: 3560000 }] },
+    ],
+    notes: ["Hotel Dialoog dikenakan charge weekend Rp 150.000 per room per malam."],
+  },
+  "3d2n-keliling-banyuwangi": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 3735000 }, { pax: 3, amount: 2750000 }, { pax: 4, amount: 2205000 }, { pax: 5, amount: 1980000 }, { pax: 6, amount: 1970000 }, { pax: 7, amount: 1955000 }, { pax: 8, amount: 1840000 }, { pax: 9, amount: 1780000 }, { pax: 10, amount: 1661000 }, { pax: 11, amount: 1595000 }, { pax: 12, amount: 1500000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 4169000 }, { pax: 3, amount: 3060000 }, { pax: 4, amount: 2638000 }, { pax: 5, amount: 2358000 }, { pax: 6, amount: 2340000 }, { pax: 7, amount: 2336000 }, { pax: 8, amount: 2211000 }, { pax: 9, amount: 2100000 }, { pax: 10, amount: 2021000 }, { pax: 11, amount: 1927000 }, { pax: 12, amount: 1869000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 4410000 }, { pax: 3, amount: 3265000 }, { pax: 4, amount: 2691000 }, { pax: 5, amount: 2600000 }, { pax: 6, amount: 2580000 }, { pax: 7, amount: 2535000 }, { pax: 8, amount: 2361000 }, { pax: 9, amount: 2275000 }, { pax: 10, amount: 2170000 }, { pax: 11, amount: 2105000 }, { pax: 12, amount: 2040000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 4524000 }, { pax: 3, amount: 3455000 }, { pax: 4, amount: 2868000 }, { pax: 5, amount: 2800000 }, { pax: 6, amount: 2750000 }, { pax: 7, amount: 2717000 }, { pax: 8, amount: 2505000 }, { pax: 9, amount: 2450000 }, { pax: 10, amount: 2315000 }, { pax: 11, amount: 2270000 }, { pax: 12, amount: 2190000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 4549000 }, { pax: 3, amount: 3391000 }, { pax: 4, amount: 2895000 }, { pax: 5, amount: 2800000 }, { pax: 6, amount: 2750000 }, { pax: 7, amount: 2700000 }, { pax: 8, amount: 2536000 }, { pax: 9, amount: 2445000 }, { pax: 10, amount: 2345000 }, { pax: 11, amount: 2271000 }, { pax: 12, amount: 2215000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 4559000 }, { pax: 3, amount: 3431000 }, { pax: 4, amount: 2905000 }, { pax: 5, amount: 2850000 }, { pax: 6, amount: 2800000 }, { pax: 7, amount: 2730000 }, { pax: 8, amount: 2550000 }, { pax: 9, amount: 2467000 }, { pax: 10, amount: 2358000 }, { pax: 11, amount: 2295000 }, { pax: 12, amount: 2225000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 4759000 }, { pax: 3, amount: 3565000 }, { pax: 4, amount: 3100000 }, { pax: 5, amount: 3000000 }, { pax: 6, amount: 2990000 }, { pax: 7, amount: 2945000 }, { pax: 8, amount: 2800000 }, { pax: 9, amount: 2690000 }, { pax: 10, amount: 2610000 }, { pax: 11, amount: 2525000 }, { pax: 12, amount: 2475000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 4685000 }, { pax: 3, amount: 3515000 }, { pax: 4, amount: 3010000 }, { pax: 5, amount: 2950000 }, { pax: 6, amount: 2900000 }, { pax: 7, amount: 2865000 }, { pax: 8, amount: 2705000 }, { pax: 9, amount: 2610000 }, { pax: 10, amount: 2515000 }, { pax: 11, amount: 2440000 }, { pax: 12, amount: 2385000 }] },
+      { label: "Villa Solong bintang 4", prices: [{ pax: 2, amount: 5150000 }, { pax: 3, amount: 3860000 }, { pax: 4, amount: 3585000 }, { pax: 5, amount: 3450000 }, { pax: 6, amount: 3400000 }, { pax: 7, amount: 3380000 }, { pax: 8, amount: 3290000 }, { pax: 9, amount: 3140000 }, { pax: 10, amount: 3100000 }, { pax: 11, amount: 2980000 }, { pax: 12, amount: 2965000 }] },
+    ],
+  },
+  "3d2n-honeymoon": {
+    sections: [
+      { label: "Tanpa hotel", unit: "couple", prices: [{ pax: 2, amount: 6200000 }] },
+      { label: "Hotel Ketapang Indah tepi pantai", unit: "couple", prices: [{ pax: 2, amount: 8800000 }] },
+      { label: "Hotel Dialoog tepi pantai", unit: "couple", prices: [{ pax: 2, amount: 10980000 }] },
+      { label: "Villa Solong tepi pantai", unit: "couple", prices: [{ pax: 2, amount: 10340000 }] },
+    ],
+    notes: ["Room set flower Ketapang Indah Rp 250.000, Dialoog Rp 500.000, Villa Solong Rp 250.000.", "Romantic dinner Ketapang Indah Rp 880.000 per couple, Dialoog Rp 847.000 per couple, Villa Solong Rp 1.000.000 per couple."],
+  },
+  "3d2n-jelajah-banyuwangi": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 3392000 }, { pax: 3, amount: 2405000 }, { pax: 4, amount: 1975000 }, { pax: 5, amount: 1900000 }, { pax: 6, amount: 1850000 }, { pax: 7, amount: 1837000 }, { pax: 8, amount: 1676000 }, { pax: 9, amount: 1585000 }, { pax: 10, amount: 1484000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 4005000 }, { pax: 3, amount: 2935000 }, { pax: 4, amount: 2400000 }, { pax: 5, amount: 2250000 }, { pax: 6, amount: 2200000 }, { pax: 7, amount: 2187000 }, { pax: 8, amount: 2015000 }, { pax: 9, amount: 1906000 }, { pax: 10, amount: 1795000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 4367000 }, { pax: 3, amount: 3225000 }, { pax: 4, amount: 2637000 }, { pax: 5, amount: 2405000 }, { pax: 6, amount: 2390000 }, { pax: 7, amount: 2377000 }, { pax: 8, amount: 2195000 }, { pax: 9, amount: 2107000 }, { pax: 10, amount: 1985000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 4482000 }, { pax: 3, amount: 3415000 }, { pax: 4, amount: 2752000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2650000 }, { pax: 7, amount: 2620000 }, { pax: 8, amount: 2415000 }, { pax: 9, amount: 2357000 }, { pax: 10, amount: 2220000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 4507000 }, { pax: 3, amount: 3350000 }, { pax: 4, amount: 2777000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2650000 }, { pax: 7, amount: 2605000 }, { pax: 8, amount: 2445000 }, { pax: 9, amount: 2355000 }, { pax: 10, amount: 2250000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 4520000 }, { pax: 3, amount: 3387000 }, { pax: 4, amount: 2787000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2650000 }, { pax: 7, amount: 2635000 }, { pax: 8, amount: 2457000 }, { pax: 9, amount: 2377000 }, { pax: 10, amount: 2265000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 4535000 }, { pax: 3, amount: 3400000 }, { pax: 4, amount: 2805000 }, { pax: 5, amount: 2750000 }, { pax: 6, amount: 2700000 }, { pax: 7, amount: 2651000 }, { pax: 8, amount: 2479000 }, { pax: 9, amount: 2397000 }, { pax: 10, amount: 2285000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 4717000 }, { pax: 3, amount: 3525000 }, { pax: 4, amount: 2987000 }, { pax: 5, amount: 2722000 }, { pax: 6, amount: 2715000 }, { pax: 7, amount: 2705000 }, { pax: 8, amount: 2550000 }, { pax: 9, amount: 2468000 }, { pax: 10, amount: 2360000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 4645000 }, { pax: 3, amount: 3471000 }, { pax: 4, amount: 2912000 }, { pax: 5, amount: 2850000 }, { pax: 6, amount: 2800000 }, { pax: 7, amount: 2765000 }, { pax: 8, amount: 2615000 }, { pax: 9, amount: 2515000 }, { pax: 10, amount: 2420000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 6025000 }, { pax: 3, amount: 5400000 }, { pax: 4, amount: 4420000 }, { pax: 5, amount: 4400000 }, { pax: 6, amount: 4350000 }, { pax: 7, amount: 4330000 }, { pax: 8, amount: 4100000 }, { pax: 9, amount: 4025000 }, { pax: 10, amount: 3767000 }] },
+    ],
+    notes: ["Hotel Dialoog dikenakan charge weekend Rp 150.000 per room per malam.", "Kawah Wurung dengan MPV Rp 75.000 per orang atau jeep Rp 600.000 per jeep maksimal 5 orang.", "Permintaan tanpa Ijen dikurangi Rp 50.000 per orang.", "Green Island atau Pulau Bedil Rp 150.000 per orang."],
+  },
+  "3d2n-discover-banyuwangi": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 3278000 }, { pax: 3, amount: 2328000 }, { pax: 4, amount: 1920000 }, { pax: 5, amount: 1850000 }, { pax: 6, amount: 1800000 }, { pax: 7, amount: 1755000 }, { pax: 8, amount: 1605000 }, { pax: 9, amount: 1485000 }, { pax: 10, amount: 1390000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 3888000 }, { pax: 3, amount: 2855000 }, { pax: 4, amount: 2338000 }, { pax: 5, amount: 2250000 }, { pax: 6, amount: 2200000 }, { pax: 7, amount: 2180000 }, { pax: 8, amount: 2005000 }, { pax: 9, amount: 1870000 }, { pax: 10, amount: 1761000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 4253000 }, { pax: 3, amount: 3146000 }, { pax: 4, amount: 2578000 }, { pax: 5, amount: 2450000 }, { pax: 6, amount: 2400000 }, { pax: 7, amount: 2368000 }, { pax: 8, amount: 2185000 }, { pax: 9, amount: 2070000 }, { pax: 10, amount: 1956000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 4368000 }, { pax: 3, amount: 3335000 }, { pax: 4, amount: 2693000 }, { pax: 5, amount: 2650000 }, { pax: 6, amount: 2630000 }, { pax: 7, amount: 2608000 }, { pax: 8, amount: 2405000 }, { pax: 9, amount: 2315000 }, { pax: 10, amount: 2176000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 4394000 }, { pax: 3, amount: 3275000 }, { pax: 4, amount: 2718000 }, { pax: 5, amount: 2650000 }, { pax: 6, amount: 2600000 }, { pax: 7, amount: 2592000 }, { pax: 8, amount: 2435000 }, { pax: 9, amount: 2310000 }, { pax: 10, amount: 2207000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 4403000 }, { pax: 3, amount: 3315000 }, { pax: 4, amount: 2728000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2650000 }, { pax: 7, amount: 2620000 }, { pax: 8, amount: 2450000 }, { pax: 9, amount: 2335000 }, { pax: 10, amount: 2220000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 4421000 }, { pax: 3, amount: 3325000 }, { pax: 4, amount: 2746000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2680000 }, { pax: 7, amount: 2640000 }, { pax: 8, amount: 2468000 }, { pax: 9, amount: 2355000 }, { pax: 10, amount: 2245000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 4603000 }, { pax: 3, amount: 3445000 }, { pax: 4, amount: 2928000 }, { pax: 5, amount: 2750000 }, { pax: 6, amount: 2700000 }, { pax: 7, amount: 2698000 }, { pax: 8, amount: 2535000 }, { pax: 9, amount: 2435000 }, { pax: 10, amount: 2330000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 4528000 }, { pax: 3, amount: 3395000 }, { pax: 4, amount: 2853000 }, { pax: 5, amount: 2800000 }, { pax: 6, amount: 2780000 }, { pax: 7, amount: 2755000 }, { pax: 8, amount: 2605000 }, { pax: 9, amount: 2470000 }, { pax: 10, amount: 2376000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 5910000 }, { pax: 3, amount: 5325000 }, { pax: 4, amount: 4360000 }, { pax: 5, amount: 4350000 }, { pax: 6, amount: 4340000 }, { pax: 7, amount: 4320000 }, { pax: 8, amount: 3995000 }, { pax: 9, amount: 3985000 }, { pax: 10, amount: 3735000 }] },
+    ],
+    notes: ["Hotel Dialoog dikenakan charge weekend Rp 150.000 per room per malam.", "Jeep safari Baluran Rp 650.000 per jeep maksimal 5 orang."],
+  },
+  "3d2n-fun-escape": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 3015000 }, { pax: 3, amount: 2148000 }, { pax: 4, amount: 1730000 }, { pax: 5, amount: 1715000 }, { pax: 6, amount: 1700000 }, { pax: 7, amount: 1678000 }, { pax: 8, amount: 1527000 }, { pax: 9, amount: 1403000 }, { pax: 10, amount: 1303000 }] },
+      { label: "Homestay bintang 2", prices: [{ pax: 2, amount: 3314000 }, { pax: 3, amount: 2448000 }, { pax: 4, amount: 2030000 }, { pax: 5, amount: 2015000 }, { pax: 6, amount: 2000000 }, { pax: 7, amount: 1987000 }, { pax: 8, amount: 1827000 }, { pax: 9, amount: 1703000 }, { pax: 10, amount: 1603000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 3739000 }, { pax: 3, amount: 2794000 }, { pax: 4, amount: 2315000 }, { pax: 5, amount: 2300000 }, { pax: 6, amount: 2250000 }, { pax: 7, amount: 2237000 }, { pax: 8, amount: 2065000 }, { pax: 9, amount: 1964000 }, { pax: 10, amount: 1853000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 3855000 }, { pax: 3, amount: 2998000 }, { pax: 4, amount: 2475000 }, { pax: 5, amount: 2465000 }, { pax: 6, amount: 2450000 }, { pax: 7, amount: 2420000 }, { pax: 8, amount: 2210000 }, { pax: 9, amount: 2132000 }, { pax: 10, amount: 1993000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 3879000 }, { pax: 3, amount: 2924000 }, { pax: 4, amount: 2475000 }, { pax: 5, amount: 2450000 }, { pax: 6, amount: 2425000 }, { pax: 7, amount: 2406000 }, { pax: 8, amount: 2236000 }, { pax: 9, amount: 2217000 }, { pax: 10, amount: 2018000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 3889000 }, { pax: 3, amount: 2964000 }, { pax: 4, amount: 2490000 }, { pax: 5, amount: 2475000 }, { pax: 6, amount: 2450000 }, { pax: 7, amount: 2429000 }, { pax: 8, amount: 2245000 }, { pax: 9, amount: 2147000 }, { pax: 10, amount: 2028000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 3907000 }, { pax: 3, amount: 2976000 }, { pax: 4, amount: 2500000 }, { pax: 5, amount: 2490000 }, { pax: 6, amount: 2470000 }, { pax: 7, amount: 2445000 }, { pax: 8, amount: 2264000 }, { pax: 9, amount: 2163000 }, { pax: 10, amount: 2046000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 4089000 }, { pax: 3, amount: 3098000 }, { pax: 4, amount: 2675000 }, { pax: 5, amount: 2650000 }, { pax: 6, amount: 2625000 }, { pax: 7, amount: 2600000 }, { pax: 8, amount: 2445000 }, { pax: 9, amount: 2324000 }, { pax: 10, amount: 2280000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 4014000 }, { pax: 3, amount: 3048000 }, { pax: 4, amount: 2590000 }, { pax: 5, amount: 2575000 }, { pax: 6, amount: 2550000 }, { pax: 7, amount: 2537000 }, { pax: 8, amount: 2370000 }, { pax: 9, amount: 2258000 }, { pax: 10, amount: 2153000 }] },
+      { label: "Villa Solong bintang 4", prices: [{ pax: 2, amount: 4479000 }, { pax: 3, amount: 3390000 }, { pax: 4, amount: 3025000 }, { pax: 5, amount: 2975000 }, { pax: 6, amount: 2950000 }, { pax: 7, amount: 2914000 }, { pax: 8, amount: 2830000 }, { pax: 9, amount: 2682000 }, { pax: 10, amount: 2618000 }] },
+    ],
+    notes: ["Jeep safari Baluran Rp 650.000 per jeep maksimal 5 orang."],
+  },
+  "3d2n-adventure-trip": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 3587000 }, { pax: 3, amount: 2618000 }, { pax: 4, amount: 2327000 }, { pax: 5, amount: 2200000 }, { pax: 6, amount: 2150000 }, { pax: 7, amount: 2117000 }, { pax: 8, amount: 1969000 }, { pax: 9, amount: 1853000 }, { pax: 10, amount: 1736000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 3922000 }, { pax: 3, amount: 2911000 }, { pax: 4, amount: 2600000 }, { pax: 5, amount: 2500000 }, { pax: 6, amount: 2400000 }, { pax: 7, amount: 2365000 }, { pax: 8, amount: 2250000 }, { pax: 9, amount: 2232000 }, { pax: 10, amount: 1120000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 4200000 }, { pax: 3, amount: 3109000 }, { pax: 4, amount: 2689000 }, { pax: 5, amount: 2500000 }, { pax: 6, amount: 2480000 }, { pax: 7, amount: 2465000 }, { pax: 8, amount: 2269000 }, { pax: 9, amount: 2180000 }, { pax: 10, amount: 2155000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 4257000 }, { pax: 3, amount: 3204000 }, { pax: 4, amount: 2747000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2690000 }, { pax: 7, amount: 2673000 }, { pax: 8, amount: 2587000 }, { pax: 9, amount: 2487000 }, { pax: 10, amount: 2345000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 4269000 }, { pax: 3, amount: 3173000 }, { pax: 4, amount: 2760000 }, { pax: 5, amount: 2710000 }, { pax: 6, amount: 2690000 }, { pax: 7, amount: 2667000 }, { pax: 8, amount: 2603000 }, { pax: 9, amount: 2485000 }, { pax: 10, amount: 2360000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 4274000 }, { pax: 3, amount: 3193000 }, { pax: 4, amount: 2765000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2690000 }, { pax: 7, amount: 2678000 }, { pax: 8, amount: 2609000 }, { pax: 9, amount: 2497000 }, { pax: 10, amount: 2367000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 4283000 }, { pax: 3, amount: 3199000 }, { pax: 4, amount: 2775000 }, { pax: 5, amount: 2700000 }, { pax: 6, amount: 2690000 }, { pax: 7, amount: 2686000 }, { pax: 8, amount: 2621000 }, { pax: 9, amount: 2507000 }, { pax: 10, amount: 2378000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 4374000 }, { pax: 3, amount: 3259000 }, { pax: 4, amount: 2864000 }, { pax: 5, amount: 2725000 }, { pax: 6, amount: 2690000 }, { pax: 7, amount: 2628000 }, { pax: 8, amount: 2445000 }, { pax: 9, amount: 2370000 }, { pax: 10, amount: 2248000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 4337000 }, { pax: 3, amount: 3234000 }, { pax: 4, amount: 2827000 }, { pax: 5, amount: 2800000 }, { pax: 6, amount: 2750000 }, { pax: 7, amount: 2732000 }, { pax: 8, amount: 2688000 }, { pax: 9, amount: 2567000 }, { pax: 10, amount: 2445000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 5028000 }, { pax: 3, amount: 4282000 }, { pax: 4, amount: 4000000 }, { pax: 5, amount: 3900000 }, { pax: 6, amount: 3870000 }, { pax: 7, amount: 3845000 }, { pax: 8, amount: 3372000 }, { pax: 9, amount: 3308000 }, { pax: 10, amount: 3097000 }] },
+    ],
+    notes: ["Green Island atau Pulau Bedil Rp 150.000 per orang.", "Kawah Wurung dengan MPV Rp 75.000 per orang atau jeep Rp 600.000 per jeep maksimal 5 orang."],
+  },
+  "3d2n-funday-trip": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 4, amount: 1740000 }, { pax: 5, amount: 1600000 }, { pax: 6, amount: 1515000 }, { pax: 7, amount: 1355000 }, { pax: 8, amount: 1310000 }, { pax: 9, amount: 1215000 }, { pax: 10, amount: 1145000 }] },
+      { label: "Homestay", prices: [{ pax: 4, amount: 2100000 }, { pax: 5, amount: 1890000 }, { pax: 6, amount: 1870000 }, { pax: 7, amount: 1715000 }, { pax: 8, amount: 1670000 }, { pax: 9, amount: 1575000 }, { pax: 10, amount: 1505000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 4, amount: 2315000 }, { pax: 5, amount: 2065000 }, { pax: 6, amount: 2050000 }, { pax: 7, amount: 1935000 }, { pax: 8, amount: 1820000 }, { pax: 9, amount: 1765000 }, { pax: 10, amount: 1645000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 4, amount: 2445000 }, { pax: 5, amount: 2300000 }, { pax: 6, amount: 2260000 }, { pax: 7, amount: 2200000 }, { pax: 8, amount: 2100000 }, { pax: 9, amount: 2050000 }, { pax: 10, amount: 1825000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 4, amount: 2490000 }, { pax: 5, amount: 2400000 }, { pax: 6, amount: 2305000 }, { pax: 7, amount: 2200000 }, { pax: 8, amount: 2100000 }, { pax: 9, amount: 2050000 }, { pax: 10, amount: 1895000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 4, amount: 2490000 }, { pax: 5, amount: 2350000 }, { pax: 6, amount: 2305000 }, { pax: 7, amount: 2135000 }, { pax: 8, amount: 1995000 }, { pax: 9, amount: 1965000 }, { pax: 10, amount: 1895000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 4, amount: 2500000 }, { pax: 5, amount: 2350000 }, { pax: 6, amount: 2315000 }, { pax: 7, amount: 2140000 }, { pax: 8, amount: 2050000 }, { pax: 9, amount: 1975000 }, { pax: 10, amount: 1910000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 4, amount: 2690000 }, { pax: 5, amount: 2450000 }, { pax: 6, amount: 2420000 }, { pax: 7, amount: 2235000 }, { pax: 8, amount: 2195000 }, { pax: 9, amount: 2085000 }, { pax: 10, amount: 2070000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 4, amount: 2665000 }, { pax: 5, amount: 2500000 }, { pax: 6, amount: 2480000 }, { pax: 7, amount: 2285000 }, { pax: 8, amount: 2170000 }, { pax: 9, amount: 2160000 }, { pax: 10, amount: 2115000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 4, amount: 4150000 }, { pax: 5, amount: 4110000 }, { pax: 6, amount: 3800000 }, { pax: 7, amount: 3780000 }, { pax: 8, amount: 3600000 }, { pax: 9, amount: 3575000 }, { pax: 10, amount: 3330000 }] },
+    ],
+    notes: ["Harga berlaku mulai 4 peserta.", "Hotel Dialoog dikenakan charge weekend Rp 150.000 per room per malam."],
+  },
+  "3d2n-safari-tour": {
+    sections: [
+      { label: "Tanpa hotel", prices: [{ pax: 2, amount: 2820000 }, { pax: 3, amount: 2090000 }, { pax: 4, amount: 1730000 }, { pax: 5, amount: 1515000 }, { pax: 6, amount: 1510000 }, { pax: 7, amount: 1505000 }, { pax: 8, amount: 1380000 }, { pax: 9, amount: 1310000 }, { pax: 10, amount: 1230000 }] },
+      { label: "Homestay", prices: [{ pax: 2, amount: 3180000 }, { pax: 3, amount: 3000000 }, { pax: 4, amount: 2090000 }, { pax: 5, amount: 1875000 }, { pax: 6, amount: 1870000 }, { pax: 7, amount: 1865000 }, { pax: 8, amount: 1740000 }, { pax: 9, amount: 1670000 }, { pax: 10, amount: 1590000 }] },
+      { label: "Hotel Luminor bintang 3", prices: [{ pax: 2, amount: 3520000 }, { pax: 3, amount: 2780000 }, { pax: 4, amount: 2305000 }, { pax: 5, amount: 2145000 }, { pax: 6, amount: 2100000 }, { pax: 7, amount: 2050000 }, { pax: 8, amount: 1895000 }, { pax: 9, amount: 1860000 }, { pax: 10, amount: 1730000 }] },
+      { label: "Hotel Santika bintang 3", prices: [{ pax: 2, amount: 3650000 }, { pax: 3, amount: 2900000 }, { pax: 4, amount: 2435000 }, { pax: 5, amount: 2315000 }, { pax: 6, amount: 2300000 }, { pax: 7, amount: 2275000 }, { pax: 8, amount: 2200000 }, { pax: 9, amount: 2120000 }, { pax: 10, amount: 1910000 }] },
+      { label: "Hotel Aston bintang 4", prices: [{ pax: 2, amount: 3695000 }, { pax: 3, amount: 2900000 }, { pax: 4, amount: 2480000 }, { pax: 5, amount: 2315000 }, { pax: 6, amount: 2300000 }, { pax: 7, amount: 2275000 }, { pax: 8, amount: 2200000 }, { pax: 9, amount: 2165000 }, { pax: 10, amount: 2100000 }] },
+      { label: "Hotel Illira bintang 4", prices: [{ pax: 2, amount: 3695000 }, { pax: 3, amount: 2850000 }, { pax: 4, amount: 2480000 }, { pax: 5, amount: 2255000 }, { pax: 6, amount: 2235000 }, { pax: 7, amount: 2215000 }, { pax: 8, amount: 2115000 }, { pax: 9, amount: 2100000 }, { pax: 10, amount: 2050000 }] },
+      { label: "Hotel El Royale bintang 4", prices: [{ pax: 2, amount: 3705000 }, { pax: 3, amount: 2852000 }, { pax: 4, amount: 2490000 }, { pax: 5, amount: 2260000 }, { pax: 6, amount: 2250000 }, { pax: 7, amount: 2220000 }, { pax: 8, amount: 2100000 }, { pax: 9, amount: 2090000 }, { pax: 10, amount: 2015000 }] },
+      { label: "Hotel Ketapang Indah bintang 4", prices: [{ pax: 2, amount: 3895000 }, { pax: 3, amount: 2980000 }, { pax: 4, amount: 2680000 }, { pax: 5, amount: 2415000 }, { pax: 6, amount: 2400000 }, { pax: 7, amount: 2385000 }, { pax: 8, amount: 2250000 }, { pax: 9, amount: 2230000 }, { pax: 10, amount: 2060000 }] },
+      { label: "Hotel Kokoon bintang 4", prices: [{ pax: 2, amount: 3870000 }, { pax: 3, amount: 2965000 }, { pax: 4, amount: 2655000 }, { pax: 5, amount: 2450000 }, { pax: 6, amount: 2400000 }, { pax: 7, amount: 2350000 }, { pax: 8, amount: 2300000 }, { pax: 9, amount: 2275000 }, { pax: 10, amount: 2225000 }] },
+      { label: "Hotel Dialoog bintang 4", prices: [{ pax: 2, amount: 5055000 }, { pax: 3, amount: 4795000 }, { pax: 4, amount: 4300000 }, { pax: 5, amount: 4210000 }, { pax: 6, amount: 4000000 }, { pax: 7, amount: 3895000 }, { pax: 8, amount: 3700000 }, { pax: 9, amount: 3665000 }, { pax: 10, amount: 3415000 }] },
+    ],
+    notes: ["Hotel Dialoog dikenakan charge weekend Rp 150.000 per room per malam.", "Jeep safari Baluran Rp 650.000 per jeep maksimal 5 orang."],
+  },
+};
+
 export const vehiclePrices: Record<string, { name: string; basePrice: number; type: "car" }> = {
   alphard: { name: "Toyota Alphard", basePrice: 4000000, type: "car" },
   "hiace-premio": { name: "Toyota HiAce Premio Luxury", basePrice: 1200000, type: "car" },

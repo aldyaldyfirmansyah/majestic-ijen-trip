@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Clock, MapPin, MessageCircle } from "lucide-react";
-import { paketWisata, openTrip, buildWaUrl } from "@/lib/data";
+import { paketWisata, openTrip, buildWaUrl, tourPriceTables, type TourPriceTable } from "@/lib/data";
 import { getDict, type Locale } from "@/lib/i18n";
 import TripFAQ from "./TripFAQ";
 import WaLink from "./WaLink";
@@ -12,6 +12,8 @@ import WaLink from "./WaLink";
 type Tour = (typeof paketWisata)[number] | (typeof openTrip)[number];
 
 type PriceEntry = { pax: string; price: string };
+
+const formatCurrency = (amount: number) => `Rp ${amount.toLocaleString("id-ID")}`;
 
 function PriceBreakdown({ note }: { note: string }) {
   const entries = [...note.matchAll(/(\d+ pax)\s+(Rp\s?[\d.]+)/gi)].map((match) => ({
@@ -62,6 +64,44 @@ function PriceTable({ entries }: { entries: PriceEntry[] }) {
   );
 }
 
+function StructuredPriceTable({ table, locale }: { table: TourPriceTable; locale: Locale }) {
+  const isEnglish = locale === "en";
+  const hasCouplePricing = table.sections.some((section) => section.unit === "couple");
+  return (
+    <section className="mt-6 border-t border-[#dbe1e8] pt-6" aria-labelledby="price-options-title">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3b82f6]">{isEnglish ? "Price options" : "Pilihan harga"}</p>
+          <h2 id="price-options-title" className="mt-2 font-display text-2xl text-[#0d1b2a]">{isEnglish ? "Package price" : "Harga paket"}</h2>
+        </div>
+        <p className="text-xs text-[#5d6875]">{isEnglish ? "Based on group size" : "Berdasarkan jumlah peserta"}</p>
+      </div>
+      <div className="space-y-5">
+        {table.sections.map((section) => (
+          <div key={section.label}>
+            <h3 className="mb-2 text-sm font-bold text-[#0d1b2a]">{section.label}</h3>
+            <PriceTable
+              entries={section.prices.map((price) => ({
+                pax: `${price.pax} ${section.unit === "couple" ? (isEnglish ? "couple" : "couple") : (isEnglish ? "people" : "orang")}`,
+                price: formatCurrency(price.amount),
+              }))}
+            />
+          </div>
+        ))}
+      </div>
+      {table.notes && table.notes.length > 0 && (
+        <div className="mt-5 border border-[#dbe1e8] bg-[#f5f6f8] p-4 text-sm leading-6 text-[#5d6875]">
+          <p className="font-bold text-[#0d1b2a]">{isEnglish ? "Additional pricing" : "Harga tambahan"}</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {table.notes.map((note) => <li key={note}>{note}</li>)}
+          </ul>
+        </div>
+      )}
+      <p className="mt-4 text-xs leading-5 text-[#5d6875]">{isEnglish ? "Prices are reference rates and may change based on date, availability, and field conditions." : "Harga merupakan referensi dan dapat berubah mengikuti tanggal, ketersediaan, dan kondisi di lapangan."}</p>
+    </section>
+  );
+}
+
 export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale?: Locale }) {
   const d = getDict(locale);
   const base = locale === "en" ? "/en" : "";
@@ -73,6 +113,7 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
   const jadwal = "jadwal" in tour ? tour.jadwal : null;
   const hargaWna = "hargaWnaDisplay" in tour ? tour.hargaWnaDisplay : null;
   const customNote = "customNote" in tour ? tour.customNote : null;
+  const priceTable = tourPriceTables[tour.slug];
 
   return (
     <article className="bg-[#f5f6f8] text-[#17202c]">
@@ -115,9 +156,9 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
 
           <div className="flex flex-wrap items-end gap-6">
             <div>
-              <span className="block text-xs font-medium text-[#bfdbfe]">
-                {isOpenTrip ? d.trip.priceWni : "START FROM"}
-              </span>
+                <span className="block text-xs font-medium text-[#bfdbfe]">
+                 {isOpenTrip ? d.trip.priceWni : "START FROM"}
+               </span>
               <div className="mt-1 font-display text-3xl text-white sm:text-4xl">
                 {tour.hargaDisplay}
                 <span className="ml-1 font-sans text-sm text-[#bfdbfe]">{unit}</span>
@@ -157,7 +198,7 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
                   </p>
                 ))}
               </div>
-              {customNote && <PriceBreakdown note={customNote} />}
+              {priceTable ? <StructuredPriceTable table={priceTable} locale={locale} /> : customNote && <PriceBreakdown note={customNote} />}
             </section>
           )}
 
