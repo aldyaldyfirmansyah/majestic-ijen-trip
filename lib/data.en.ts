@@ -13,6 +13,52 @@ type OpenTrip = (typeof openTrip)[number];
 type ArmadaMobil = (typeof armadaMobil)[number];
 
 const paketEn: Record<string, Record<string, unknown>> = {
+  "green-bay-tour": {
+    title: "Green Bay Tour",
+    shortTitle: "Green Bay Tour",
+    badge: "Southern Forests and Beaches",
+    duration: "1 Day (Full Day)",
+    desc: "Explore De Djawatan Forest, Green Bay, and Red Island Beach in one day. Ideal for nature lovers and content creators.",
+    routes: [{ opsi: "Destinations", destinasi: "De Djawatan Forest → Green Bay → Red Island Beach (Sunset)" }],
+    highlights: [
+      "Best price guarantee, compare before booking",
+      "Quality guarantee with certified guides and well-maintained vehicles",
+      "Flexible custom trip options",
+      "Can be combined with other trips or destinations",
+    ],
+    includes: ["AC transport during the tour", "Lunch", "Mineral water", "Destination permits and entrance tickets", "Driver as guide"],
+    excludes: ["Flight or train tickets", "Personal expenses", "Guide or driver tips"],
+    terms: [
+      "Prices apply to Indonesian citizens",
+      "Prices exclude Eid and Christmas-New Year peak season (D-7 to D+7), with a 20% surcharge",
+      "Groups above 10 participants can request special pricing",
+      "The itinerary may change due to traffic or weather without affecting the overall agenda",
+      "Special requests can be shared with the team during the tour",
+      "Full payment or a 30% deposit is accepted, with final payment due by the first tour day",
+      "Deposits are non-refundable for guest cancellations. Rescheduling depends on vendor confirmation",
+      "Participants must be between 1 and 65 years old and in good health",
+    ],
+    gear: ["Comfortable clothing", "Sandals or shoes", "Sunscreen", "Change of clothes", "Personal medicine"],
+    meetingPoint: "Station / Airport / Hotel in Banyuwangi",
+    customNote: "Per-person prices: 2 pax Rp 865,000, 3 pax Rp 610,000, 4 pax Rp 480,000, 5 pax Rp 460,000, 6 pax Rp 450,000, 7 pax Rp 475,000, 8 pax Rp 465,000, 9 pax Rp 425,000, 10 pax Rp 400,000. Vehicle: MPV for 2–5 pax, Innova for 6–7 pax, Elf for 8–10 pax. Add-ons: photographer Rp 600,000/day, videographer Rp 700,000/day, photo and videographer Rp 1,000,000/day, drone Rp 1,250,000/day, drone + photographer Rp 1,500,000/day.",
+    rundown: [
+      { day: "Day One", time: "07:00", activity: "Pickup at the station, airport, or hotel" },
+      { day: "Day One", time: "07:30", activity: "Visit De Djawatan Forest, home to centuries-old trembesi trees near the city center" },
+      { day: "Day One", time: "08:00", activity: "Explore De Djawatan Forest and take photos at the available spots" },
+      { day: "Day One", time: "10:45", activity: "Arrive at Meru Betiri National Park and register" },
+      { day: "Day One", time: "11:00", activity: "Cross to Green Bay by local fishing boat via Rajegwesi" },
+      { day: "Day One", time: "11:30", activity: "Free time and photo session at Green Bay and Batu Beach" },
+      { day: "Day One", time: "13:00", activity: "Lunch at the local Warung Ijo restaurant" },
+      { day: "Day One", time: "15:00", activity: "Visit Red Island Beach, try a surfing lesson, or relax at the beachside canopy" },
+      { day: "Day One", time: "17:00", activity: "Drop off at the station, airport, or hotel. Green Bay Tour concludes" },
+    ],
+    faq: [
+      { q: "Can the itinerary be customized?", a: "Yes. Share your needs with our team before or during the tour." },
+      { q: "Are transport and entrance tickets included?", a: "Yes, AC transport, permits, and destination entrance tickets are included." },
+      { q: "Is Green Bay Tour suitable for content creators?", a: "Yes, the route includes photo spots at De Djawatan, Green Bay, and Red Island." },
+    ],
+    waMessage: "Hello Majestic Ijen Trip! I would like to reserve the *Green Bay Tour*. Please share availability and pricing for my group size. Thank you!",
+  },
   "one-day-south-banyuwangi": {
     title: "One Day Tour South Banyuwangi",
     shortTitle: "One Day South Banyuwangi",
@@ -819,6 +865,13 @@ export function getGaleriItems(locale: Locale) {
 export function getTourPrices(locale: Locale) {
   if (locale === "id") return tourPrices;
   const names: Record<string, string> = {
+    "3d2n-family-tour": "3 Days 2 Nights Family Tour",
+    "tour-djawatan-green-bay-2d1n": "Djawatan Green Bay – Ijen 2D1N Tour",
+    "paket-menjangan-tabuhan": "Menjangan & Tabuhan Island Tour",
+    "paket-kawah-ijen": "Ijen Crater Tour",
+    "paket-djawatan-baluran": "Djawatan-Baluran Tour",
+    "paket-kawah-wurung-baluran": "Kawah Wurung & Baluran Tour",
+    "green-bay-tour": "Green Bay Tour",
     "one-day-south-a": "One Day Tour South Banyuwangi A",
     "one-day-south-b": "One Day Tour South Banyuwangi B",
     "one-day-south-c": "One Day Tour South Banyuwangi C",

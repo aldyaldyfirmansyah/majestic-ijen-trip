@@ -11,6 +11,57 @@ import WaLink from "./WaLink";
 
 type Tour = (typeof paketWisata)[number] | (typeof openTrip)[number];
 
+type PriceEntry = { pax: string; price: string };
+
+function PriceBreakdown({ note }: { note: string }) {
+  const entries = [...note.matchAll(/(\d+ pax)\s+(Rp\s?[\d.]+)/gi)].map((match) => ({
+    pax: match[1],
+    price: match[2],
+  }));
+  const sections = note.split(/(?=Harga |Paket |Additional|Transport |Vehicle:|Kendaraan:|Rute )/i).filter(Boolean);
+
+  if (!entries.length) {
+    return <p className="mt-5 border-t border-[#dbe1e8] pt-4 text-sm leading-6 text-[#5d6875]">{note}</p>;
+  }
+
+  const firstSection = sections[0] ?? "";
+  const title = firstSection.match(/^(Harga[^:]*|Paket [^:]*|Transport [^:]*|Vehicle|Kendaraan)[ :]*/i)?.[1];
+  const firstEntries = [...firstSection.matchAll(/(\d+ pax)\s+(Rp\s?[\d.]+)/gi)].map((match) => ({ pax: match[1], price: match[2] }));
+  const remainingSections = sections.slice(firstEntries.length ? 1 : 0);
+
+  return (
+    <div className="mt-6 border-t border-[#dbe1e8] pt-5">
+      {title && <h2 className="mb-4 font-display text-2xl text-[#0d1b2a]">{title}</h2>}
+      {firstEntries.length > 0 && <PriceTable entries={firstEntries} />}
+      <div className="mt-5 space-y-3">
+        {remainingSections.map((section, index) => {
+          const sectionEntries = [...section.matchAll(/(\d+ pax)\s+(Rp\s?[\d.]+)/gi)].map((match) => ({ pax: match[1], price: match[2] }));
+          const text = section.replace(/(\d+ pax)\s+(Rp\s?[\d.]+)/gi, "").replace(/^[:.\s]+/, "").trim();
+          return (
+            <div key={index}>
+              {text && <h3 className="mb-2 text-sm font-bold text-[#0d1b2a]">{text.replace(/\.$/, "")}</h3>}
+              {sectionEntries.length > 0 && <PriceTable entries={sectionEntries} />}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function PriceTable({ entries }: { entries: PriceEntry[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-px overflow-hidden border border-[#dbe1e8] bg-[#dbe1e8] sm:grid-cols-3">
+      {entries.map((entry) => (
+        <div key={`${entry.pax}-${entry.price}`} className="bg-[#f5f6f8] px-3 py-3 sm:px-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#5d6875]">{entry.pax}</p>
+          <p className="mt-1 text-sm font-bold text-[#0d1b2a]">{entry.price}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale?: Locale }) {
   const d = getDict(locale);
   const base = locale === "en" ? "/en" : "";
@@ -106,7 +157,7 @@ export default function TripDetail({ tour, locale = "id" }: { tour: Tour; locale
                   </p>
                 ))}
               </div>
-              {customNote && <p className="mt-5 border-t border-[#dbe1e8] pt-4 text-sm leading-6 text-[#5d6875]">{customNote}</p>}
+              {customNote && <PriceBreakdown note={customNote} />}
             </section>
           )}
 
